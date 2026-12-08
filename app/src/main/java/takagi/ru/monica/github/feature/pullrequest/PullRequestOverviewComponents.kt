@@ -42,7 +42,10 @@ import takagi.ru.monica.github.component.GithubMetric
 import takagi.ru.monica.github.component.GithubMetadataRow
 import takagi.ru.monica.github.component.GithubUserMetadataLine
 import takagi.ru.monica.github.component.GithubUserGroup
+import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.design.GithubExpressiveShapes
+import takagi.ru.monica.github.design.GithubMetaTag
+import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.domain.GithubPullRequest
 import takagi.ru.monica.github.domain.GithubPullRequestState
 import takagi.ru.monica.github.navigation.GithubWebUrls
@@ -81,44 +84,67 @@ internal fun PullRequestListRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp)
                 )
-                Row(
-                    modifier = Modifier.padding(top = 7.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        Icons.AutoMirrored.Filled.CallSplit,
-                        contentDescription = null,
-                        modifier = Modifier.size(15.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(Modifier.width(5.dp))
-                    Text(
+                val material = LocalDesignStyle.current == DesignStyle.MATERIAL
+                if (material) {
+                    GithubMetaTag(
                         text = stringResource(
                             R.string.github_branch_direction,
                             pullRequest.head.label,
                             pullRequest.base.label
                         ),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        icon = Icons.AutoMirrored.Filled.CallSplit,
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.padding(top = 8.dp)
                     )
+                } else {
+                    Row(
+                        modifier = Modifier.padding(top = 7.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.CallSplit,
+                            contentDescription = null,
+                            modifier = Modifier.size(15.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.width(5.dp))
+                        Text(
+                            text = stringResource(
+                                R.string.github_branch_direction,
+                                pullRequest.head.label,
+                                pullRequest.base.label
+                            ),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
                 }
             }
             if (pullRequest.comments + pullRequest.reviewComments > 0) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        Icons.Default.ChatBubbleOutline,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
+                    GithubMetaTag(
+                        text = (pullRequest.comments + pullRequest.reviewComments).toString(),
+                        icon = Icons.Default.ChatBubbleOutline,
+                        modifier = Modifier.padding(start = 8.dp)
                     )
-                    Spacer(Modifier.width(4.dp))
-                    Text(
-                        (pullRequest.comments + pullRequest.reviewComments).toString(),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                } else {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            Icons.Default.ChatBubbleOutline,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text(
+                            (pullRequest.comments + pullRequest.reviewComments).toString(),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
         }

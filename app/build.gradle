@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
 }
@@ -9,7 +8,7 @@ def rustOutput = layout.buildDirectory.dir('rustJniLibs')
 tasks.register('buildRustReader', Exec) {
     workingDir rootProject.file('native/code-reader')
     doFirst {
-        environment 'ANDROID_NDK_HOME', System.getenv('ANDROID_NDK_HOME') ?: new File(android.sdkDirectory, 'ndk/28.2.13676358').absolutePath
+        environment 'ANDROID_NDK_HOME', System.getenv('ANDROID_NDK_HOME') ?: new File(androidComponents.sdkComponents.sdkDirectory.get().asFile, 'ndk/28.2.13676358').absolutePath
     }
     commandLine 'cargo', 'ndk', '-t', 'arm64-v8a', '-t', 'armeabi-v7a', '-o', rustOutput.get().asFile.absolutePath, 'build', '--release'
     inputs.files(rootProject.fileTree('native/code-reader') { exclude 'target/**' })
@@ -115,10 +114,14 @@ if (hasCompleteReleaseSigning && !releaseStoreFile.isFile()) {
 def requireReleaseSigning = project.findProperty('requireReleaseSigning')?.toString()?.toBoolean() ?: false
 
 android {
-    sourceSets.main.jniLibs.srcDir(rustOutput)
-    sourceSets.main.assets.srcDir(legalAssets)
+    sourceSets.main.jniLibs.srcDir(rustOutput.get().asFile)
+    sourceSets.main.assets.srcDir(legalAssets.get().asFile)
     namespace 'takagi.ru.monica'
-    compileSdk 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     def previewVersionSuffix = project.findProperty('previewVersionSuffix')?.toString()?.trim()
     def appVersionCode = (project.findProperty('appVersionCode') ?: '1').toString().toInteger()
@@ -244,7 +247,7 @@ android {
         def apkNamePattern = java.util.regex.Pattern.compile('^Etoile-Android-.+-' + java.util.regex.Pattern.quote(versionPrefix) + '-(\\d{2})\\.[aA][pP][kK]$')
         def maxSeq = 0
 
-        def outputsDir = file("$buildDir/outputs/apk")
+        def outputsDir = layout.buildDirectory.dir("outputs/apk").get().asFile
         if (outputsDir.exists()) {
             outputsDir.eachFileRecurse { outputFile ->
                 if (!outputFile.isFile()) {
@@ -331,7 +334,7 @@ android {
         release {
             minifyEnabled true
             shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (hasCompleteReleaseSigning) {
                 signingConfig signingConfigs.release
             } else {
@@ -348,16 +351,14 @@ android {
             debuggable false
             minifyEnabled true
             shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = '11'
-    }
+
     buildFeatures {
         compose true
         buildConfig true
@@ -376,14 +377,16 @@ android {
         }
     }
 
-    applicationVariants.all { variant ->
-        variant.outputs.all { output ->
-            // 目标格式: Etoile-Android-[架构]-[版本号]-yyMMddVV-SS.APK
-            def apkPrefix = 'Etoile'
-            def archTag = resolveArchTag(output)
-            def versionNameTag = sanitizeTag(project.findProperty('apkVersionName') ?: variant.versionName ?: defaultConfig.versionName, '0.0.0')
-            def namePrefix = "${apkPrefix}-Android-${archTag}-${versionNameTag}-${buildDateTag}${buildVersionTag}"
-            outputFileName = "${namePrefix}-${buildDailySeq}.APK"
+    androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+        variant.outputs.each { output ->
+            if (output instanceof com.android.build.api.variant.impl.VariantOutputImpl) {
+                // 目标格式: Etoile-Android-[架构]-[版本号]-yyMMddVV-SS.APK
+                def apkPrefix = 'Etoile'
+                def archTag = resolveArchTag(output)
+                def versionNameTag = sanitizeTag(project.findProperty('apkVersionName') ?: output.versionName.orNull ?: defaultConfig.versionName, '0.0.0')
+                def namePrefix = "${apkPrefix}-Android-${archTag}-${versionNameTag}-${buildDateTag}${buildVersionTag}"
+                output.outputFileName.set("${namePrefix}-${buildDailySeq}.APK")
+            }
         }
     }
 
@@ -492,22 +495,7 @@ tasks.register('verifyThirdPartyNotices') {
     }
 }
 
-configurations.configureEach {
-    resolutionStrategy.force(
-        "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.9.0",
-        "org.jetbrains.kotlinx:kotlinx-serialization-core:1.9.0",
-        "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.9.0",
-        "org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0",
-        "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.9.0"
-    )
-}
-
 dependencies {
-
-    constraints {
-        implementation("org.jetbrains.kotlinx:kotlinx-serialization-core:1.9.0")
-        implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
-    }
 
     // Core Android libraries
     implementation libs.androidx.core.ktx
@@ -522,6 +510,7 @@ dependencies {
     implementation libs.androidx.ui.tooling.preview
     implementation libs.androidx.material3
     implementation libs.androidx.material3.window.size
+    implementation libs.androidx.graphics.shapes
     implementation "androidx.compose.animation:animation"
 
     // Navigation
@@ -546,9 +535,9 @@ dependencies {
     implementation libs.markdown.renderer
     implementation libs.markdown.renderer.m3
     implementation libs.markdown.renderer.coil3
-    implementation 'io.coil-kt.coil3:coil-network-okhttp:3.3.0'
-    implementation 'io.coil-kt.coil3:coil-svg:3.3.0'
-    implementation 'org.jsoup:jsoup:1.23.2'
+    implementation libs.coil.network.okhttp
+    implementation libs.coil.svg
+    implementation libs.jsoup
 
     // Material Icons Extended
     implementation libs.androidx.material.icons.extended
@@ -566,20 +555,26 @@ dependencies {
     implementation libs.snakeyaml
 
     // OkHttp for networking
-    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation libs.okhttp
 
     // Testing
     testImplementation libs.junit
     testImplementation libs.kotlin.coroutines.test
-    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
-    testImplementation 'org.robolectric:robolectric:4.17'
+    testImplementation libs.okhttp.mockwebserver
+    testImplementation libs.robolectric
     testImplementation 'androidx.compose.ui:ui-test-junit4'
-    androidTestImplementation 'androidx.test:runner:1.6.2'
-    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
-    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.3.0'
+    androidTestImplementation 'androidx.test:runner:1.7.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.4.1'
     debugImplementation 'androidx.compose.ui:ui-test-manifest'
 
     // Compose preview tooling
     debugImplementation libs.androidx.ui.tooling
 }
 
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
+    }
+}

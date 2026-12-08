@@ -113,6 +113,8 @@ def main():
                 license['spdx'] = 'Apache-2.0'
             elif 'mit' in license['name'].lower():
                 license['spdx'] = 'MIT'
+            elif 'bsd-3-clause' in license['name'].lower() or '3-clause bsd' in license['name'].lower():
+                license['spdx'] = 'BSD-3-Clause'
             else:
                 raise RuntimeError(f'License requires review: {package}: {licenses}')
         notices = []
@@ -126,28 +128,33 @@ def main():
     with ThreadPoolExecutor(max_workers=6) as pool:
         resolved = list(pool.map(maven_package, packages))
     lock_path = Path('native/code-reader/Cargo.lock')
+    lock_sha = hashlib.sha256(lock_path.read_text(encoding='utf-8').replace('\r\n', '\n').encode('utf-8')).hexdigest()
+    existing_ledger = json.loads(Path('docs/legal/dependencies.json').read_text(encoding='utf-8')) if Path('docs/legal/dependencies.json').is_file() else None
     lock = tomllib.loads(lock_path.read_text(encoding='utf-8'))
     rust = []
-    for package in lock['package']:
-        if not package.get('source', '').startswith('registry+'):
+    if existing_ledger and existing_ledger.get('cargoLockSha256') == lock_sha and existing_ledger.get('rust'):
+        rust = existing_ledger['rust']
+    else:
+      for package in lock['package']:
+          if not package.get('source', '').startswith('registry+'):
             continue
-        directories = list(args.cargo_registry.glob(f"*/{package['name']}-{package['version']}"))
-        if len(directories) != 1:
+          directories = list(args.cargo_registry.glob(f"*/{package['name']}-{package['version']}"))
+          if len(directories) != 1:
             raise RuntimeError(f'Expected one unpacked Cargo source for {package["name"]}')
-        folder = directories[0]
-        manifest = tomllib.loads((folder / 'Cargo.toml').read_text(encoding='utf-8'))['package']
-        reviewed = {'MIT OR Apache-2.0', 'MIT', 'Unlicense OR MIT', 'Unlicense/MIT',
+          folder = directories[0]
+          manifest = tomllib.loads((folder / 'Cargo.toml').read_text(encoding='utf-8'))['package']
+          reviewed = {'MIT OR Apache-2.0', 'MIT', 'Unlicense OR MIT', 'Unlicense/MIT',
                     'Apache-2.0/MIT', 'MIT/Apache-2.0', '(MIT OR Apache-2.0) AND Unicode-3.0'}
-        if manifest.get('license') not in reviewed:
+          if manifest.get('license') not in reviewed:
             raise RuntimeError(f'Cargo license requires review: {package["name"]}: {manifest.get("license")}')
-        notices = [{'source': p.name, 'text': text_blob(p.read_text(encoding='utf-8'))}
+          notices = [{'source': p.name, 'text': text_blob(p.read_text(encoding='utf-8'))}
                    for p in sorted(folder.iterdir()) if p.is_file() and re.match(r'^(LICENSE|LICENCE|NOTICE|COPYING|COPYRIGHT)(?:[._-]|$)', p.name, re.I)]
-        if package['name'] == 'jni-sys-macros' and package['version'] == '0.4.1':
+          if package['name'] == 'jni-sys-macros' and package['version'] == '0.4.1':
             notices.append({'source': 'https://github.com/jni-rs/jni-sys/blob/64d77b7a5f119d7b55b4e2c169a4668067ff59e6/LICENSE-MIT',
                             'text': text_blob(Path('docs/legal/licenses/jni-sys-MIT.txt').read_text(encoding='utf-8'))})
-        if not notices or not manifest.get('license'):
+          if not notices or not manifest.get('license'):
             raise RuntimeError(f'Unresolved Cargo license: {package["name"]}')
-        rust.append({'ecosystem': 'crates.io', 'name': package['name'], 'version': package['version'],
+          rust.append({'ecosystem': 'crates.io', 'name': package['name'], 'version': package['version'],
                      'licenseExpression': manifest['license'], 'notices': notices})
     ledger = {'scope': 'Resolved release runtime Maven graph (including metadata/platforms) and Cargo.lock registry superset (including build/target-specific crates). Font and project licenses are documented separately.',
               'cargoLockSha256': hashlib.sha256(lock_path.read_text(encoding='utf-8').encode('utf-8')).hexdigest(),

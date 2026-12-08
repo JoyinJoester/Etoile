@@ -6,17 +6,17 @@ License declarations below come from published package metadata. Complete licens
 
 ## Maven dependencies
 
-- `androidx.activity:activity:1.9.3` — Apache-2.0
+- `androidx.activity:activity:1.13.0` — Apache-2.0
 
-- `androidx.activity:activity-compose:1.9.3` — Apache-2.0
+- `androidx.activity:activity-compose:1.13.0` — Apache-2.0
 
-- `androidx.activity:activity-ktx:1.9.3` — Apache-2.0
+- `androidx.activity:activity-ktx:1.13.0` — Apache-2.0
 
-- `androidx.annotation:annotation:1.9.1` — Apache-2.0
+- `androidx.annotation:annotation:1.10.0` — Apache-2.0
 
 - `androidx.annotation:annotation-experimental:1.4.1` — Apache-2.0
 
-- `androidx.annotation:annotation-jvm:1.9.1` — Apache-2.0
+- `androidx.annotation:annotation-jvm:1.10.0` — Apache-2.0
 
 - `androidx.appcompat:appcompat:1.7.1` — Apache-2.0
 
@@ -28,39 +28,43 @@ License declarations below come from published package metadata. Complete licens
 
 - `androidx.autofill:autofill:1.0.0` — Apache-2.0
 
-- `androidx.browser:browser:1.9.0` — Apache-2.0
+- `androidx.browser:browser:1.10.0` — Apache-2.0
 
 - `androidx.cardview:cardview:1.0.0` — Apache-2.0
 
-- `androidx.collection:collection:1.5.0` — Apache-2.0
+- `androidx.collection:collection:1.6.0` — Apache-2.0
 
-- `androidx.collection:collection-jvm:1.5.0` — Apache-2.0
+- `androidx.collection:collection-jvm:1.6.0` — Apache-2.0
 
-- `androidx.collection:collection-ktx:1.5.0` — Apache-2.0
+- `androidx.collection:collection-ktx:1.6.0` — Apache-2.0
 
-- `androidx.compose.animation:animation:1.11.2` — Apache-2.0
+- `androidx.compose.animation:animation:1.13.1` — Apache-2.0
 
-- `androidx.compose.animation:animation-android:1.11.2` — Apache-2.0
+- `androidx.compose.animation:animation-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.animation:animation-core:1.11.2` — Apache-2.0
+- `androidx.compose.animation:animation-core:1.13.1` — Apache-2.0
 
-- `androidx.compose.animation:animation-core-android:1.11.2` — Apache-2.0
+- `androidx.compose.animation:animation-core-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.foundation:foundation:1.11.2` — Apache-2.0
+- `androidx.compose.foundation:foundation:1.13.1` — Apache-2.0
 
-- `androidx.compose.foundation:foundation-android:1.11.2` — Apache-2.0
+- `androidx.compose.foundation:foundation-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.foundation:foundation-layout:1.11.2` — Apache-2.0
+- `androidx.compose.foundation:foundation-layout:1.13.1` — Apache-2.0
 
-- `androidx.compose.foundation:foundation-layout-android:1.11.2` — Apache-2.0
+- `androidx.compose.foundation:foundation-layout-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.material3:material3:1.5.0-alpha18` — Apache-2.0
+- `androidx.compose.material3:material3:1.5.0` — Apache-2.0
 
-- `androidx.compose.material3:material3-android:1.5.0-alpha18` — Apache-2.0
+- `androidx.compose.material3:material3-android:1.5.0` — Apache-2.0
 
-- `androidx.compose.material3:material3-window-size-class:1.5.0-alpha18` — Apache-2.0
+- `androidx.compose.material3:material3-ripple:1.5.0` — Apache-2.0
 
-- `androidx.compose.material3:material3-window-size-class-android:1.5.0-alpha18` — Apache-2.0
+- `androidx.compose.material3:material3-ripple-android:1.5.0` — Apache-2.0
+
+- `androidx.compose.material3:material3-window-size-class:1.5.0` — Apache-2.0
+
+- `androidx.compose.material3:material3-window-size-class-android:1.5.0` — Apache-2.0
 
 - `androidx.compose.material:material-icons-core:1.7.8` — Apache-2.0
 
@@ -70,163 +74,175 @@ License declarations below come from published package metadata. Complete licens
 
 - `androidx.compose.material:material-icons-extended-android:1.7.8` — Apache-2.0
 
-- `androidx.compose.material:material-ripple:1.11.0-beta02` — Apache-2.0
+- `androidx.compose.material:material-ripple:1.13.1` — Apache-2.0
 
-- `androidx.compose.material:material-ripple-android:1.11.0-beta02` — Apache-2.0
+- `androidx.compose.material:material-ripple-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.runtime:runtime:1.11.2` — Apache-2.0
+- `androidx.compose.runtime:runtime:1.13.1` — Apache-2.0
 
-- `androidx.compose.runtime:runtime-android:1.11.2` — Apache-2.0
+- `androidx.compose.runtime:runtime-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.runtime:runtime-annotation:1.11.2` — Apache-2.0
+- `androidx.compose.runtime:runtime-annotation:1.13.1` — Apache-2.0
 
-- `androidx.compose.runtime:runtime-annotation-android:1.11.2` — Apache-2.0
+- `androidx.compose.runtime:runtime-annotation-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.runtime:runtime-retain:1.11.2` — Apache-2.0
+- `androidx.compose.runtime:runtime-retain:1.13.1` — Apache-2.0
 
-- `androidx.compose.runtime:runtime-retain-android:1.11.2` — Apache-2.0
+- `androidx.compose.runtime:runtime-retain-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.runtime:runtime-saveable:1.11.2` — Apache-2.0
+- `androidx.compose.runtime:runtime-saveable:1.13.1` — Apache-2.0
 
-- `androidx.compose.runtime:runtime-saveable-android:1.11.2` — Apache-2.0
+- `androidx.compose.runtime:runtime-saveable-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui-android:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui-geometry:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui-geometry:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui-geometry-android:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui-geometry-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui-graphics:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui-graphics:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui-graphics-android:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui-graphics-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui-text:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui-text:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui-text-android:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui-text-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui-tooling-preview:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui-tooling-preview:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui-tooling-preview-android:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui-tooling-preview-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui-unit:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui-unit:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui-unit-android:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui-unit-android:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui-util:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui-util:1.13.1` — Apache-2.0
 
-- `androidx.compose.ui:ui-util-android:1.11.2` — Apache-2.0
+- `androidx.compose.ui:ui-util-android:1.13.1` — Apache-2.0
 
-- `androidx.compose:compose-bom:2026.03.00` — Apache-2.0
+- `androidx.compose:compose-bom:2026.12.00` — Apache-2.0
 
 - `androidx.concurrent:concurrent-futures:1.1.0` — Apache-2.0
 
-- `androidx.constraintlayout:constraintlayout:2.0.1` — Apache-2.0
+- `androidx.constraintlayout:constraintlayout:2.2.1` — Apache-2.0
 
-- `androidx.constraintlayout:constraintlayout-solver:2.0.1` — Apache-2.0
+- `androidx.constraintlayout:constraintlayout-core:1.1.1` — Apache-2.0
 
 - `androidx.coordinatorlayout:coordinatorlayout:1.1.0` — Apache-2.0
 
-- `androidx.core:core:1.16.0` — Apache-2.0
+- `androidx.core:core:1.19.1` — Apache-2.0
 
-- `androidx.core:core-ktx:1.16.0` — Apache-2.0
+- `androidx.core:core-ktx:1.19.1` — Apache-2.0
 
 - `androidx.core:core-viewtree:1.0.0` — Apache-2.0
 
 - `androidx.cursoradapter:cursoradapter:1.0.0` — Apache-2.0
 
-- `androidx.customview:customview:1.1.0` — Apache-2.0
+- `androidx.customview:customview:1.2.0` — Apache-2.0
 
 - `androidx.customview:customview-poolingcontainer:1.0.0` — Apache-2.0
 
-- `androidx.datastore:datastore:1.0.0` — Apache-2.0
+- `androidx.datastore:datastore:1.3.0` — Apache-2.0
 
-- `androidx.datastore:datastore-core:1.0.0` — Apache-2.0
+- `androidx.datastore:datastore-android:1.3.0` — Apache-2.0
 
-- `androidx.datastore:datastore-preferences:1.0.0` — Apache-2.0
+- `androidx.datastore:datastore-core:1.3.0` — Apache-2.0
 
-- `androidx.datastore:datastore-preferences-core:1.0.0` — Apache-2.0
+- `androidx.datastore:datastore-core-android:1.3.0` — Apache-2.0
 
-- `androidx.documentfile:documentfile:1.0.0` — Apache-2.0
+- `androidx.datastore:datastore-core-okio:1.3.0` — Apache-2.0
+
+- `androidx.datastore:datastore-core-okio-jvm:1.3.0` — Apache-2.0
+
+- `androidx.datastore:datastore-preferences:1.3.0` — Apache-2.0
+
+- `androidx.datastore:datastore-preferences-android:1.3.0` — Apache-2.0
+
+- `androidx.datastore:datastore-preferences-core:1.3.0` — Apache-2.0
+
+- `androidx.datastore:datastore-preferences-core-android:1.3.0` — Apache-2.0
+
+- `androidx.datastore:datastore-preferences-external-protobuf:1.3.0` — BSD-3-Clause
+
+- `androidx.datastore:datastore-preferences-proto:1.3.0` — Apache-2.0
 
 - `androidx.drawerlayout:drawerlayout:1.1.1` — Apache-2.0
 
-- `androidx.dynamicanimation:dynamicanimation:1.0.0` — Apache-2.0
+- `androidx.dynamicanimation:dynamicanimation:1.1.0` — Apache-2.0
 
-- `androidx.emoji2:emoji2:1.4.0` — Apache-2.0
+- `androidx.emoji2:emoji2:1.7.0` — Apache-2.0
 
-- `androidx.emoji2:emoji2-views-helper:1.4.0` — Apache-2.0
+- `androidx.emoji2:emoji2-views-helper:1.7.0` — Apache-2.0
 
-- `androidx.exifinterface:exifinterface:1.4.1` — Apache-2.0
+- `androidx.exifinterface:exifinterface:1.4.2` — Apache-2.0
 
-- `androidx.fragment:fragment:1.6.2` — Apache-2.0
+- `androidx.fragment:fragment:1.9.1` — Apache-2.0
 
-- `androidx.fragment:fragment-ktx:1.6.2` — Apache-2.0
+- `androidx.fragment:fragment-ktx:1.9.1` — Apache-2.0
 
-- `androidx.graphics:graphics-path:1.0.1` — Apache-2.0
+- `androidx.graphics:graphics-path:1.1.0` — Apache-2.0
 
-- `androidx.graphics:graphics-shapes:1.0.1` — Apache-2.0
+- `androidx.graphics:graphics-shapes:1.1.0` — Apache-2.0
 
-- `androidx.graphics:graphics-shapes-android:1.0.1` — Apache-2.0
+- `androidx.graphics:graphics-shapes-android:1.1.0` — Apache-2.0
 
 - `androidx.interpolator:interpolator:1.0.0` — Apache-2.0
 
-- `androidx.legacy:legacy-support-core-utils:1.0.0` — Apache-2.0
+- `androidx.lifecycle:lifecycle-common:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-common:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-common-java8:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-common-java8:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-common-jvm:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-common-jvm:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-livedata:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-livedata:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-livedata-core:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-livedata-core:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-livedata-core-ktx:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-process:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-process:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-runtime:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-runtime:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-runtime-android:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-runtime-android:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-runtime-compose:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-runtime-compose:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-runtime-compose-android:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-runtime-compose-android:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-runtime-ktx:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-runtime-ktx:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-viewmodel:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-viewmodel:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-viewmodel-android:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-viewmodel-android:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-viewmodel-compose-android:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.1` — Apache-2.0
 
-- `androidx.lifecycle:lifecycle-viewmodel-savedstate:2.9.4` — Apache-2.0
-
-- `androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.4` — Apache-2.0
+- `androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.1` — Apache-2.0
 
 - `androidx.loader:loader:1.0.0` — Apache-2.0
 
-- `androidx.localbroadcastmanager:localbroadcastmanager:1.0.0` — Apache-2.0
+- `androidx.navigation:navigation-common:2.10.2` — Apache-2.0
 
-- `androidx.navigation:navigation-common:2.8.9` — Apache-2.0
+- `androidx.navigation:navigation-common-android:2.10.2` — Apache-2.0
 
-- `androidx.navigation:navigation-common-ktx:2.8.9` — Apache-2.0
+- `androidx.navigation:navigation-compose:2.10.2` — Apache-2.0
 
-- `androidx.navigation:navigation-compose:2.8.9` — Apache-2.0
+- `androidx.navigation:navigation-compose-android:2.10.2` — Apache-2.0
 
-- `androidx.navigation:navigation-runtime:2.8.9` — Apache-2.0
+- `androidx.navigation:navigation-runtime:2.10.2` — Apache-2.0
 
-- `androidx.navigation:navigation-runtime-ktx:2.8.9` — Apache-2.0
+- `androidx.navigation:navigation-runtime-android:2.10.2` — Apache-2.0
 
 - `androidx.navigationevent:navigationevent:1.1.2` — Apache-2.0
 
@@ -236,31 +252,31 @@ License declarations below come from published package metadata. Complete licens
 
 - `androidx.navigationevent:navigationevent-compose-android:1.1.2` — Apache-2.0
 
-- `androidx.print:print:1.0.0` — Apache-2.0
-
 - `androidx.profileinstaller:profileinstaller:1.4.1` — Apache-2.0
 
-- `androidx.recyclerview:recyclerview:1.1.0` — Apache-2.0
+- `androidx.recyclerview:recyclerview:1.2.1` — Apache-2.0
 
 - `androidx.resourceinspection:resourceinspection-annotation:1.0.1` — Apache-2.0
 
-- `androidx.savedstate:savedstate:1.4.0` — Apache-2.0
+- `androidx.savedstate:savedstate:1.5.0` — Apache-2.0
 
-- `androidx.savedstate:savedstate-android:1.4.0` — Apache-2.0
+- `androidx.savedstate:savedstate-android:1.5.0` — Apache-2.0
 
-- `androidx.savedstate:savedstate-compose:1.4.0` — Apache-2.0
+- `androidx.savedstate:savedstate-compose:1.5.0` — Apache-2.0
 
-- `androidx.savedstate:savedstate-compose-android:1.4.0` — Apache-2.0
+- `androidx.savedstate:savedstate-compose-android:1.5.0` — Apache-2.0
 
-- `androidx.savedstate:savedstate-ktx:1.4.0` — Apache-2.0
+- `androidx.savedstate:savedstate-ktx:1.5.0` — Apache-2.0
 
-- `androidx.security:security-crypto:1.1.0-alpha06` — Apache-2.0
+- `androidx.security:security-crypto:1.1.0` — Apache-2.0
 
-- `androidx.startup:startup-runtime:1.1.1` — Apache-2.0
+- `androidx.startup:startup-runtime:1.2.0` — Apache-2.0
 
-- `androidx.tracing:tracing:1.2.0` — Apache-2.0
+- `androidx.tracing:tracing:2.0.1` — Apache-2.0
 
-- `androidx.transition:transition:1.6.0` — Apache-2.0
+- `androidx.tracing:tracing-android:2.0.1` — Apache-2.0
+
+- `androidx.transition:transition:1.5.0` — Apache-2.0
 
 - `androidx.vectordrawable:vectordrawable:1.1.0` — Apache-2.0
 
@@ -282,7 +298,7 @@ License declarations below come from published package metadata. Complete licens
 
 - `com.google.accompanist:accompanist-drawablepainter:0.37.3` — Apache-2.0
 
-- `com.google.android.material:material:1.11.0` — Apache-2.0
+- `com.google.android.material:material:1.14.0` — Apache-2.0
 
 - `com.google.code.gson:gson:2.8.9` — Apache-2.0
 
@@ -292,59 +308,61 @@ License declarations below come from published package metadata. Complete licens
 
 - `com.google.guava:listenablefuture:1.0` — Apache-2.0
 
-- `com.materialkolor:material-color-utilities:4.1.1` — MIT
+- `com.materialkolor:material-color-utilities:6.1.0` — MIT, Apache-2.0
 
-- `com.materialkolor:material-color-utilities-android:4.1.1` — MIT
+- `com.materialkolor:material-color-utilities-android:6.1.0` — MIT, Apache-2.0
 
-- `com.mikepenz:multiplatform-markdown-renderer:0.39.2` — Apache-2.0
+- `com.mikepenz:multiplatform-markdown-renderer:0.46.0` — Apache-2.0
 
-- `com.mikepenz:multiplatform-markdown-renderer-android:0.39.2` — Apache-2.0
+- `com.mikepenz:multiplatform-markdown-renderer-android:0.46.0` — Apache-2.0
 
-- `com.mikepenz:multiplatform-markdown-renderer-coil3:0.39.2` — Apache-2.0
+- `com.mikepenz:multiplatform-markdown-renderer-coil3:0.46.0` — Apache-2.0
 
-- `com.mikepenz:multiplatform-markdown-renderer-coil3-android:0.39.2` — Apache-2.0
+- `com.mikepenz:multiplatform-markdown-renderer-coil3-android:0.46.0` — Apache-2.0
 
-- `com.mikepenz:multiplatform-markdown-renderer-m3:0.39.2` — Apache-2.0
+- `com.mikepenz:multiplatform-markdown-renderer-m3:0.46.0` — Apache-2.0
 
-- `com.mikepenz:multiplatform-markdown-renderer-m3-android:0.39.2` — Apache-2.0
+- `com.mikepenz:multiplatform-markdown-renderer-m3-android:0.46.0` — Apache-2.0
 
-- `com.squareup.okhttp3:okhttp:4.12.0` — Apache-2.0
+- `com.squareup.okhttp3:okhttp:5.5.1` — Apache-2.0
 
-- `com.squareup.okio:okio:3.15.0` — Apache-2.0
+- `com.squareup.okhttp3:okhttp-android:5.5.1` — Apache-2.0
 
-- `com.squareup.okio:okio-jvm:3.15.0` — Apache-2.0
+- `com.squareup.okio:okio:3.18.1` — Apache-2.0
 
-- `dev.drewhamilton.poko:poko-annotations:0.21.1` — Apache-2.0
+- `com.squareup.okio:okio-jvm:3.18.1` — Apache-2.0
 
-- `dev.drewhamilton.poko:poko-annotations-jvm:0.21.1` — Apache-2.0
+- `dev.drewhamilton.poko:poko-annotations:0.23.2` — Apache-2.0
 
-- `io.coil-kt.coil3:coil:3.3.0` — Apache-2.0
+- `dev.drewhamilton.poko:poko-annotations-jvm:0.23.2` — Apache-2.0
 
-- `io.coil-kt.coil3:coil-android:3.3.0` — Apache-2.0
+- `io.coil-kt.coil3:coil:3.6.3` — Apache-2.0
 
-- `io.coil-kt.coil3:coil-compose:3.3.0` — Apache-2.0
+- `io.coil-kt.coil3:coil-android:3.6.3` — Apache-2.0
 
-- `io.coil-kt.coil3:coil-compose-android:3.3.0` — Apache-2.0
+- `io.coil-kt.coil3:coil-compose:3.6.3` — Apache-2.0
 
-- `io.coil-kt.coil3:coil-compose-core:3.3.0` — Apache-2.0
+- `io.coil-kt.coil3:coil-compose-android:3.6.3` — Apache-2.0
 
-- `io.coil-kt.coil3:coil-compose-core-android:3.3.0` — Apache-2.0
+- `io.coil-kt.coil3:coil-compose-core:3.6.3` — Apache-2.0
 
-- `io.coil-kt.coil3:coil-core:3.3.0` — Apache-2.0
+- `io.coil-kt.coil3:coil-compose-core-android:3.6.3` — Apache-2.0
 
-- `io.coil-kt.coil3:coil-core-android:3.3.0` — Apache-2.0
+- `io.coil-kt.coil3:coil-core:3.6.3` — Apache-2.0
 
-- `io.coil-kt.coil3:coil-network-core:3.3.0` — Apache-2.0
+- `io.coil-kt.coil3:coil-core-android:3.6.3` — Apache-2.0
 
-- `io.coil-kt.coil3:coil-network-core-android:3.3.0` — Apache-2.0
+- `io.coil-kt.coil3:coil-network-core:3.6.3` — Apache-2.0
 
-- `io.coil-kt.coil3:coil-network-okhttp:3.3.0` — Apache-2.0
+- `io.coil-kt.coil3:coil-network-core-android:3.6.3` — Apache-2.0
 
-- `io.coil-kt.coil3:coil-network-okhttp-jvm:3.3.0` — Apache-2.0
+- `io.coil-kt.coil3:coil-network-okhttp:3.6.3` — Apache-2.0
 
-- `io.coil-kt.coil3:coil-svg:3.3.0` — Apache-2.0
+- `io.coil-kt.coil3:coil-network-okhttp-android:3.6.3` — Apache-2.0
 
-- `io.coil-kt.coil3:coil-svg-android:3.3.0` — Apache-2.0
+- `io.coil-kt.coil3:coil-svg:3.6.3` — Apache-2.0
+
+- `io.coil-kt.coil3:coil-svg-android:3.6.3` — Apache-2.0
 
 - `org.jetbrains.androidx.lifecycle:lifecycle-common:2.9.6` — Apache-2.0
 
@@ -352,103 +370,125 @@ License declarations below come from published package metadata. Complete licens
 
 - `org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.9.6` — Apache-2.0
 
-- `org.jetbrains.androidx.lifecycle:lifecycle-viewmodel:2.9.6` — Apache-2.0
-
-- `org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-savedstate:2.9.6` — Apache-2.0
-
 - `org.jetbrains.androidx.savedstate:savedstate:1.3.6` — Apache-2.0
 
 - `org.jetbrains.androidx.savedstate:savedstate-compose:1.3.6` — Apache-2.0
 
-- `org.jetbrains.compose.animation:animation:1.11.1` — Apache-2.0
+- `org.jetbrains.compose.animation:animation:1.12.1` — Apache-2.0
 
-- `org.jetbrains.compose.animation:animation-core:1.11.1` — Apache-2.0
+- `org.jetbrains.compose.animation:animation-android:1.12.1` — Apache-2.0
 
-- `org.jetbrains.compose.foundation:foundation:1.11.1` — Apache-2.0
+- `org.jetbrains.compose.animation:animation-core:1.12.1` — Apache-2.0
 
-- `org.jetbrains.compose.foundation:foundation-layout:1.11.1` — Apache-2.0
+- `org.jetbrains.compose.animation:animation-core-android:1.12.1` — Apache-2.0
 
-- `org.jetbrains.compose.material3:material3-window-size-class:1.9.0` — Apache-2.0
+- `org.jetbrains.compose.foundation:foundation:1.12.1` — Apache-2.0
 
-- `org.jetbrains.compose.runtime:runtime:1.11.1` — Apache-2.0
+- `org.jetbrains.compose.foundation:foundation-android:1.12.1` — Apache-2.0
 
-- `org.jetbrains.compose.runtime:runtime-saveable:1.11.1` — Apache-2.0
+- `org.jetbrains.compose.foundation:foundation-layout:1.12.1` — Apache-2.0
 
-- `org.jetbrains.compose.ui:ui:1.11.1` — Apache-2.0
+- `org.jetbrains.compose.foundation:foundation-layout-android:1.12.1` — Apache-2.0
 
-- `org.jetbrains.compose.ui:ui-geometry:1.11.1` — Apache-2.0
+- `org.jetbrains.compose.material3:material3-window-size-class:1.12.0-alpha03` — Apache-2.0
 
-- `org.jetbrains.compose.ui:ui-graphics:1.11.1` — Apache-2.0
+- `org.jetbrains.compose.material3:material3-window-size-class-android:1.12.0-alpha03` — Apache-2.0
 
-- `org.jetbrains.compose.ui:ui-text:1.11.1` — Apache-2.0
+- `org.jetbrains.compose.runtime:runtime:1.12.1` — Apache-2.0
 
-- `org.jetbrains.compose.ui:ui-unit:1.11.1` — Apache-2.0
+- `org.jetbrains.compose.runtime:runtime-android:1.12.1` — Apache-2.0
 
-- `org.jetbrains.compose.ui:ui-util:1.11.1` — Apache-2.0
+- `org.jetbrains.compose.runtime:runtime-saveable:1.12.1` — Apache-2.0
+
+- `org.jetbrains.compose.runtime:runtime-saveable-android:1.12.1` — Apache-2.0
+
+- `org.jetbrains.compose.ui:ui:1.12.1` — Apache-2.0
+
+- `org.jetbrains.compose.ui:ui-android:1.12.1` — Apache-2.0
+
+- `org.jetbrains.compose.ui:ui-geometry:1.12.1` — Apache-2.0
+
+- `org.jetbrains.compose.ui:ui-geometry-android:1.12.1` — Apache-2.0
+
+- `org.jetbrains.compose.ui:ui-graphics:1.12.1` — Apache-2.0
+
+- `org.jetbrains.compose.ui:ui-graphics-android:1.12.1` — Apache-2.0
+
+- `org.jetbrains.compose.ui:ui-text:1.12.1` — Apache-2.0
+
+- `org.jetbrains.compose.ui:ui-text-android:1.12.1` — Apache-2.0
+
+- `org.jetbrains.compose.ui:ui-unit:1.12.1` — Apache-2.0
+
+- `org.jetbrains.compose.ui:ui-unit-android:1.12.1` — Apache-2.0
+
+- `org.jetbrains.compose.ui:ui-util:1.12.1` — Apache-2.0
+
+- `org.jetbrains.compose.ui:ui-util-android:1.12.1` — Apache-2.0
 
 - `org.jetbrains.kotlin:kotlin-bom:1.8.22` — Apache-2.0
 
-- `org.jetbrains.kotlin:kotlin-stdlib:2.4.10` — Apache-2.0
+- `org.jetbrains.kotlin:kotlin-stdlib:2.5.0` — Apache-2.0
 
-- `org.jetbrains.kotlin:kotlin-stdlib-common:2.4.10` — Apache-2.0
+- `org.jetbrains.kotlin:kotlin-stdlib-common:2.5.0` — Apache-2.0
 
-- `org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22` — Apache-2.0
+- `org.jetbrains.kotlinx:atomicfu:0.28.0` — Apache-2.0
 
-- `org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22` — Apache-2.0
+- `org.jetbrains.kotlinx:atomicfu-jvm:0.28.0` — Apache-2.0
 
-- `org.jetbrains.kotlinx:kotlinx-collections-immutable:0.4.0` — Apache-2.0
+- `org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.2` — Apache-2.0
 
-- `org.jetbrains.kotlinx:kotlinx-collections-immutable-jvm:0.4.0` — Apache-2.0
+- `org.jetbrains.kotlinx:kotlinx-collections-immutable-jvm:0.5.2` — Apache-2.0
 
-- `org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2` — Apache-2.0
+- `org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0` — Apache-2.0
 
-- `org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.10.2` — Apache-2.0
+- `org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0` — Apache-2.0
 
-- `org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2` — Apache-2.0
+- `org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0` — Apache-2.0
 
-- `org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2` — Apache-2.0
+- `org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0` — Apache-2.0
 
-- `org.jetbrains.kotlinx:kotlinx-serialization-bom:1.9.0` — Apache-2.0
+- `org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0` — Apache-2.0
 
-- `org.jetbrains.kotlinx:kotlinx-serialization-core:1.9.0` — Apache-2.0
+- `org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0` — Apache-2.0
 
-- `org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.9.0` — Apache-2.0
+- `org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0` — Apache-2.0
 
-- `org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0` — Apache-2.0
+- `org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0` — Apache-2.0
 
-- `org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.9.0` — Apache-2.0
+- `org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0` — Apache-2.0
 
 - `org.jetbrains:annotations:23.0.0` — Apache-2.0
 
-- `org.jetbrains:markdown:0.7.3` — Apache-2.0
+- `org.jetbrains:markdown:0.7.17` — Apache-2.0
 
-- `org.jetbrains:markdown-jvm:0.7.3` — Apache-2.0
+- `org.jetbrains:markdown-jvm:0.7.17` — Apache-2.0
 
-- `org.jsoup:jsoup:1.23.2` — MIT
+- `org.jsoup:jsoup:1.24.1` — MIT
 
 - `org.jspecify:jspecify:1.0.0` — Apache-2.0
 
 - `org.yaml:snakeyaml:2.7` — Apache-2.0
 
-- `top.yukonga.miuix.kmp:miuix-core:0.9.3` — Apache-2.0
+- `top.yukonga.miuix.kmp:miuix-core:0.9.4` — Apache-2.0
 
-- `top.yukonga.miuix.kmp:miuix-core-android:0.9.3` — Apache-2.0
+- `top.yukonga.miuix.kmp:miuix-core-android:0.9.4` — Apache-2.0
 
-- `top.yukonga.miuix.kmp:miuix-preference:0.9.3` — Apache-2.0
+- `top.yukonga.miuix.kmp:miuix-preference:0.9.4` — Apache-2.0
 
-- `top.yukonga.miuix.kmp:miuix-preference-android:0.9.3` — Apache-2.0
+- `top.yukonga.miuix.kmp:miuix-preference-android:0.9.4` — Apache-2.0
 
-- `top.yukonga.miuix.kmp:miuix-shader:0.9.3` — Apache-2.0
+- `top.yukonga.miuix.kmp:miuix-shader:0.9.4` — Apache-2.0
 
-- `top.yukonga.miuix.kmp:miuix-shader-android:0.9.3` — Apache-2.0
+- `top.yukonga.miuix.kmp:miuix-shader-android:0.9.4` — Apache-2.0
 
-- `top.yukonga.miuix.kmp:miuix-squircle:0.9.3` — Apache-2.0
+- `top.yukonga.miuix.kmp:miuix-squircle:0.9.4` — Apache-2.0
 
-- `top.yukonga.miuix.kmp:miuix-squircle-android:0.9.3` — Apache-2.0
+- `top.yukonga.miuix.kmp:miuix-squircle-android:0.9.4` — Apache-2.0
 
-- `top.yukonga.miuix.kmp:miuix-ui:0.9.3` — Apache-2.0
+- `top.yukonga.miuix.kmp:miuix-ui:0.9.4` — Apache-2.0
 
-- `top.yukonga.miuix.kmp:miuix-ui-android:0.9.3` — Apache-2.0
+- `top.yukonga.miuix.kmp:miuix-ui-android:0.9.4` — Apache-2.0
 
 ## Rust dependencies
 

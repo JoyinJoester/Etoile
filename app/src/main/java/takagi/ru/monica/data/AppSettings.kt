@@ -50,7 +50,7 @@ data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val oledPureBlackEnabled: Boolean = false,
     val colorScheme: ColorScheme = ColorScheme.DEFAULT,
-    val designStyle: DesignStyle = DesignStyle.NOTHING,
+    val designStyle: DesignStyle = DesignStyle.MATERIAL,
     val customPrimaryColor: Long = 0xFF6650a4,
     val customSecondaryColor: Long = 0xFF625b71,
     val customTertiaryColor: Long = 0xFF7D5260,

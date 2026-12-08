@@ -8,7 +8,9 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlin.reflect.KClass
 import okhttp3.Call
+import okhttp3.EventListener
 import okhttp3.Callback
 import okhttp3.MediaType
 import okhttp3.Protocol
@@ -98,6 +100,11 @@ class GithubAuthRequestTest {
         override fun isCanceled(): Boolean = cancelled
         override fun timeout(): Timeout = Timeout()
         override fun clone(): Call = PendingCall()
+        override fun addEventListener(eventListener: EventListener) {}
+        override fun <T : Any> tag(type: KClass<T>): T? = null
+        override fun <T> tag(type: Class<out T>): T? = null
+        override fun <T : Any> tag(type: KClass<T>, computeIfAbsent: () -> T): T = computeIfAbsent()
+        override fun <T : Any> tag(type: Class<T>, computeIfAbsent: () -> T): T = computeIfAbsent()
 
         fun respond(body: ResponseBody) {
             checkNotNull(callback).onResponse(

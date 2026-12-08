@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
@@ -37,7 +38,9 @@ fun GithubAvatar(
     avatarUrl: String?,
     modifier: Modifier = Modifier,
     size: Dp = 44.dp,
-    shape: Shape = CircleShape
+    shape: Shape = CircleShape,
+    containerColor: Color = MaterialTheme.colorScheme.primaryContainer,
+    contentColor: Color = MaterialTheme.colorScheme.onPrimaryContainer
 ) {
     val model = remember(avatarUrl) { normalizeGithubAvatarUrl(avatarUrl) }
     val repository = LocalGithubAvatarRepository.current
@@ -55,14 +58,14 @@ fun GithubAvatar(
         modifier = modifier
             .size(size)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.primaryContainer),
+            .background(containerColor),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = login.firstOrNull()?.uppercaseChar()?.toString().orEmpty(),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onPrimaryContainer
+            color = contentColor
         )
         bitmap?.let { image ->
             Image(

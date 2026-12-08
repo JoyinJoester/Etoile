@@ -5,7 +5,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.activity:activity",
-      "version": "1.9.3",
+      "version": "1.13.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -13,16 +13,21 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.activity:activity:1.9.3",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/activity/activity/1.13.0/activity-1.13.0.pom",
       "artifacts": [
-        "activity-1.9.3.aar"
+        "activity-1.13.0.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "activity-1.13.0.aar!META-INF/androidx/activity/activity/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.activity:activity-compose",
-      "version": "1.9.3",
+      "version": "1.13.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -30,16 +35,21 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.activity:activity-compose:1.9.3",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-compose/1.13.0/activity-compose-1.13.0.pom",
       "artifacts": [
-        "activity-compose-1.9.3.aar"
+        "activity-compose-1.13.0.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "activity-compose-1.13.0.aar!META-INF/androidx/activity/activity-compose/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.activity:activity-ktx",
-      "version": "1.9.3",
+      "version": "1.13.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -47,16 +57,21 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.activity:activity-ktx:1.9.3",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-ktx/1.13.0/activity-ktx-1.13.0.pom",
       "artifacts": [
-        "activity-ktx-1.9.3.aar"
+        "activity-ktx-1.13.0.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "activity-ktx-1.13.0.aar!META-INF/androidx/activity/activity-ktx/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.annotation:annotation",
-      "version": "1.9.1",
+      "version": "1.10.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -64,7 +79,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation/1.9.1/annotation-1.9.1.pom",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation/1.10.0/annotation-1.10.0.pom",
       "artifacts": [],
       "notices": []
     },
@@ -88,7 +103,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.annotation:annotation-jvm",
-      "version": "1.9.1",
+      "version": "1.10.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -96,13 +111,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.annotation:annotation-jvm:1.9.1",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.10.0/annotation-jvm-1.10.0.pom",
       "artifacts": [
-        "annotation-jvm-1.9.1.jar"
+        "annotation-jvm-1.10.0.jar"
       ],
       "notices": [
         {
-          "source": "annotation-jvm-1.9.1.jar!META-INF/androidx/annotation/annotation/LICENSE.txt",
+          "source": "annotation-jvm-1.10.0.jar!META-INF/androidx/annotation/annotation/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -195,7 +210,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.browser:browser",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -203,13 +218,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/browser/browser/1.9.0/browser-1.9.0.pom",
+      "licenseMetadata": "Maven POM: androidx.browser:browser:1.10.0",
       "artifacts": [
-        "browser-1.9.0.aar"
+        "browser-1.10.0.aar"
       ],
       "notices": [
         {
-          "source": "browser-1.9.0.aar!META-INF/androidx/browser/browser/LICENSE.txt",
+          "source": "browser-1.10.0.aar!META-INF/androidx/browser/browser/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -234,7 +249,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.collection:collection",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -242,14 +257,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/collection/collection/1.5.0/collection-1.5.0.pom",
+      "licenseMetadata": "Maven POM: androidx.collection:collection:1.6.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.collection:collection-jvm",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -257,13 +272,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.collection:collection-jvm:1.5.0",
+      "licenseMetadata": "Maven POM: androidx.collection:collection-jvm:1.6.0",
       "artifacts": [
-        "collection-jvm-1.5.0.jar"
+        "collection-jvm-1.6.0.jar"
       ],
       "notices": [
         {
-          "source": "collection-jvm-1.5.0.jar!META-INF/androidx/collection/collection/LICENSE.txt",
+          "source": "collection-jvm-1.6.0.jar!META-INF/androidx/collection/collection/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -271,7 +286,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.collection:collection-ktx",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -279,13 +294,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.collection:collection-ktx:1.5.0",
+      "licenseMetadata": "Maven POM: androidx.collection:collection-ktx:1.6.0",
       "artifacts": [
-        "collection-ktx-1.5.0.jar"
+        "collection-ktx-1.6.0.jar"
       ],
       "notices": [
         {
-          "source": "collection-ktx-1.5.0.jar!META-INF/androidx/collection/collection-ktx/LICENSE.txt",
+          "source": "collection-ktx-1.6.0.jar!META-INF/androidx/collection/collection-ktx/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -293,7 +308,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.animation:animation",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -301,14 +316,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation/1.11.2/animation-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.animation:animation:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.animation:animation-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -316,7 +331,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-android/1.11.2/animation-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.animation:animation-android:1.13.1",
       "artifacts": [
         "animation.aar"
       ],
@@ -330,7 +345,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.animation:animation-core",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -338,14 +353,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core/1.11.2/animation-core-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.animation:animation-core:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.animation:animation-core-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -353,7 +368,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/animation/animation-core-android/1.11.2/animation-core-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.animation:animation-core-android:1.13.1",
       "artifacts": [
         "animation-core.aar"
       ],
@@ -367,7 +382,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.foundation:foundation",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -375,14 +390,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation/1.11.2/foundation-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.foundation:foundation:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.foundation:foundation-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -390,7 +405,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-android/1.11.2/foundation-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.foundation:foundation-android:1.13.1",
       "artifacts": [
         "foundation.aar"
       ],
@@ -404,7 +419,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.foundation:foundation-layout",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -412,14 +427,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout/1.11.2/foundation-layout-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.foundation:foundation-layout:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.foundation:foundation-layout-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -427,7 +442,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation-layout-android/1.11.2/foundation-layout-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.foundation:foundation-layout-android:1.13.1",
       "artifacts": [
         "foundation-layout.aar"
       ],
@@ -441,7 +456,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.material3:material3",
-      "version": "1.5.0-alpha18",
+      "version": "1.5.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -449,14 +464,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/1.5.0-alpha18/material3-1.5.0-alpha18.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.material3:material3:1.5.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.material3:material3-android",
-      "version": "1.5.0-alpha18",
+      "version": "1.5.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -464,7 +479,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.compose.material3:material3-android:1.5.0-alpha18",
+      "licenseMetadata": "Maven POM: androidx.compose.material3:material3-android:1.5.0",
       "artifacts": [
         "material3.aar"
       ],
@@ -477,8 +492,8 @@
     },
     {
       "ecosystem": "Maven",
-      "name": "androidx.compose.material3:material3-window-size-class",
-      "version": "1.5.0-alpha18",
+      "name": "androidx.compose.material3:material3-ripple",
+      "version": "1.5.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -486,14 +501,51 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3-window-size-class/1.5.0-alpha18/material3-window-size-class-1.5.0-alpha18.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.material3:material3-ripple:1.5.0",
+      "artifacts": [],
+      "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "androidx.compose.material3:material3-ripple-android",
+      "version": "1.5.0",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: androidx.compose.material3:material3-ripple-android:1.5.0",
+      "artifacts": [
+        "material3-ripple.aar"
+      ],
+      "notices": [
+        {
+          "source": "material3-ripple.aar!META-INF/androidx/compose/material3/material3-ripple/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "androidx.compose.material3:material3-window-size-class",
+      "version": "1.5.0",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: androidx.compose.material3:material3-window-size-class:1.5.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.material3:material3-window-size-class-android",
-      "version": "1.5.0-alpha18",
+      "version": "1.5.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -501,7 +553,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.compose.material3:material3-window-size-class-android:1.5.0-alpha18",
+      "licenseMetadata": "Maven POM: androidx.compose.material3:material3-window-size-class-android:1.5.0",
       "artifacts": [
         "material3-window-size-class.aar"
       ],
@@ -579,7 +631,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.material:material-ripple",
-      "version": "1.11.0-beta02",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -587,14 +639,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/material/material-ripple/1.11.0-beta02/material-ripple-1.11.0-beta02.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.material:material-ripple:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.material:material-ripple-android",
-      "version": "1.11.0-beta02",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -602,7 +654,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.compose.material:material-ripple-android:1.11.0-beta02",
+      "licenseMetadata": "Maven POM: androidx.compose.material:material-ripple-android:1.13.1",
       "artifacts": [
         "material-ripple.aar"
       ],
@@ -616,7 +668,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.runtime:runtime",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -624,14 +676,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime/1.11.2/runtime-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.runtime:runtime:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.runtime:runtime-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -639,7 +691,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-android/1.11.2/runtime-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.runtime:runtime-android:1.13.1",
       "artifacts": [
         "runtime.aar"
       ],
@@ -653,7 +705,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.runtime:runtime-annotation",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -661,14 +713,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-annotation/1.11.2/runtime-annotation-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.runtime:runtime-annotation:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.runtime:runtime-annotation-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -676,7 +728,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-annotation-android/1.11.2/runtime-annotation-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.runtime:runtime-annotation-android:1.13.1",
       "artifacts": [
         "runtime-annotation.aar"
       ],
@@ -690,7 +742,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.runtime:runtime-retain",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -698,14 +750,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-retain/1.11.2/runtime-retain-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.runtime:runtime-retain:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.runtime:runtime-retain-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -713,7 +765,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-retain-android/1.11.2/runtime-retain-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.runtime:runtime-retain-android:1.13.1",
       "artifacts": [
         "runtime-retain.aar"
       ],
@@ -727,7 +779,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.runtime:runtime-saveable",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -735,14 +787,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-saveable/1.11.2/runtime-saveable-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.runtime:runtime-saveable:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.runtime:runtime-saveable-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -750,7 +802,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime-saveable-android/1.11.2/runtime-saveable-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.runtime:runtime-saveable-android:1.13.1",
       "artifacts": [
         "runtime-saveable.aar"
       ],
@@ -764,7 +816,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -772,14 +824,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui/1.11.2/ui-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -787,7 +839,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-android/1.11.2/ui-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui-android:1.13.1",
       "artifacts": [
         "ui.aar"
       ],
@@ -801,7 +853,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui-geometry",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -809,14 +861,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-geometry/1.11.2/ui-geometry-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui-geometry:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui-geometry-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -824,7 +876,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-geometry-android/1.11.2/ui-geometry-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui-geometry-android:1.13.1",
       "artifacts": [
         "ui-geometry.aar"
       ],
@@ -838,7 +890,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui-graphics",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -846,14 +898,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-graphics/1.11.2/ui-graphics-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui-graphics:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui-graphics-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -861,7 +913,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-graphics-android/1.11.2/ui-graphics-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui-graphics-android:1.13.1",
       "artifacts": [
         "ui-graphics.aar"
       ],
@@ -875,7 +927,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui-text",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -883,14 +935,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-text/1.11.2/ui-text-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui-text:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui-text-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -898,7 +950,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-text-android/1.11.2/ui-text-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui-text-android:1.13.1",
       "artifacts": [
         "ui-text.aar"
       ],
@@ -912,7 +964,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui-tooling-preview",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -920,14 +972,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-preview/1.11.2/ui-tooling-preview-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui-tooling-preview:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui-tooling-preview-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -935,7 +987,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-tooling-preview-android/1.11.2/ui-tooling-preview-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui-tooling-preview-android:1.13.1",
       "artifacts": [
         "ui-tooling-preview.aar"
       ],
@@ -949,7 +1001,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui-unit",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -957,14 +1009,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-unit/1.11.2/ui-unit-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui-unit:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui-unit-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -972,7 +1024,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-unit-android/1.11.2/ui-unit-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui-unit-android:1.13.1",
       "artifacts": [
         "ui-unit.aar"
       ],
@@ -986,7 +1038,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui-util",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -994,14 +1046,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-util/1.11.2/ui-util-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui-util:1.13.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.compose.ui:ui-util-android",
-      "version": "1.11.2",
+      "version": "1.13.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1009,7 +1061,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui-util-android/1.11.2/ui-util-android-1.11.2.pom",
+      "licenseMetadata": "Maven POM: androidx.compose.ui:ui-util-android:1.13.1",
       "artifacts": [
         "ui-util.aar"
       ],
@@ -1023,7 +1075,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.compose:compose-bom",
-      "version": "2026.03.00",
+      "version": "2026.12.00",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1031,7 +1083,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/2026.03.00/compose-bom-2026.03.00.pom",
+      "licenseMetadata": "Maven POM: androidx.compose:compose-bom:2026.12.00",
       "artifacts": [],
       "notices": []
     },
@@ -1055,7 +1107,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.constraintlayout:constraintlayout",
-      "version": "2.0.1",
+      "version": "2.2.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1063,16 +1115,21 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.constraintlayout:constraintlayout:2.0.1",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/constraintlayout/constraintlayout/2.2.1/constraintlayout-2.2.1.pom",
       "artifacts": [
-        "constraintlayout-2.0.1.aar"
+        "constraintlayout-2.2.1.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "constraintlayout-2.2.1.aar!META-INF/androidx/constraintlayout/constraintlayout/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
-      "name": "androidx.constraintlayout:constraintlayout-solver",
-      "version": "2.0.1",
+      "name": "androidx.constraintlayout:constraintlayout-core",
+      "version": "1.1.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1080,11 +1137,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.constraintlayout:constraintlayout-solver:2.0.1",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/constraintlayout/constraintlayout-core/1.1.1/constraintlayout-core-1.1.1.pom",
       "artifacts": [
-        "constraintlayout-solver-2.0.1.jar"
+        "constraintlayout-core-1.1.1.jar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "constraintlayout-core-1.1.1.jar!META-INF/androidx/constraintlayout/constraintlayout-core/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
@@ -1106,7 +1168,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.core:core",
-      "version": "1.16.0",
+      "version": "1.19.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1114,13 +1176,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.core:core:1.16.0",
+      "licenseMetadata": "Maven POM: androidx.core:core:1.19.1",
       "artifacts": [
-        "core-1.16.0.aar"
+        "core-1.19.1.aar"
       ],
       "notices": [
         {
-          "source": "core-1.16.0.aar!META-INF/androidx/core/core/LICENSE.txt",
+          "source": "core-1.19.1.aar!META-INF/androidx/core/core/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1128,7 +1190,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.core:core-ktx",
-      "version": "1.16.0",
+      "version": "1.19.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1136,13 +1198,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.core:core-ktx:1.16.0",
+      "licenseMetadata": "Maven POM: androidx.core:core-ktx:1.19.1",
       "artifacts": [
-        "core-ktx-1.16.0.aar"
+        "core-ktx-1.19.1.aar"
       ],
       "notices": [
         {
-          "source": "core-ktx-1.16.0.aar!META-INF/androidx/core/core-ktx/LICENSE.txt",
+          "source": "core-ktx-1.19.1.aar!META-INF/androidx/core/core-ktx/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1189,7 +1251,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.customview:customview",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1197,11 +1259,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.customview:customview:1.1.0",
+      "licenseMetadata": "Maven POM: androidx.customview:customview:1.2.0",
       "artifacts": [
-        "customview-1.1.0.aar"
+        "customview-1.2.0.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "customview-1.2.0.aar!META-INF/androidx/customview/customview/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
@@ -1223,7 +1290,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.datastore:datastore",
-      "version": "1.0.0",
+      "version": "1.3.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1231,16 +1298,36 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.datastore:datastore:1.0.0",
-      "artifacts": [
-        "datastore-1.0.0.aar"
-      ],
+      "licenseMetadata": "Maven POM: androidx.datastore:datastore:1.3.0",
+      "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "androidx.datastore:datastore-android",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: androidx.datastore:datastore-android:1.3.0",
+      "artifacts": [
+        "datastore.aar"
+      ],
+      "notices": [
+        {
+          "source": "datastore.aar!META-INF/androidx/datastore/datastore/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.datastore:datastore-core",
-      "version": "1.0.0",
+      "version": "1.3.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1248,16 +1335,73 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.datastore:datastore-core:1.0.0",
-      "artifacts": [
-        "datastore-core-1.0.0.jar"
-      ],
+      "licenseMetadata": "Maven POM: androidx.datastore:datastore-core:1.3.0",
+      "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "androidx.datastore:datastore-core-android",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: androidx.datastore:datastore-core-android:1.3.0",
+      "artifacts": [
+        "datastore-core.aar"
+      ],
+      "notices": [
+        {
+          "source": "datastore-core.aar!META-INF/androidx/datastore/datastore-core/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "androidx.datastore:datastore-core-okio",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: androidx.datastore:datastore-core-okio:1.3.0",
+      "artifacts": [],
+      "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "androidx.datastore:datastore-core-okio-jvm",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: androidx.datastore:datastore-core-okio-jvm:1.3.0",
+      "artifacts": [
+        "datastore-core-okio-jvm-1.3.0.jar"
+      ],
+      "notices": [
+        {
+          "source": "datastore-core-okio-jvm-1.3.0.jar!META-INF/androidx/datastore/datastore-core-okio/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.datastore:datastore-preferences",
-      "version": "1.0.0",
+      "version": "1.3.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1265,16 +1409,36 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.datastore:datastore-preferences:1.0.0",
-      "artifacts": [
-        "datastore-preferences-1.0.0.aar"
-      ],
+      "licenseMetadata": "Maven POM: androidx.datastore:datastore-preferences:1.3.0",
+      "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "androidx.datastore:datastore-preferences-android",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: androidx.datastore:datastore-preferences-android:1.3.0",
+      "artifacts": [
+        "datastore-preferences.aar"
+      ],
+      "notices": [
+        {
+          "source": "datastore-preferences.aar!META-INF/androidx/datastore/datastore-preferences/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.datastore:datastore-preferences-core",
-      "version": "1.0.0",
+      "version": "1.3.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1282,16 +1446,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.datastore:datastore-preferences-core:1.0.0",
-      "artifacts": [
-        "datastore-preferences-core-1.0.0.jar"
-      ],
+      "licenseMetadata": "Maven POM: androidx.datastore:datastore-preferences-core:1.3.0",
+      "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
-      "name": "androidx.documentfile:documentfile",
-      "version": "1.0.0",
+      "name": "androidx.datastore:datastore-preferences-core-android",
+      "version": "1.3.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1299,11 +1461,60 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.documentfile:documentfile:1.0.0",
+      "licenseMetadata": "Maven POM: androidx.datastore:datastore-preferences-core-android:1.3.0",
       "artifacts": [
-        "documentfile-1.0.0.aar"
+        "datastore-preferences-core.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "datastore-preferences-core.aar!META-INF/androidx/datastore/datastore-preferences-core/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "androidx.datastore:datastore-preferences-external-protobuf",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "name": "BSD-3-Clause",
+          "url": "https://opensource.org/licenses/BSD-3-Clause",
+          "spdx": "BSD-3-Clause"
+        }
+      ],
+      "licenseMetadata": "Maven POM: androidx.datastore:datastore-preferences-external-protobuf:1.3.0",
+      "artifacts": [
+        "datastore-preferences-external-protobuf-1.3.0.jar"
+      ],
+      "notices": [
+        {
+          "source": "datastore-preferences-external-protobuf-1.3.0.jar!META-INF/androidx/datastore/datastore-preferences-external-protobuf/LICENSE.txt",
+          "text": "b4d498e6ec8c3918e58ec753810f3d3ed2e556edfc2288b849726d83c2b2e327"
+        }
+      ]
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "androidx.datastore:datastore-preferences-proto",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: androidx.datastore:datastore-preferences-proto:1.3.0",
+      "artifacts": [
+        "datastore-preferences-proto-1.3.0.jar"
+      ],
+      "notices": [
+        {
+          "source": "datastore-preferences-proto-1.3.0.jar!META-INF/androidx/datastore/datastore-preferences-proto/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
@@ -1325,7 +1536,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.dynamicanimation:dynamicanimation",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1333,16 +1544,21 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.dynamicanimation:dynamicanimation:1.0.0",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/dynamicanimation/dynamicanimation/1.1.0/dynamicanimation-1.1.0.pom",
       "artifacts": [
-        "dynamicanimation-1.0.0.aar"
+        "dynamicanimation-1.1.0.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "dynamicanimation-1.1.0.aar!META-INF/androidx/dynamicanimation/dynamicanimation/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.emoji2:emoji2",
-      "version": "1.4.0",
+      "version": "1.7.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1350,16 +1566,21 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/emoji2/emoji2/1.4.0/emoji2-1.4.0.pom",
+      "licenseMetadata": "Maven POM: androidx.emoji2:emoji2:1.7.0",
       "artifacts": [
-        "emoji2-1.4.0.aar"
+        "emoji2-1.7.0.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "emoji2-1.7.0.aar!META-INF/androidx/emoji2/emoji2/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.emoji2:emoji2-views-helper",
-      "version": "1.4.0",
+      "version": "1.7.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1367,16 +1588,21 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/emoji2/emoji2-views-helper/1.4.0/emoji2-views-helper-1.4.0.pom",
+      "licenseMetadata": "Maven POM: androidx.emoji2:emoji2-views-helper:1.7.0",
       "artifacts": [
-        "emoji2-views-helper-1.4.0.aar"
+        "emoji2-views-helper-1.7.0.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "emoji2-views-helper-1.7.0.aar!META-INF/androidx/emoji2/emoji2-views-helper/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.exifinterface:exifinterface",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1384,13 +1610,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/exifinterface/exifinterface/1.4.1/exifinterface-1.4.1.pom",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/exifinterface/exifinterface/1.4.2/exifinterface-1.4.2.pom",
       "artifacts": [
-        "exifinterface-1.4.1.aar"
+        "exifinterface-1.4.2.aar"
       ],
       "notices": [
         {
-          "source": "exifinterface-1.4.1.aar!META-INF/androidx/exifinterface/exifinterface/LICENSE.txt",
+          "source": "exifinterface-1.4.2.aar!META-INF/androidx/exifinterface/exifinterface/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1398,7 +1624,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.fragment:fragment",
-      "version": "1.6.2",
+      "version": "1.9.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1406,16 +1632,21 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.fragment:fragment:1.6.2",
+      "licenseMetadata": "Maven POM: androidx.fragment:fragment:1.9.1",
       "artifacts": [
-        "fragment-1.6.2.aar"
+        "fragment-1.9.1.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "fragment-1.9.1.aar!META-INF/androidx/fragment/fragment/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.fragment:fragment-ktx",
-      "version": "1.6.2",
+      "version": "1.9.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1423,16 +1654,21 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.fragment:fragment-ktx:1.6.2",
+      "licenseMetadata": "Maven POM: androidx.fragment:fragment-ktx:1.9.1",
       "artifacts": [
-        "fragment-ktx-1.6.2.aar"
+        "fragment-ktx-1.9.1.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "fragment-ktx-1.9.1.aar!META-INF/androidx/fragment/fragment-ktx/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.graphics:graphics-path",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1440,16 +1676,21 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-path/1.0.1/graphics-path-1.0.1.pom",
+      "licenseMetadata": "Maven POM: androidx.graphics:graphics-path:1.1.0",
       "artifacts": [
-        "graphics-path-1.0.1.aar"
+        "graphics-path-1.1.0.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "graphics-path-1.1.0.aar!META-INF/androidx/graphics/graphics-path/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.graphics:graphics-shapes",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1457,14 +1698,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-shapes/1.0.1/graphics-shapes-1.0.1.pom",
+      "licenseMetadata": "Maven POM: androidx.graphics:graphics-shapes:1.1.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.graphics:graphics-shapes-android",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1472,13 +1713,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.graphics:graphics-shapes-android:1.0.1",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-shapes-android/1.1.0/graphics-shapes-android-1.1.0.pom",
       "artifacts": [
-        "graphics-shapes-release.aar"
+        "graphics-shapes.aar"
       ],
       "notices": [
         {
-          "source": "graphics-shapes-release.aar!META-INF/androidx/graphics/graphics-shapes/LICENSE.txt",
+          "source": "graphics-shapes.aar!META-INF/androidx/graphics/graphics-shapes/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1502,25 +1743,8 @@
     },
     {
       "ecosystem": "Maven",
-      "name": "androidx.legacy:legacy-support-core-utils",
-      "version": "1.0.0",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: androidx.legacy:legacy-support-core-utils:1.0.0",
-      "artifacts": [
-        "legacy-support-core-utils-1.0.0.aar"
-      ],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-common",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1528,14 +1752,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common/2.9.4/lifecycle-common-2.9.4.pom",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-common:2.11.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-common-java8",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1543,13 +1767,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common-java8/2.9.4/lifecycle-common-java8-2.9.4.pom",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-common-java8:2.11.1",
       "artifacts": [
-        "lifecycle-common-java8-2.9.4.jar"
+        "lifecycle-common-java8-2.11.1.jar"
       ],
       "notices": [
         {
-          "source": "lifecycle-common-java8-2.9.4.jar!META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt",
+          "source": "lifecycle-common-java8-2.11.1.jar!META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1557,7 +1781,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-common-jvm",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1565,13 +1789,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-common-jvm:2.9.4",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-common-jvm:2.11.1",
       "artifacts": [
-        "lifecycle-common-jvm-2.9.4.jar"
+        "lifecycle-common-jvm-2.11.1.jar"
       ],
       "notices": [
         {
-          "source": "lifecycle-common-jvm-2.9.4.jar!META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt",
+          "source": "lifecycle-common-jvm-2.11.1.jar!META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1579,7 +1803,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-livedata",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1587,13 +1811,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-livedata:2.9.4",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-livedata:2.11.1",
       "artifacts": [
-        "lifecycle-livedata-2.9.4.aar"
+        "lifecycle-livedata-2.11.1.aar"
       ],
       "notices": [
         {
-          "source": "lifecycle-livedata-2.9.4.aar!META-INF/androidx/lifecycle/lifecycle-livedata/LICENSE.txt",
+          "source": "lifecycle-livedata-2.11.1.aar!META-INF/androidx/lifecycle/lifecycle-livedata/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1601,7 +1825,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-livedata-core",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1609,13 +1833,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-livedata-core:2.9.4",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-livedata-core:2.11.1",
       "artifacts": [
-        "lifecycle-livedata-core-2.9.4.aar"
+        "lifecycle-livedata-core-2.11.1.aar"
       ],
       "notices": [
         {
-          "source": "lifecycle-livedata-core-2.9.4.aar!META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt",
+          "source": "lifecycle-livedata-core-2.11.1.aar!META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1623,7 +1847,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-livedata-core-ktx",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1631,13 +1855,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-livedata-core-ktx:2.9.4",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.1",
       "artifacts": [
-        "lifecycle-livedata-core-ktx-2.9.4.aar"
+        "lifecycle-livedata-core-ktx-2.11.1.aar"
       ],
       "notices": [
         {
-          "source": "lifecycle-livedata-core-ktx-2.9.4.aar!META-INF/androidx/lifecycle/lifecycle-livedata-core-ktx/LICENSE.txt",
+          "source": "lifecycle-livedata-core-ktx-2.11.1.aar!META-INF/androidx/lifecycle/lifecycle-livedata-core-ktx/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1645,7 +1869,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-process",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1653,13 +1877,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-process:2.9.4",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-process:2.11.1",
       "artifacts": [
-        "lifecycle-process-2.9.4.aar"
+        "lifecycle-process-2.11.1.aar"
       ],
       "notices": [
         {
-          "source": "lifecycle-process-2.9.4.aar!META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt",
+          "source": "lifecycle-process-2.11.1.aar!META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1667,7 +1891,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-runtime",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1675,14 +1899,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime/2.9.4/lifecycle-runtime-2.9.4.pom",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-runtime:2.11.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-runtime-android",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1690,13 +1914,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-runtime-android:2.9.4",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-runtime-android:2.11.1",
       "artifacts": [
-        "lifecycle-runtime-release.aar"
+        "lifecycle-runtime.aar"
       ],
       "notices": [
         {
-          "source": "lifecycle-runtime-release.aar!META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt",
+          "source": "lifecycle-runtime.aar!META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1704,7 +1928,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-runtime-compose",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1712,14 +1936,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose/2.9.4/lifecycle-runtime-compose-2.9.4.pom",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-runtime-compose:2.11.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-runtime-compose-android",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1727,13 +1951,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-runtime-compose-android:2.9.4",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-runtime-compose-android:2.11.1",
       "artifacts": [
-        "lifecycle-runtime-compose-release.aar"
+        "lifecycle-runtime-compose.aar"
       ],
       "notices": [
         {
-          "source": "lifecycle-runtime-compose-release.aar!META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt",
+          "source": "lifecycle-runtime-compose.aar!META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1741,7 +1965,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-runtime-ktx",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1749,14 +1973,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-ktx/2.9.4/lifecycle-runtime-ktx-2.9.4.pom",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-runtime-ktx:2.11.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-runtime-ktx-android",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1764,7 +1988,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.4",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.1",
       "artifacts": [
         "lifecycle-runtime-ktx.aar"
       ],
@@ -1778,7 +2002,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-viewmodel",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1786,13 +2010,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel/2.9.4/lifecycle-viewmodel-2.9.4.pom",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-viewmodel:2.11.1",
       "artifacts": [
-        "lifecycle-viewmodel-2.9.4.aar"
+        "lifecycle-viewmodel-2.11.1.aar"
       ],
       "notices": [
         {
-          "source": "lifecycle-viewmodel-2.9.4.aar!META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt",
+          "source": "lifecycle-viewmodel-2.11.1.aar!META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1800,7 +2024,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-viewmodel-android",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1808,13 +2032,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-viewmodel-android:2.9.4",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-viewmodel-android:2.11.1",
       "artifacts": [
-        "lifecycle-viewmodel-release.aar"
+        "lifecycle-viewmodel.aar"
       ],
       "notices": [
         {
-          "source": "lifecycle-viewmodel-release.aar!META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt",
+          "source": "lifecycle-viewmodel.aar!META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1822,7 +2046,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-viewmodel-compose",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1830,14 +2054,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-compose/2.9.4/lifecycle-viewmodel-compose-2.9.4.pom",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-viewmodel-compose:2.11.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-viewmodel-compose-android",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1845,13 +2069,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-viewmodel-compose-android:2.9.4",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.1",
       "artifacts": [
-        "lifecycle-viewmodel-compose-release.aar"
+        "lifecycle-viewmodel-compose.aar"
       ],
       "notices": [
         {
-          "source": "lifecycle-viewmodel-compose-release.aar!META-INF/androidx/lifecycle/lifecycle-viewmodel-compose/LICENSE.txt",
+          "source": "lifecycle-viewmodel-compose.aar!META-INF/androidx/lifecycle/lifecycle-viewmodel-compose/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1859,7 +2083,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-viewmodel-ktx",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1867,13 +2091,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1",
       "artifacts": [
-        "lifecycle-viewmodel-ktx-2.9.4.aar"
+        "lifecycle-viewmodel-ktx-2.11.1.aar"
       ],
       "notices": [
         {
-          "source": "lifecycle-viewmodel-ktx-2.9.4.aar!META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt",
+          "source": "lifecycle-viewmodel-ktx-2.11.1.aar!META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1881,7 +2105,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-viewmodel-savedstate",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1889,14 +2113,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-savedstate/2.9.4/lifecycle-viewmodel-savedstate-2.9.4.pom",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android",
-      "version": "2.9.4",
+      "version": "2.11.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1904,13 +2128,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.4",
+      "licenseMetadata": "Maven POM: androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.1",
       "artifacts": [
-        "lifecycle-viewmodel-savedstate-release.aar"
+        "lifecycle-viewmodel-savedstate.aar"
       ],
       "notices": [
         {
-          "source": "lifecycle-viewmodel-savedstate-release.aar!META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt",
+          "source": "lifecycle-viewmodel-savedstate.aar!META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1926,7 +2150,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.loader:loader:1.0.0",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/loader/loader/1.0.0/loader-1.0.0.pom",
       "artifacts": [
         "loader-1.0.0.aar"
       ],
@@ -1934,8 +2158,8 @@
     },
     {
       "ecosystem": "Maven",
-      "name": "androidx.localbroadcastmanager:localbroadcastmanager",
-      "version": "1.0.0",
+      "name": "androidx.navigation:navigation-common",
+      "version": "2.10.2",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1943,16 +2167,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.localbroadcastmanager:localbroadcastmanager:1.0.0",
-      "artifacts": [
-        "localbroadcastmanager-1.0.0.aar"
-      ],
+      "licenseMetadata": "Maven POM: androidx.navigation:navigation-common:2.10.2",
+      "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
-      "name": "androidx.navigation:navigation-common",
-      "version": "2.8.9",
+      "name": "androidx.navigation:navigation-common-android",
+      "version": "2.10.2",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1960,35 +2182,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.navigation:navigation-common:2.8.9",
+      "licenseMetadata": "Maven POM: androidx.navigation:navigation-common-android:2.10.2",
       "artifacts": [
-        "navigation-common-2.8.9.aar"
+        "navigation-common.aar"
       ],
       "notices": [
         {
-          "source": "navigation-common-2.8.9.aar!META-INF/androidx/navigation/navigation-common/LICENSE.txt",
-          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
-        }
-      ]
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "androidx.navigation:navigation-common-ktx",
-      "version": "2.8.9",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: androidx.navigation:navigation-common-ktx:2.8.9",
-      "artifacts": [
-        "navigation-common-ktx-2.8.9.aar"
-      ],
-      "notices": [
-        {
-          "source": "navigation-common-ktx-2.8.9.aar!META-INF/androidx/navigation/navigation-common-ktx/LICENSE.txt",
+          "source": "navigation-common.aar!META-INF/androidx/navigation/navigation-common/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -1996,7 +2196,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.navigation:navigation-compose",
-      "version": "2.8.9",
+      "version": "2.10.2",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2004,13 +2204,28 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.navigation:navigation-compose:2.8.9",
+      "licenseMetadata": "Maven POM: androidx.navigation:navigation-compose:2.10.2",
+      "artifacts": [],
+      "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "androidx.navigation:navigation-compose-android",
+      "version": "2.10.2",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: androidx.navigation:navigation-compose-android:2.10.2",
       "artifacts": [
-        "navigation-compose-2.8.9.aar"
+        "navigation-compose.aar"
       ],
       "notices": [
         {
-          "source": "navigation-compose-2.8.9.aar!META-INF/androidx/navigation/navigation-compose/LICENSE.txt",
+          "source": "navigation-compose.aar!META-INF/androidx/navigation/navigation-compose/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -2018,7 +2233,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.navigation:navigation-runtime",
-      "version": "2.8.9",
+      "version": "2.10.2",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2026,21 +2241,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.navigation:navigation-runtime:2.8.9",
-      "artifacts": [
-        "navigation-runtime-2.8.9.aar"
-      ],
-      "notices": [
-        {
-          "source": "navigation-runtime-2.8.9.aar!META-INF/androidx/navigation/navigation-runtime/LICENSE.txt",
-          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
-        }
-      ]
+      "licenseMetadata": "Maven POM: androidx.navigation:navigation-runtime:2.10.2",
+      "artifacts": [],
+      "notices": []
     },
     {
       "ecosystem": "Maven",
-      "name": "androidx.navigation:navigation-runtime-ktx",
-      "version": "2.8.9",
+      "name": "androidx.navigation:navigation-runtime-android",
+      "version": "2.10.2",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2048,13 +2256,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.navigation:navigation-runtime-ktx:2.8.9",
+      "licenseMetadata": "Maven POM: androidx.navigation:navigation-runtime-android:2.10.2",
       "artifacts": [
-        "navigation-runtime-ktx-2.8.9.aar"
+        "navigation-runtime.aar"
       ],
       "notices": [
         {
-          "source": "navigation-runtime-ktx-2.8.9.aar!META-INF/androidx/navigation/navigation-runtime-ktx/LICENSE.txt",
+          "source": "navigation-runtime.aar!META-INF/androidx/navigation/navigation-runtime/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -2135,23 +2343,6 @@
     },
     {
       "ecosystem": "Maven",
-      "name": "androidx.print:print",
-      "version": "1.0.0",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: androidx.print:print:1.0.0",
-      "artifacts": [
-        "print-1.0.0.aar"
-      ],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
       "name": "androidx.profileinstaller:profileinstaller",
       "version": "1.4.1",
       "licenses": [
@@ -2175,7 +2366,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.recyclerview:recyclerview",
-      "version": "1.1.0",
+      "version": "1.2.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2183,9 +2374,9 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.recyclerview:recyclerview:1.1.0",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/recyclerview/recyclerview/1.2.1/recyclerview-1.2.1.pom",
       "artifacts": [
-        "recyclerview-1.1.0.aar"
+        "recyclerview-1.2.1.aar"
       ],
       "notices": []
     },
@@ -2209,7 +2400,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.savedstate:savedstate",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2217,14 +2408,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate/1.4.0/savedstate-1.4.0.pom",
+      "licenseMetadata": "Maven POM: androidx.savedstate:savedstate:1.5.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.savedstate:savedstate-android",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2232,7 +2423,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-android/1.4.0/savedstate-android-1.4.0.pom",
+      "licenseMetadata": "Maven POM: androidx.savedstate:savedstate-android:1.5.0",
       "artifacts": [
         "savedstate.aar"
       ],
@@ -2246,7 +2437,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.savedstate:savedstate-compose",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2254,14 +2445,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-compose/1.4.0/savedstate-compose-1.4.0.pom",
+      "licenseMetadata": "Maven POM: androidx.savedstate:savedstate-compose:1.5.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.savedstate:savedstate-compose-android",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2269,7 +2460,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-compose-android/1.4.0/savedstate-compose-android-1.4.0.pom",
+      "licenseMetadata": "Maven POM: androidx.savedstate:savedstate-compose-android:1.5.0",
       "artifacts": [
         "savedstate-compose.aar"
       ],
@@ -2283,7 +2474,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.savedstate:savedstate-ktx",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2291,13 +2482,13 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-ktx/1.4.0/savedstate-ktx-1.4.0.pom",
+      "licenseMetadata": "Maven POM: androidx.savedstate:savedstate-ktx:1.5.0",
       "artifacts": [
-        "savedstate-ktx-1.4.0.aar"
+        "savedstate-ktx-1.5.0.aar"
       ],
       "notices": [
         {
-          "source": "savedstate-ktx-1.4.0.aar!META-INF/androidx/savedstate/savedstate-ktx/LICENSE.txt",
+          "source": "savedstate-ktx-1.5.0.aar!META-INF/androidx/savedstate/savedstate-ktx/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
@@ -2305,7 +2496,7 @@
     {
       "ecosystem": "Maven",
       "name": "androidx.security:security-crypto",
-      "version": "1.1.0-alpha06",
+      "version": "1.1.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2313,32 +2504,20 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.security:security-crypto:1.1.0-alpha06",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/security/security-crypto/1.1.0/security-crypto-1.1.0.pom",
       "artifacts": [
-        "security-crypto-1.1.0-alpha06.aar"
+        "security-crypto-1.1.0.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "security-crypto-1.1.0.aar!META-INF/androidx/security/security-crypto/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "androidx.startup:startup-runtime",
-      "version": "1.1.1",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: androidx.startup:startup-runtime:1.1.1",
-      "artifacts": [
-        "startup-runtime-1.1.1.aar"
-      ],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "androidx.tracing:tracing",
       "version": "1.2.0",
       "licenses": [
         {
@@ -2347,16 +2526,21 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.tracing:tracing:1.2.0",
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/startup/startup-runtime/1.2.0/startup-runtime-1.2.0.pom",
       "artifacts": [
-        "tracing-1.2.0.aar"
+        "startup-runtime-1.2.0.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "startup-runtime-1.2.0.aar!META-INF/androidx/startup/startup-runtime/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
-      "name": "androidx.transition:transition",
-      "version": "1.6.0",
+      "name": "androidx.tracing:tracing",
+      "version": "2.0.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2364,16 +2548,48 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: androidx.transition:transition:1.6.0",
+      "licenseMetadata": "Maven POM: androidx.tracing:tracing:2.0.1",
+      "artifacts": [],
+      "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "androidx.tracing:tracing-android",
+      "version": "2.0.1",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: androidx.tracing:tracing-android:2.0.1",
       "artifacts": [
-        "transition-1.6.0.aar"
+        "tracing.aar"
       ],
       "notices": [
         {
-          "source": "transition-1.6.0.aar!META-INF/androidx/transition/transition/LICENSE.txt",
+          "source": "tracing.aar!META-INF/androidx/tracing/tracing/LICENSE.txt",
           "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
         }
       ]
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "androidx.transition:transition",
+      "version": "1.5.0",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "https://dl.google.com/dl/android/maven2/androidx/transition/transition/1.5.0/transition-1.5.0.pom",
+      "artifacts": [
+        "transition-1.5.0.aar"
+      ],
+      "notices": []
     },
     {
       "ecosystem": "Maven",
@@ -2530,7 +2746,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: com.caverock:androidsvg-aar:1.4",
+      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/caverock/androidsvg-aar/1.4/androidsvg-aar-1.4.pom",
       "artifacts": [
         "androidsvg-aar-1.4.aar"
       ],
@@ -2556,7 +2772,7 @@
     {
       "ecosystem": "Maven",
       "name": "com.google.android.material:material",
-      "version": "1.11.0",
+      "version": "1.14.0",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2564,9 +2780,9 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: com.google.android.material:material:1.11.0",
+      "licenseMetadata": "Maven POM: com.google.android.material:material:1.14.0",
       "artifacts": [
-        "material-1.11.0.aar"
+        "material-1.14.0.aar"
       ],
       "notices": []
     },
@@ -2581,7 +2797,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.8.9/gson-2.8.9.pom",
+      "licenseMetadata": "Maven POM: com.google.code.gson:gson:2.8.9",
       "artifacts": [
         "gson-2.8.9.jar"
       ],
@@ -2641,39 +2857,58 @@
     {
       "ecosystem": "Maven",
       "name": "com.materialkolor:material-color-utilities",
-      "version": "4.1.1",
+      "version": "6.1.0",
       "licenses": [
         {
           "name": "The MIT License",
           "url": "https://github.com/jordond/materialkolor/blob/master/LICENSE",
           "spdx": "MIT"
+        },
+        {
+          "name": "Apache License, Version 2.0 (upstream Material Color Utilities)",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/materialkolor/material-color-utilities/4.1.1/material-color-utilities-4.1.1.pom",
+      "licenseMetadata": "Maven POM: com.materialkolor:material-color-utilities:6.1.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "com.materialkolor:material-color-utilities-android",
-      "version": "4.1.1",
+      "version": "6.1.0",
       "licenses": [
         {
           "name": "The MIT License",
           "url": "https://github.com/jordond/materialkolor/blob/master/LICENSE",
           "spdx": "MIT"
+        },
+        {
+          "name": "Apache License, Version 2.0 (upstream Material Color Utilities)",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/materialkolor/material-color-utilities-android/4.1.1/material-color-utilities-android-4.1.1.pom",
+      "licenseMetadata": "Maven POM: com.materialkolor:material-color-utilities-android:6.1.0",
       "artifacts": [
         "material-color-utilities.aar"
       ],
-      "notices": []
+      "notices": [
+        {
+          "source": "material-color-utilities.aar!META-INF/LICENSE-MaterialKolor",
+          "text": "3a67e69687ccd8cfdb7f184d2f8e9f9b7cb91b399496863b8be79a0e45d324b7"
+        },
+        {
+          "source": "material-color-utilities.aar!META-INF/LICENSE-material-color-utilities",
+          "text": "2e6ae1237222754cc121c664dda5d63156199db7aea428d37437cc7f5d5eec22"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "com.mikepenz:multiplatform-markdown-renderer",
-      "version": "0.39.2",
+      "version": "0.46.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -2681,14 +2916,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/mikepenz/multiplatform-markdown-renderer/0.39.2/multiplatform-markdown-renderer-0.39.2.pom",
+      "licenseMetadata": "Maven POM: com.mikepenz:multiplatform-markdown-renderer:0.46.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "com.mikepenz:multiplatform-markdown-renderer-android",
-      "version": "0.39.2",
+      "version": "0.46.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -2696,7 +2931,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/mikepenz/multiplatform-markdown-renderer-android/0.39.2/multiplatform-markdown-renderer-android-0.39.2.pom",
+      "licenseMetadata": "Maven POM: com.mikepenz:multiplatform-markdown-renderer-android:0.46.0",
       "artifacts": [
         "multiplatform-markdown-renderer.aar"
       ],
@@ -2705,7 +2940,7 @@
     {
       "ecosystem": "Maven",
       "name": "com.mikepenz:multiplatform-markdown-renderer-coil3",
-      "version": "0.39.2",
+      "version": "0.46.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -2713,14 +2948,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/mikepenz/multiplatform-markdown-renderer-coil3/0.39.2/multiplatform-markdown-renderer-coil3-0.39.2.pom",
+      "licenseMetadata": "Maven POM: com.mikepenz:multiplatform-markdown-renderer-coil3:0.46.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "com.mikepenz:multiplatform-markdown-renderer-coil3-android",
-      "version": "0.39.2",
+      "version": "0.46.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -2728,7 +2963,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/mikepenz/multiplatform-markdown-renderer-coil3-android/0.39.2/multiplatform-markdown-renderer-coil3-android-0.39.2.pom",
+      "licenseMetadata": "Maven POM: com.mikepenz:multiplatform-markdown-renderer-coil3-android:0.46.0",
       "artifacts": [
         "multiplatform-markdown-renderer-coil3.aar"
       ],
@@ -2737,7 +2972,7 @@
     {
       "ecosystem": "Maven",
       "name": "com.mikepenz:multiplatform-markdown-renderer-m3",
-      "version": "0.39.2",
+      "version": "0.46.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -2745,14 +2980,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/mikepenz/multiplatform-markdown-renderer-m3/0.39.2/multiplatform-markdown-renderer-m3-0.39.2.pom",
+      "licenseMetadata": "Maven POM: com.mikepenz:multiplatform-markdown-renderer-m3:0.46.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "com.mikepenz:multiplatform-markdown-renderer-m3-android",
-      "version": "0.39.2",
+      "version": "0.46.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -2760,7 +2995,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/mikepenz/multiplatform-markdown-renderer-m3-android/0.39.2/multiplatform-markdown-renderer-m3-android-0.39.2.pom",
+      "licenseMetadata": "Maven POM: com.mikepenz:multiplatform-markdown-renderer-m3-android:0.46.0",
       "artifacts": [
         "multiplatform-markdown-renderer-m3.aar"
       ],
@@ -2769,29 +3004,39 @@
     {
       "ecosystem": "Maven",
       "name": "com.squareup.okhttp3:okhttp",
-      "version": "4.12.0",
+      "version": "5.5.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
-          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: com.squareup.okhttp3:okhttp:4.12.0",
-      "artifacts": [
-        "okhttp-4.12.0.jar"
-      ],
-      "notices": [
+      "licenseMetadata": "Maven POM: com.squareup.okhttp3:okhttp:5.5.1",
+      "artifacts": [],
+      "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "com.squareup.okhttp3:okhttp-android",
+      "version": "5.5.1",
+      "licenses": [
         {
-          "source": "okhttp-4.12.0.jar!okhttp3/internal/publicsuffix/NOTICE",
-          "text": "8a9c58fbded5ea3474315e4a9824ca8b1486098a1a03e897e0b19419d5e1876a"
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
         }
-      ]
+      ],
+      "licenseMetadata": "Maven POM: com.squareup.okhttp3:okhttp-android:5.5.1",
+      "artifacts": [
+        "okhttp.aar"
+      ],
+      "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "com.squareup.okio:okio",
-      "version": "3.15.0",
+      "version": "3.18.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2799,14 +3044,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio/3.15.0/okio-3.15.0.pom",
+      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio/3.18.1/okio-3.18.1.pom",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "com.squareup.okio:okio-jvm",
-      "version": "3.15.0",
+      "version": "3.18.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2814,16 +3059,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.15.0/okio-jvm-3.15.0.pom",
+      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.18.1/okio-jvm-3.18.1.pom",
       "artifacts": [
-        "okio-jvm-3.15.0.jar"
+        "okio-jvm-3.18.1.jar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "dev.drewhamilton.poko:poko-annotations",
-      "version": "0.21.1",
+      "version": "0.23.2",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2831,14 +3076,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/dev/drewhamilton/poko/poko-annotations/0.21.1/poko-annotations-0.21.1.pom",
+      "licenseMetadata": "Maven POM: dev.drewhamilton.poko:poko-annotations:0.23.2",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "dev.drewhamilton.poko:poko-annotations-jvm",
-      "version": "0.21.1",
+      "version": "0.23.2",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -2846,16 +3091,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/dev/drewhamilton/poko/poko-annotations-jvm/0.21.1/poko-annotations-jvm-0.21.1.pom",
+      "licenseMetadata": "Maven POM: dev.drewhamilton.poko:poko-annotations-jvm:0.23.2",
       "artifacts": [
-        "poko-annotations-jvm-0.21.1.jar"
+        "poko-annotations-jvm-0.23.2.jar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "io.coil-kt.coil3:coil",
-      "version": "3.3.0",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -2863,14 +3108,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/io/coil-kt/coil3/coil/3.3.0/coil-3.3.0.pom",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil:3.6.3",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "io.coil-kt.coil3:coil-android",
-      "version": "3.3.0",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -2878,16 +3123,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/io/coil-kt/coil3/coil-android/3.3.0/coil-android-3.3.0.pom",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-android:3.6.3",
       "artifacts": [
-        "coil-release.aar"
+        "coil.aar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "io.coil-kt.coil3:coil-compose",
-      "version": "3.3.0",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -2895,14 +3140,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/io/coil-kt/coil3/coil-compose/3.3.0/coil-compose-3.3.0.pom",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-compose:3.6.3",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "io.coil-kt.coil3:coil-compose-android",
-      "version": "3.3.0",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -2910,16 +3155,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/io/coil-kt/coil3/coil-compose-android/3.3.0/coil-compose-android-3.3.0.pom",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-compose-android:3.6.3",
       "artifacts": [
-        "coil-compose-release.aar"
+        "coil-compose.aar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "io.coil-kt.coil3:coil-compose-core",
-      "version": "3.3.0",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -2927,14 +3172,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/io/coil-kt/coil3/coil-compose-core/3.3.0/coil-compose-core-3.3.0.pom",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-compose-core:3.6.3",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "io.coil-kt.coil3:coil-compose-core-android",
-      "version": "3.3.0",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -2942,16 +3187,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/io/coil-kt/coil3/coil-compose-core-android/3.3.0/coil-compose-core-android-3.3.0.pom",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-compose-core-android:3.6.3",
       "artifacts": [
-        "coil-compose-core-release.aar"
+        "coil-compose-core.aar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "io.coil-kt.coil3:coil-core",
-      "version": "3.3.0",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -2959,14 +3204,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/io/coil-kt/coil3/coil-core/3.3.0/coil-core-3.3.0.pom",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-core:3.6.3",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "io.coil-kt.coil3:coil-core-android",
-      "version": "3.3.0",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -2974,16 +3219,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/io/coil-kt/coil3/coil-core-android/3.3.0/coil-core-android-3.3.0.pom",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-core-android:3.6.3",
       "artifacts": [
-        "coil-core-release.aar"
+        "coil-core.aar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "io.coil-kt.coil3:coil-network-core",
-      "version": "3.3.0",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -2991,14 +3236,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/io/coil-kt/coil3/coil-network-core/3.3.0/coil-network-core-3.3.0.pom",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-network-core:3.6.3",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "io.coil-kt.coil3:coil-network-core-android",
-      "version": "3.3.0",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -3006,16 +3251,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/io/coil-kt/coil3/coil-network-core-android/3.3.0/coil-network-core-android-3.3.0.pom",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-network-core-android:3.6.3",
       "artifacts": [
-        "coil-network-core-release.aar"
+        "coil-network-core.aar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "io.coil-kt.coil3:coil-network-okhttp",
-      "version": "3.3.0",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -3023,14 +3268,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-network-okhttp:3.3.0",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-network-okhttp:3.6.3",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
-      "name": "io.coil-kt.coil3:coil-network-okhttp-jvm",
-      "version": "3.3.0",
+      "name": "io.coil-kt.coil3:coil-network-okhttp-android",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -3038,16 +3283,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-network-okhttp-jvm:3.3.0",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-network-okhttp-android:3.6.3",
       "artifacts": [
-        "coil-network-okhttp-jvm-3.3.0.jar"
+        "coil-network-okhttp.aar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "io.coil-kt.coil3:coil-svg",
-      "version": "3.3.0",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -3055,14 +3300,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-svg:3.3.0",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-svg:3.6.3",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "io.coil-kt.coil3:coil-svg-android",
-      "version": "3.3.0",
+      "version": "3.6.3",
       "licenses": [
         {
           "name": "The Apache License, Version 2.0",
@@ -3070,9 +3315,9 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-svg-android:3.3.0",
+      "licenseMetadata": "Maven POM: io.coil-kt.coil3:coil-svg-android:3.6.3",
       "artifacts": [
-        "coil-svg-release.aar"
+        "coil-svg.aar"
       ],
       "notices": []
     },
@@ -3123,36 +3368,6 @@
     },
     {
       "ecosystem": "Maven",
-      "name": "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel",
-      "version": "2.9.6",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel/2.9.6/lifecycle-viewmodel-2.9.6.pom",
-      "artifacts": [],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-savedstate",
-      "version": "2.9.6",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/androidx/lifecycle/lifecycle-viewmodel-savedstate/2.9.6/lifecycle-viewmodel-savedstate-2.9.6.pom",
-      "artifacts": [],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
       "name": "org.jetbrains.androidx.savedstate:savedstate",
       "version": "1.3.6",
       "licenses": [
@@ -3184,7 +3399,7 @@
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.compose.animation:animation",
-      "version": "1.11.1",
+      "version": "1.12.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3192,14 +3407,36 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/animation/animation/1.11.1/animation-1.11.1.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.animation:animation:1.12.1",
       "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "org.jetbrains.compose.animation:animation-android",
+      "version": "1.12.1",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.animation:animation-android:1.12.1",
+      "artifacts": [
+        "animation.aar"
+      ],
+      "notices": [
+        {
+          "source": "animation.aar!META-INF/org/jetbrains/compose/animation/animation/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.compose.animation:animation-core",
-      "version": "1.11.1",
+      "version": "1.12.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3207,14 +3444,36 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/animation/animation-core/1.11.1/animation-core-1.11.1.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.animation:animation-core:1.12.1",
       "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "org.jetbrains.compose.animation:animation-core-android",
+      "version": "1.12.1",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.animation:animation-core-android:1.12.1",
+      "artifacts": [
+        "animation-core.aar"
+      ],
+      "notices": [
+        {
+          "source": "animation-core.aar!META-INF/org/jetbrains/compose/animation/animation-core/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.compose.foundation:foundation",
-      "version": "1.11.1",
+      "version": "1.12.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3222,14 +3481,36 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/foundation/foundation/1.11.1/foundation-1.11.1.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.foundation:foundation:1.12.1",
       "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "org.jetbrains.compose.foundation:foundation-android",
+      "version": "1.12.1",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.foundation:foundation-android:1.12.1",
+      "artifacts": [
+        "foundation.aar"
+      ],
+      "notices": [
+        {
+          "source": "foundation.aar!META-INF/org/jetbrains/compose/foundation/foundation/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.compose.foundation:foundation-layout",
-      "version": "1.11.1",
+      "version": "1.12.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3237,14 +3518,36 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/foundation/foundation-layout/1.11.1/foundation-layout-1.11.1.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.foundation:foundation-layout:1.12.1",
       "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "org.jetbrains.compose.foundation:foundation-layout-android",
+      "version": "1.12.1",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.foundation:foundation-layout-android:1.12.1",
+      "artifacts": [
+        "foundation-layout.aar"
+      ],
+      "notices": [
+        {
+          "source": "foundation-layout.aar!META-INF/org/jetbrains/compose/foundation/foundation-layout/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.compose.material3:material3-window-size-class",
-      "version": "1.9.0",
+      "version": "1.12.0-alpha03",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3252,14 +3555,36 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/material3/material3-window-size-class/1.9.0/material3-window-size-class-1.9.0.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.material3:material3-window-size-class:1.12.0-alpha03",
       "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "org.jetbrains.compose.material3:material3-window-size-class-android",
+      "version": "1.12.0-alpha03",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.material3:material3-window-size-class-android:1.12.0-alpha03",
+      "artifacts": [
+        "material3-window-size-class.aar"
+      ],
+      "notices": [
+        {
+          "source": "material3-window-size-class.aar!META-INF/org/jetbrains/compose/material3/material3-window-size-class/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.compose.runtime:runtime",
-      "version": "1.11.1",
+      "version": "1.12.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3267,14 +3592,36 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/runtime/runtime/1.11.1/runtime-1.11.1.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.runtime:runtime:1.12.1",
       "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "org.jetbrains.compose.runtime:runtime-android",
+      "version": "1.12.1",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.runtime:runtime-android:1.12.1",
+      "artifacts": [
+        "runtime.aar"
+      ],
+      "notices": [
+        {
+          "source": "runtime.aar!META-INF/org/jetbrains/compose/runtime/runtime/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.compose.runtime:runtime-saveable",
-      "version": "1.11.1",
+      "version": "1.12.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3282,14 +3629,36 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/runtime/runtime-saveable/1.11.1/runtime-saveable-1.11.1.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.runtime:runtime-saveable:1.12.1",
       "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "org.jetbrains.compose.runtime:runtime-saveable-android",
+      "version": "1.12.1",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.runtime:runtime-saveable-android:1.12.1",
+      "artifacts": [
+        "runtime-saveable.aar"
+      ],
+      "notices": [
+        {
+          "source": "runtime-saveable.aar!META-INF/org/jetbrains/compose/runtime/runtime-saveable/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.compose.ui:ui",
-      "version": "1.11.1",
+      "version": "1.12.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3297,14 +3666,36 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui/1.11.1/ui-1.11.1.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.ui:ui:1.12.1",
       "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "org.jetbrains.compose.ui:ui-android",
+      "version": "1.12.1",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.ui:ui-android:1.12.1",
+      "artifacts": [
+        "ui.aar"
+      ],
+      "notices": [
+        {
+          "source": "ui.aar!META-INF/org/jetbrains/compose/ui/ui/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.compose.ui:ui-geometry",
-      "version": "1.11.1",
+      "version": "1.12.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3312,14 +3703,36 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-geometry/1.11.1/ui-geometry-1.11.1.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.ui:ui-geometry:1.12.1",
       "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "org.jetbrains.compose.ui:ui-geometry-android",
+      "version": "1.12.1",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.ui:ui-geometry-android:1.12.1",
+      "artifacts": [
+        "ui-geometry.aar"
+      ],
+      "notices": [
+        {
+          "source": "ui-geometry.aar!META-INF/org/jetbrains/compose/ui/ui-geometry/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.compose.ui:ui-graphics",
-      "version": "1.11.1",
+      "version": "1.12.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3327,14 +3740,36 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-graphics/1.11.1/ui-graphics-1.11.1.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.ui:ui-graphics:1.12.1",
       "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "org.jetbrains.compose.ui:ui-graphics-android",
+      "version": "1.12.1",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.ui:ui-graphics-android:1.12.1",
+      "artifacts": [
+        "ui-graphics.aar"
+      ],
+      "notices": [
+        {
+          "source": "ui-graphics.aar!META-INF/org/jetbrains/compose/ui/ui-graphics/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.compose.ui:ui-text",
-      "version": "1.11.1",
+      "version": "1.12.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3342,14 +3777,36 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-text/1.11.1/ui-text-1.11.1.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.ui:ui-text:1.12.1",
       "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "org.jetbrains.compose.ui:ui-text-android",
+      "version": "1.12.1",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.ui:ui-text-android:1.12.1",
+      "artifacts": [
+        "ui-text.aar"
+      ],
+      "notices": [
+        {
+          "source": "ui-text.aar!META-INF/org/jetbrains/compose/ui/ui-text/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.compose.ui:ui-unit",
-      "version": "1.11.1",
+      "version": "1.12.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3357,14 +3814,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-unit/1.11.1/ui-unit-1.11.1.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.ui:ui-unit:1.12.1",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
-      "name": "org.jetbrains.compose.ui:ui-util",
-      "version": "1.11.1",
+      "name": "org.jetbrains.compose.ui:ui-unit-android",
+      "version": "1.12.1",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3372,9 +3829,53 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-util/1.11.1/ui-util-1.11.1.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.ui:ui-unit-android:1.12.1",
+      "artifacts": [
+        "ui-unit.aar"
+      ],
+      "notices": [
+        {
+          "source": "ui-unit.aar!META-INF/org/jetbrains/compose/ui/ui-unit/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "org.jetbrains.compose.ui:ui-util",
+      "version": "1.12.1",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.ui:ui-util:1.12.1",
       "artifacts": [],
       "notices": []
+    },
+    {
+      "ecosystem": "Maven",
+      "name": "org.jetbrains.compose.ui:ui-util-android",
+      "version": "1.12.1",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "licenseMetadata": "Maven POM: org.jetbrains.compose.ui:ui-util-android:1.12.1",
+      "artifacts": [
+        "ui-util.aar"
+      ],
+      "notices": [
+        {
+          "source": "ui-util.aar!META-INF/org/jetbrains/compose/ui/ui-util/LICENSE.txt",
+          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
+        }
+      ]
     },
     {
       "ecosystem": "Maven",
@@ -3387,14 +3888,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-bom/1.8.22/kotlin-bom-1.8.22.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.kotlin:kotlin-bom:1.8.22",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.kotlin:kotlin-stdlib",
-      "version": "2.4.10",
+      "version": "2.5.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -3402,16 +3903,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.10/kotlin-stdlib-2.4.10.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.kotlin:kotlin-stdlib:2.5.0",
       "artifacts": [
-        "kotlin-stdlib-2.4.10.jar"
+        "kotlin-stdlib-2.5.0.jar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.kotlin:kotlin-stdlib-common",
-      "version": "2.4.10",
+      "version": "2.5.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -3419,48 +3920,46 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/2.4.10/kotlin-stdlib-common-2.4.10.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.kotlin:kotlin-stdlib-common:2.5.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
-      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk7",
-      "version": "1.8.22",
+      "name": "org.jetbrains.kotlinx:atomicfu",
+      "version": "0.28.0",
       "licenses": [
         {
-          "name": "The Apache License, Version 2.0",
-          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.8.22/kotlin-stdlib-jdk7-1.8.22.pom",
-      "artifacts": [
-        "kotlin-stdlib-jdk7-1.8.22.jar"
-      ],
+      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/atomicfu/0.28.0/atomicfu-0.28.0.pom",
+      "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
-      "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
-      "version": "1.8.22",
+      "name": "org.jetbrains.kotlinx:atomicfu-jvm",
+      "version": "0.28.0",
       "licenses": [
         {
-          "name": "The Apache License, Version 2.0",
-          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.8.22/kotlin-stdlib-jdk8-1.8.22.pom",
+      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/atomicfu-jvm/0.28.0/atomicfu-jvm-0.28.0.pom",
       "artifacts": [
-        "kotlin-stdlib-jdk8-1.8.22.jar"
+        "atomicfu-jvm-0.28.0.jar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.kotlinx:kotlinx-collections-immutable",
-      "version": "0.4.0",
+      "version": "0.5.2",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -3468,14 +3967,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-collections-immutable/0.4.0/kotlinx-collections-immutable-0.4.0.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.2",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.kotlinx:kotlinx-collections-immutable-jvm",
-      "version": "0.4.0",
+      "version": "0.5.2",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -3483,16 +3982,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-collections-immutable-jvm/0.4.0/kotlinx-collections-immutable-jvm-0.4.0.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.kotlinx:kotlinx-collections-immutable-jvm:0.5.2",
       "artifacts": [
-        "kotlinx-collections-immutable-jvm-0.4.0.jar"
+        "kotlinx-collections-immutable-jvm-0.5.2.jar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
-      "version": "1.10.2",
+      "version": "1.11.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -3500,16 +3999,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.10.2/kotlinx-coroutines-android-1.10.2.pom",
+      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.11.0/kotlinx-coroutines-android-1.11.0.pom",
       "artifacts": [
-        "kotlinx-coroutines-android-1.10.2.jar"
+        "kotlinx-coroutines-android-1.11.0.jar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.kotlinx:kotlinx-coroutines-bom",
-      "version": "1.10.2",
+      "version": "1.11.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -3517,14 +4016,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.10.2/kotlinx-coroutines-bom-1.10.2.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
-      "version": "1.10.2",
+      "version": "1.11.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -3532,14 +4031,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.10.2/kotlinx-coroutines-core-1.10.2.pom",
+      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.11.0/kotlinx-coroutines-core-1.11.0.pom",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm",
-      "version": "1.10.2",
+      "version": "1.11.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -3547,16 +4046,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.10.2/kotlinx-coroutines-core-jvm-1.10.2.pom",
+      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.11.0/kotlinx-coroutines-core-jvm-1.11.0.pom",
       "artifacts": [
-        "kotlinx-coroutines-core-jvm-1.10.2.jar"
+        "kotlinx-coroutines-core-jvm-1.11.0.jar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.kotlinx:kotlinx-serialization-bom",
-      "version": "1.9.0",
+      "version": "1.13.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -3564,14 +4063,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-bom/1.9.0/kotlinx-serialization-bom-1.9.0.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.kotlinx:kotlinx-serialization-core",
-      "version": "1.9.0",
+      "version": "1.13.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -3579,14 +4078,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.9.0/kotlinx-serialization-core-1.9.0.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm",
-      "version": "1.9.0",
+      "version": "1.13.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -3594,16 +4093,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.9.0/kotlinx-serialization-core-jvm-1.9.0.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0",
       "artifacts": [
-        "kotlinx-serialization-core-jvm-1.9.0.jar"
+        "kotlinx-serialization-core-jvm-1.13.0.jar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.kotlinx:kotlinx-serialization-json",
-      "version": "1.9.0",
+      "version": "1.13.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -3611,14 +4110,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json/1.9.0/kotlinx-serialization-json-1.9.0.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm",
-      "version": "1.9.0",
+      "version": "1.13.0",
       "licenses": [
         {
           "name": "Apache-2.0",
@@ -3626,9 +4125,9 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.9.0/kotlinx-serialization-json-jvm-1.9.0.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0",
       "artifacts": [
-        "kotlinx-serialization-json-jvm-1.9.0.jar"
+        "kotlinx-serialization-json-jvm-1.13.0.jar"
       ],
       "notices": []
     },
@@ -3652,7 +4151,7 @@
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains:markdown",
-      "version": "0.7.3",
+      "version": "0.7.17",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3660,14 +4159,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/markdown/0.7.3/markdown-0.7.3.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains:markdown:0.7.17",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jetbrains:markdown-jvm",
-      "version": "0.7.3",
+      "version": "0.7.17",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3675,16 +4174,16 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/org/jetbrains/markdown-jvm/0.7.3/markdown-jvm-0.7.3.pom",
+      "licenseMetadata": "Maven POM: org.jetbrains:markdown-jvm:0.7.17",
       "artifacts": [
-        "markdown-jvm-0.7.3.jar"
+        "markdown-jvm-0.7.17.jar"
       ],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "org.jsoup:jsoup",
-      "version": "1.23.2",
+      "version": "1.24.1",
       "licenses": [
         {
           "name": "The MIT License",
@@ -3692,13 +4191,13 @@
           "spdx": "MIT"
         }
       ],
-      "licenseMetadata": "Maven POM: org.jsoup:jsoup:1.23.2",
+      "licenseMetadata": "Maven POM: org.jsoup:jsoup:1.24.1",
       "artifacts": [
-        "jsoup-1.23.2.jar"
+        "jsoup-1.24.1.jar"
       ],
       "notices": [
         {
-          "source": "jsoup-1.23.2.jar!META-INF/jsoup/LICENSE",
+          "source": "jsoup-1.24.1.jar!META-INF/jsoup/LICENSE",
           "text": "f5d724c5818010c61bff2e177f5b6452434bc054807522bf241940bca8b1d6b1"
         }
       ]
@@ -3740,7 +4239,7 @@
     {
       "ecosystem": "Maven",
       "name": "top.yukonga.miuix.kmp:miuix-core",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3748,14 +4247,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/top/yukonga/miuix/kmp/miuix-core/0.9.3/miuix-core-0.9.3.pom",
+      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-core:0.9.4",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "top.yukonga.miuix.kmp:miuix-core-android",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3763,7 +4262,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/top/yukonga/miuix/kmp/miuix-core-android/0.9.3/miuix-core-android-0.9.3.pom",
+      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-core-android:0.9.4",
       "artifacts": [
         "miuix-core.aar"
       ],
@@ -3772,7 +4271,7 @@
     {
       "ecosystem": "Maven",
       "name": "top.yukonga.miuix.kmp:miuix-preference",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3780,14 +4279,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/top/yukonga/miuix/kmp/miuix-preference/0.9.3/miuix-preference-0.9.3.pom",
+      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-preference:0.9.4",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "top.yukonga.miuix.kmp:miuix-preference-android",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3795,7 +4294,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/top/yukonga/miuix/kmp/miuix-preference-android/0.9.3/miuix-preference-android-0.9.3.pom",
+      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-preference-android:0.9.4",
       "artifacts": [
         "miuix-preference.aar"
       ],
@@ -3804,7 +4303,7 @@
     {
       "ecosystem": "Maven",
       "name": "top.yukonga.miuix.kmp:miuix-shader",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3812,14 +4311,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/top/yukonga/miuix/kmp/miuix-shader/0.9.3/miuix-shader-0.9.3.pom",
+      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-shader:0.9.4",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "top.yukonga.miuix.kmp:miuix-shader-android",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3827,7 +4326,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-shader-android:0.9.3",
+      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-shader-android:0.9.4",
       "artifacts": [
         "miuix-shader.aar"
       ],
@@ -3836,7 +4335,7 @@
     {
       "ecosystem": "Maven",
       "name": "top.yukonga.miuix.kmp:miuix-squircle",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3844,14 +4343,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/top/yukonga/miuix/kmp/miuix-squircle/0.9.3/miuix-squircle-0.9.3.pom",
+      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-squircle:0.9.4",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "top.yukonga.miuix.kmp:miuix-squircle-android",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3859,7 +4358,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/top/yukonga/miuix/kmp/miuix-squircle-android/0.9.3/miuix-squircle-android-0.9.3.pom",
+      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-squircle-android:0.9.4",
       "artifacts": [
         "miuix-squircle.aar"
       ],
@@ -3868,7 +4367,7 @@
     {
       "ecosystem": "Maven",
       "name": "top.yukonga.miuix.kmp:miuix-ui",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3876,14 +4375,14 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/top/yukonga/miuix/kmp/miuix-ui/0.9.3/miuix-ui-0.9.3.pom",
+      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-ui:0.9.4",
       "artifacts": [],
       "notices": []
     },
     {
       "ecosystem": "Maven",
       "name": "top.yukonga.miuix.kmp:miuix-ui-android",
-      "version": "0.9.3",
+      "version": "0.9.4",
       "licenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -3891,7 +4390,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "https://repo.maven.apache.org/maven2/top/yukonga/miuix/kmp/miuix-ui-android/0.9.3/miuix-ui-android-0.9.3.pom",
+      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-ui-android:0.9.4",
       "artifacts": [
         "miuix-ui.aar"
       ],

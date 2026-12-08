@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package takagi.ru.monica.github
 
 import android.content.Intent
@@ -47,6 +49,30 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MediumFlexibleTopAppBar
+import androidx.compose.material3.ShortNavigationBar
+import androidx.compose.material3.ShortNavigationBarItem
+import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.WideNavigationRail
+import androidx.compose.material3.WideNavigationRailDefaults
+import androidx.compose.material3.WideNavigationRailItem
+import androidx.compose.material3.rememberWideNavigationRailState
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import takagi.ru.monica.github.design.GithubExpressiveShapes
+import takagi.ru.monica.github.design.GithubExpressiveSizes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.VerticalDivider
+import takagi.ru.monica.github.design.GithubTonalPillBadge
+import takagi.ru.monica.github.design.githubCanvasColor
+import takagi.ru.monica.github.design.githubCardColor
+import takagi.ru.monica.github.design.githubChromeColor
+import takagi.ru.monica.github.design.githubChromeDividerColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -266,11 +292,19 @@ internal fun GithubScaffold(
     contentMaxWidth: Dp = GithubAdaptiveLayout.wideContentMaxWidth,
     content: @Composable (Modifier) -> Unit
 ) {
+    val expressive = designStyle == DesignStyle.MATERIAL
+    val canvasColor = githubCanvasColor()
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
-        modifier = modifier,
+        modifier = if (expressive) modifier.nestedScroll(scrollBehavior.nestedScrollConnection) else modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(if (expressive) githubChromeColor() else canvasColor),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
                 GithubTopAppBar(
                     destination = destination,
                     session = session,
@@ -278,14 +312,18 @@ internal fun GithubScaffold(
                     onOpenExplore = { onDestinationSelected(GithubDestination.EXPLORE) },
                     onOpenProfile = { onDestinationSelected(GithubDestination.PROFILE) },
                     onOpenSettings = onOpenSettings,
+                    scrollBehavior = if (expressive) scrollBehavior else null,
                     modifier = Modifier.widthIn(max = contentMaxWidth).fillMaxWidth()
                 )
+                if (expressive) {
+                    HorizontalDivider(thickness = 1.dp, color = githubChromeDividerColor())
+                }
             }
         },
         bottomBar = {
             if (showBottomNavigation) GithubBottomNavigation(destination, designStyle, onDestinationSelected)
         },
-        containerColor = MaterialTheme.colorScheme.background
+        containerColor = canvasColor
     ) { padding ->
         Box(
             modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding),
@@ -305,62 +343,129 @@ internal fun GithubTopAppBar(
     onOpenExplore: () -> Unit,
     onOpenProfile: () -> Unit,
     onOpenSettings: () -> Unit,
+    scrollBehavior: TopAppBarScrollBehavior? = null,
     modifier: Modifier = Modifier
 ) {
     val title = destinationLabel(destination)
-    TopAppBar(
-        modifier = modifier,
-        title = {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.SemiBold
-            )
-        },
-        actions = {
-            when (destination) {
-                GithubDestination.HOME -> {
+    val expressive = LocalDesignStyle.current == DesignStyle.MATERIAL
+    val chromeColor = githubChromeColor()
+    val actionsContent: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {
+        val tonalColors = IconButtonDefaults.filledTonalIconButtonColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = MaterialTheme.colorScheme.onSurface
+        )
+        val accentColors = IconButtonDefaults.filledTonalIconButtonColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+        )
+        when (destination) {
+            GithubDestination.HOME -> {
+                if (expressive) {
+                    FilledTonalIconButton(
+                        onClick = onOpenExplore,
+                        shapes = IconButtonDefaults.shapes(),
+                        colors = tonalColors,
+                        modifier = Modifier.sizeIn(minWidth = GithubExpressiveSizes.minimumTouchTarget, minHeight = GithubExpressiveSizes.minimumTouchTarget)
+                    ) {
+                        Icon(Icons.Default.Search, contentDescription = stringResource(R.string.github_explore))
+                    }
+                } else {
                     IconButton(onClick = onOpenExplore) {
-                        Icon(
-                            Icons.Default.Search,
-                            contentDescription = stringResource(R.string.github_explore)
+                        Icon(Icons.Default.Search, contentDescription = stringResource(R.string.github_explore))
+                    }
+                }
+                val account = (session as? GithubSession.SignedIn)?.account
+                IconButton(onClick = onOpenProfile) {
+                    if (account != null) {
+                        GithubAvatar(
+                            login = account.login,
+                            avatarUrl = account.avatarUrl,
+                            size = 34.dp,
+                            shape = if (expressive) GithubExpressiveShapes.heroBadge else androidx.compose.foundation.shape.CircleShape
+                        )
+                    } else {
+                        Icon(Icons.Default.Person, contentDescription = stringResource(R.string.github_profile))
+                    }
+                }
+            }
+            GithubDestination.EXPLORE -> {
+                if (expressive) {
+                    FilledTonalIconButton(
+                        onClick = onOpenInbox,
+                        shapes = IconButtonDefaults.shapes(),
+                        colors = tonalColors,
+                        modifier = Modifier.sizeIn(minWidth = GithubExpressiveSizes.minimumTouchTarget, minHeight = GithubExpressiveSizes.minimumTouchTarget)
+                    ) {
+                        Icon(Icons.Default.Notifications, contentDescription = stringResource(R.string.github_inbox))
+                    }
+                } else {
+                    IconButton(onClick = onOpenInbox) {
+                        Icon(Icons.Default.Notifications, contentDescription = stringResource(R.string.github_inbox))
+                    }
+                }
+            }
+            GithubDestination.PROFILE -> Unit
+            GithubDestination.INBOX -> Unit
+            GithubDestination.STORE -> Unit
+        }
+        if (expressive) {
+            FilledTonalIconButton(
+                onClick = onOpenSettings,
+                shapes = IconButtonDefaults.shapes(),
+                colors = accentColors,
+                modifier = Modifier.padding(end = 6.dp).sizeIn(minWidth = GithubExpressiveSizes.minimumTouchTarget, minHeight = GithubExpressiveSizes.minimumTouchTarget)
+            ) {
+                Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.github_settings))
+            }
+        } else {
+            IconButton(onClick = onOpenSettings) {
+                Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.github_settings))
+            }
+        }
+    }
+    if (expressive) {
+        val signedInAccount = (session as? GithubSession.SignedIn)?.account
+        MediumFlexibleTopAppBar(
+            modifier = modifier,
+            title = {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = title,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    if (destination == GithubDestination.HOME && signedInAccount != null) {
+                        GithubTonalPillBadge(
+                            text = "@${signedInAccount.login}",
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                     }
-                    val account = (session as? GithubSession.SignedIn)?.account
-                    IconButton(onClick = onOpenProfile) {
-                        if (account != null) {
-                            GithubAvatar(
-                                login = account.login,
-                                avatarUrl = account.avatarUrl,
-                                size = 30.dp
-                            )
-                        } else {
-                            Icon(
-                                Icons.Default.Person,
-                                contentDescription = stringResource(R.string.github_profile)
-                            )
-                        }
-                    }
                 }
-                GithubDestination.EXPLORE -> IconButton(onClick = onOpenInbox) {
-                    Icon(
-                        Icons.Default.Notifications,
-                        contentDescription = stringResource(R.string.github_inbox)
-                    )
-                }
-                GithubDestination.PROFILE -> Unit
-                GithubDestination.INBOX -> Unit
-                GithubDestination.STORE -> Unit
-            }
-            IconButton(onClick = onOpenSettings) {
-                Icon(
-                    Icons.Default.Settings,
-                    contentDescription = stringResource(R.string.github_settings)
+            },
+            actions = actionsContent,
+            scrollBehavior = scrollBehavior,
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = chromeColor,
+                scrolledContainerColor = chromeColor
+            )
+        )
+    } else {
+        TopAppBar(
+            modifier = modifier,
+            title = {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.SemiBold
                 )
-            }
-        },
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
-    )
+            },
+            actions = actionsContent,
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
+        )
+    }
 }
 
 @Composable
@@ -382,22 +487,48 @@ internal fun GithubBottomNavigation(
         }
         return
     }
+    if (designStyle == DesignStyle.MATERIAL) {
+        Column(modifier = Modifier.fillMaxWidth().background(githubChromeColor())) {
+        HorizontalDivider(thickness = 1.dp, color = githubChromeDividerColor())
+        ShortNavigationBar(containerColor = githubChromeColor()) {
+            githubNavigationItems.forEach { item ->
+                val selected = destination == item.destination
+                ShortNavigationBarItem(
+                    selected = selected,
+                    onClick = { onDestinationSelected(item.destination) },
+                    icon = {
+                        Icon(
+                            if (selected) item.icon else item.outlinedIcon,
+                            contentDescription = null
+                        )
+                    },
+                    label = {
+                        Text(
+                            navigationLabel(item.destination, designStyle),
+                            maxLines = 2,
+                            softWrap = true,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                        )
+                    }
+                )
+            }
+        }
+        }
+        return
+    }
     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
         githubNavigationItems.forEach { item ->
             NavigationBarItem(
                 selected = destination == item.destination,
                 onClick = { onDestinationSelected(item.destination) },
                 icon = {
-                    Icon(
-                        if (destination == item.destination || designStyle != DesignStyle.MATERIAL) item.icon else item.outlinedIcon,
-                        contentDescription = null
-                    )
+                    Icon(item.icon, contentDescription = null)
                 },
                 label = {
                     Text(
                         navigationLabel(item.destination, designStyle),
-                        maxLines = if (designStyle == DesignStyle.MATERIAL) 2 else 1,
-                        softWrap = designStyle == DesignStyle.MATERIAL,
+                        maxLines = 1,
+                        softWrap = false,
                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                     )
                 }
@@ -441,10 +572,42 @@ internal fun GithubNavigationRail(
     onDestinationSelected: (GithubDestination) -> Unit
 ) {
     val expressive = LocalDesignStyle.current == DesignStyle.MATERIAL
+    if (expressive) {
+        val railState = rememberWideNavigationRailState()
+        Row(modifier = Modifier.fillMaxHeight()) {
+        WideNavigationRail(
+            state = railState,
+            colors = WideNavigationRailDefaults.colors(containerColor = githubChromeColor())
+        ) {
+            githubNavigationItems.forEach { item ->
+                val selected = destination == item.destination
+                WideNavigationRailItem(
+                    railExpanded = false,
+                    selected = selected,
+                    onClick = { onDestinationSelected(item.destination) },
+                    icon = {
+                        Icon(
+                            if (selected) item.icon else item.outlinedIcon,
+                            contentDescription = null
+                        )
+                    },
+                    label = {
+                        Text(
+                            navigationLabel(item.destination, LocalDesignStyle.current),
+                            maxLines = 2,
+                            softWrap = true,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                        )
+                    }
+                )
+            }
+        }
+        VerticalDivider(thickness = 1.dp, color = githubChromeDividerColor())
+        }
+        return
+    }
     NavigationRail(
-        modifier = Modifier
-            .width(if (expressive) GithubAdaptiveLayout.navigationRailWidth else 80.dp)
-            .fillMaxHeight(),
+        modifier = Modifier.width(80.dp).fillMaxHeight(),
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow
     ) {
         Column(
@@ -458,17 +621,12 @@ internal fun GithubNavigationRail(
                 NavigationRailItem(
                     selected = destination == item.destination,
                     onClick = { onDestinationSelected(item.destination) },
-                    icon = {
-                        Icon(
-                            if (destination == item.destination || !expressive) item.icon else item.outlinedIcon,
-                            contentDescription = null
-                        )
-                    },
+                    icon = { Icon(item.icon, contentDescription = null) },
                     label = {
                         Text(
                             navigationLabel(item.destination, LocalDesignStyle.current),
-                            maxLines = if (expressive) 2 else 1,
-                            softWrap = expressive,
+                            maxLines = 1,
+                            softWrap = false,
                             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                     }

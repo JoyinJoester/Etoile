@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package takagi.ru.monica.github.feature.profile
 
 import androidx.compose.foundation.layout.Arrangement
@@ -28,8 +30,17 @@ import androidx.compose.material.icons.filled.ManageAccounts
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.Whatshot
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ContainedLoadingIndicator
+import takagi.ru.monica.github.component.GithubSegmentedGroup
+import takagi.ru.monica.github.component.GithubSegmentedItem
+import takagi.ru.monica.github.design.githubCardBorder
+import takagi.ru.monica.github.design.githubCardColor
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -105,7 +116,8 @@ fun ProfileScreen(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        CircularProgressIndicator()
+                        if (LocalDesignStyle.current == DesignStyle.MATERIAL) ContainedLoadingIndicator()
+                        else CircularProgressIndicator()
                     }
 
                     GithubSession.SignedOut -> GithubAuthPromptCard(
@@ -137,43 +149,63 @@ fun ProfileScreen(
                                 )
                                 GithubSectionHeader(
                                     title = stringResource(R.string.github_profile_links),
+                                    icon = Icons.Default.ManageAccounts,
+                                    iconContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                    iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                     compact = true
                                 )
-                                GithubPreferenceGroup {
-                                    GithubPreferenceRow(
-                                        Icons.Default.ManageAccounts,
-                                        stringResource(R.string.github_manage_accounts),
-                                        stringResource(R.string.github_saved_accounts_count, savedAccountCount),
-                                        onClick = onManageAccounts
-                                    )
-                                    GithubPreferenceGroupDivider()
-                                    GithubPreferenceRow(
-                                        Icons.Default.Star,
-                                        stringResource(R.string.github_starred),
-                                        stringResource(R.string.github_manage),
-                                        onClick = onOpenStarred
-                                    )
-                                    GithubPreferenceGroupDivider()
-                                    GithubPreferenceRow(
-                                        Icons.Default.Public,
-                                        stringResource(R.string.github_organizations),
-                                        stringResource(R.string.github_open),
-                                        onClick = onOpenOrganizations
-                                    )
-                                    GithubPreferenceGroupDivider()
-                                    GithubPreferenceRow(
-                                        Icons.Default.Block,
-                                        stringResource(R.string.github_blocked_users),
-                                        stringResource(R.string.github_open),
-                                        onClick = onOpenBlockedUsers
-                                    )
-                                    GithubPreferenceGroupDivider()
-                                    GithubPreferenceRow(
-                                        Icons.AutoMirrored.Filled.Logout,
-                                        stringResource(R.string.github_sign_out),
-                                        account.login,
-                                        onClick = onSignOut
-                                    )
+                                val scheme = MaterialTheme.colorScheme
+                                GithubSegmentedGroup {
+                                    GithubSegmentedItem(index = 0, count = 5) {
+                                        GithubPreferenceRow(
+                                            Icons.Default.ManageAccounts,
+                                            stringResource(R.string.github_manage_accounts),
+                                            stringResource(R.string.github_saved_accounts_count, savedAccountCount),
+                                            iconContainerColor = scheme.primaryContainer,
+                                            iconTint = scheme.onPrimaryContainer,
+                                            onClick = onManageAccounts
+                                        )
+                                    }
+                                    GithubSegmentedItem(index = 1, count = 5) {
+                                        GithubPreferenceRow(
+                                            Icons.Default.Star,
+                                            stringResource(R.string.github_starred),
+                                            stringResource(R.string.github_manage),
+                                            iconContainerColor = scheme.tertiaryContainer,
+                                            iconTint = scheme.onTertiaryContainer,
+                                            onClick = onOpenStarred
+                                        )
+                                    }
+                                    GithubSegmentedItem(index = 2, count = 5) {
+                                        GithubPreferenceRow(
+                                            Icons.Default.Public,
+                                            stringResource(R.string.github_organizations),
+                                            stringResource(R.string.github_open),
+                                            iconContainerColor = scheme.secondaryContainer,
+                                            iconTint = scheme.onSecondaryContainer,
+                                            onClick = onOpenOrganizations
+                                        )
+                                    }
+                                    GithubSegmentedItem(index = 3, count = 5) {
+                                        GithubPreferenceRow(
+                                            Icons.Default.Block,
+                                            stringResource(R.string.github_blocked_users),
+                                            stringResource(R.string.github_open),
+                                            iconContainerColor = scheme.surfaceContainerHigh,
+                                            iconTint = scheme.onSurfaceVariant,
+                                            onClick = onOpenBlockedUsers
+                                        )
+                                    }
+                                    GithubSegmentedItem(index = 4, count = 5) {
+                                        GithubPreferenceRow(
+                                            Icons.AutoMirrored.Filled.Logout,
+                                            stringResource(R.string.github_sign_out),
+                                            account.login,
+                                            iconContainerColor = scheme.errorContainer,
+                                            iconTint = scheme.onErrorContainer,
+                                            onClick = onSignOut
+                                        )
+                                    }
                                 }
                             }
                             val activity: @Composable () -> Unit = {
@@ -217,26 +249,65 @@ fun ProfileScreen(
 private fun ProfileHeader(account: GithubAccount) {
     if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
         Surface(
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            shape = GithubExpressiveShapes.container,
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+            shape = GithubExpressiveShapes.prominent,
             color = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            border = githubCardBorder(highlighted = true)
         ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    GithubAvatar(login = account.login, avatarUrl = account.avatarUrl,
-                        size = 56.dp, shape = GithubExpressiveShapes.compact)
+            Column(modifier = Modifier.padding(22.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(82.dp)
+                            .background(
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
+                                GithubExpressiveShapes.avatarExpressive
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        GithubAvatar(
+                            login = account.login,
+                            avatarUrl = account.avatarUrl,
+                            size = 72.dp,
+                            shape = GithubExpressiveShapes.avatarExpressive,
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        )
+                    }
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(account.name ?: account.login,
-                            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-                        GithubTechnicalLabel(text = "@${account.login}", color = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.padding(top = 2.dp))
+                        Text(
+                            account.name?.takeIf(String::isNotBlank) ?: account.login,
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.ExtraBold,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Surface(
+                            shape = GithubExpressiveShapes.pill,
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.42f),
+                            border = githubCardBorder(),
+                            modifier = Modifier.padding(top = 6.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.github_user_handle, account.login),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
+                            )
+                        }
                     }
                 }
                 account.bio?.takeIf(String::isNotBlank)?.let { bio ->
-                    Text(bio, style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.padding(top = 12.dp))
+                    Text(
+                        bio,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.9f),
+                        modifier = Modifier.padding(top = 14.dp)
+                    )
                 }
             }
         }
@@ -290,6 +361,38 @@ private fun ProfileMetrics(
     onOpenFollowers: () -> Unit,
     onOpenFollowing: () -> Unit
 ) {
+    if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            GithubMetric(
+                account.publicRepositories.toString(),
+                stringResource(R.string.github_repositories),
+                MaterialTheme.colorScheme.primary,
+                Modifier.weight(1f),
+                onClick = onOpenRepositories,
+                compact = true
+            )
+            GithubMetric(
+                account.followers.toString(),
+                stringResource(R.string.github_followers),
+                MaterialTheme.colorScheme.secondary,
+                Modifier.weight(1f),
+                onClick = onOpenFollowers,
+                compact = true
+            )
+            GithubMetric(
+                account.following.toString(),
+                stringResource(R.string.github_following),
+                MaterialTheme.colorScheme.tertiary,
+                Modifier.weight(1f),
+                onClick = onOpenFollowing,
+                compact = true
+            )
+        }
+        return
+    }
     Surface(
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         shape = GithubExpressiveShapes.container,
@@ -347,14 +450,18 @@ private fun ProfileMetricLayout(
 private fun ContributionSection(profileState: ProfileUiState) {
     GithubSectionHeader(
         title = stringResource(R.string.github_profile_contributions_title),
+        icon = Icons.Default.GridOn,
+        iconContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+        iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
         compact = true
     )
     Surface(
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
         shape = GithubExpressiveShapes.container,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+        color = githubCardColor(),
+        border = githubCardBorder()
     ) {
-        Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+        Column(modifier = Modifier.fillMaxWidth().padding(18.dp)) {
             when {
                 profileState.calendar != null -> {
                     ProfileMetricLayout(
@@ -416,6 +523,9 @@ private fun AchievementSection(states: List<GithubProfileAchievementState>) {
     if (states.isEmpty()) return
     GithubSectionHeader(
         title = stringResource(R.string.github_profile_achievements_title),
+        icon = Icons.Default.EmojiEvents,
+        iconContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
+        iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
         compact = true
     )
     BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 8.dp)) {
@@ -439,24 +549,47 @@ private fun GithubAchievementTile(
     modifier: Modifier = Modifier
 ) {
     val alpha = if (state.unlocked) 1f else 0.35f
+    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Surface(
         modifier = modifier
-            .heightIn(min = 112.dp)
+            .heightIn(min = 118.dp)
             .alpha(alpha),
-        shape = GithubExpressiveShapes.control,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+        shape = if (material) RoundedCornerShape(20.dp) else GithubExpressiveShapes.control,
+        color = githubCardColor(),
+        border = githubCardBorder(highlighted = state.unlocked && material)
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Icon(
-                imageVector = state.achievement.icon(),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(26.dp)
-            )
+            if (material) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .background(
+                            if (state.unlocked) MaterialTheme.colorScheme.secondaryContainer
+                            else MaterialTheme.colorScheme.surfaceContainerHigh,
+                            GithubExpressiveShapes.cloverBadge
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = state.achievement.icon(),
+                        contentDescription = null,
+                        tint = if (state.unlocked) MaterialTheme.colorScheme.onSecondaryContainer
+                            else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+            } else {
+                Icon(
+                    imageVector = state.achievement.icon(),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(26.dp)
+                )
+            }
             Spacer(Modifier.height(6.dp))
             Text(
                 text = stringResource(state.achievement.titleRes()),
@@ -536,12 +669,16 @@ private fun ReadmeSection(
     val readme = profileState.readme ?: return
     GithubSectionHeader(
         title = stringResource(R.string.github_profile_readme_title),
+        icon = Icons.Default.Description,
+        iconContainerColor = MaterialTheme.colorScheme.primaryContainer,
+        iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
         compact = true
     )
     Surface(
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
         shape = GithubExpressiveShapes.container,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+        color = githubCardColor(),
+        border = githubCardBorder()
     ) {
         MarkdownPreviewText(
             markdown = readme,

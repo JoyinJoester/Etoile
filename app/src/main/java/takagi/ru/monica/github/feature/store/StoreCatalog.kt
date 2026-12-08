@@ -54,6 +54,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.filled.Link
 import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.design.LocalDesignStyle
+import takagi.ru.monica.github.design.GithubIconShapeContainer
+import takagi.ru.monica.github.design.GithubMetaTag
+import takagi.ru.monica.github.design.githubCardBorder
+import takagi.ru.monica.github.design.githubCardColor
+import takagi.ru.monica.github.design.githubLanguageColor
 import takagi.ru.monica.github.component.GithubModalBottomSheet
 import takagi.ru.monica.github.component.GithubPreferenceGroup
 import takagi.ru.monica.github.component.GithubPreferenceRow
@@ -249,9 +254,10 @@ internal fun StoreFdroidRow(
 ) {
     Surface(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        shape = GithubExpressiveShapes.compact,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+        modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
+        shape = GithubExpressiveShapes.container,
+        color = githubCardColor(),
+        border = githubCardBorder()
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
@@ -464,31 +470,45 @@ private fun StoreSourceEditor(
 }
 
 /** 商店磁贴：应用名 + 所有者 + 简介 + 星标，双列平铺。 */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun StoreAppTile(
     repository: GithubRepository,
     onClick: () -> Unit
 ) {
+    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Surface(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
-        shape = GithubExpressiveShapes.control,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+        shape = if (material) GithubExpressiveShapes.container else GithubExpressiveShapes.control,
+        color = githubCardColor(),
+        border = githubCardBorder()
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.Android,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(26.dp)
-                )
-                Spacer(Modifier.width(8.dp))
+                if (material) {
+                    GithubIconShapeContainer(
+                        icon = Icons.Default.Android,
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        size = 38.dp,
+                        iconSize = 20.dp
+                    )
+                    Spacer(Modifier.width(10.dp))
+                } else {
+                    Icon(
+                        imageVector = Icons.Default.Android,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(26.dp)
+                    )
+                    Spacer(Modifier.width(8.dp))
+                }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = repository.name,
                         style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -501,33 +521,55 @@ internal fun StoreAppTile(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 8.dp)
+                modifier = Modifier.padding(top = 10.dp)
             )
-            Row(
-                modifier = Modifier.padding(top = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Star,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(14.dp)
-                )
-                Spacer(Modifier.width(4.dp))
-                GithubTechnicalLabel(text = repository.stars.toString())
-                Spacer(Modifier.weight(1f))
-                Box(
-                    modifier = Modifier
-                        .size(8.dp)
-                        .background(
-                            color = MaterialTheme.colorScheme.tertiary,
-                            shape = RoundedCornerShape(999.dp)
-                        )
-                )
-                Spacer(Modifier.width(6.dp))
-                GithubTechnicalLabel(
-                    text = repository.language ?: stringResource(R.string.github_unknown_language)
-                )
+            if (material) {
+                FlowRow(
+                    modifier = Modifier.padding(top = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    GithubMetaTag(
+                        text = repository.stars.toString(),
+                        icon = Icons.Default.Star,
+                        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        iconTint = MaterialTheme.colorScheme.primary
+                    )
+                    GithubMetaTag(
+                        text = repository.language ?: stringResource(R.string.github_unknown_language),
+                        dotColor = githubLanguageColor(repository.language) ?: MaterialTheme.colorScheme.tertiary,
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f),
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                }
+            } else {
+                Row(
+                    modifier = Modifier.padding(top = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Star,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    GithubTechnicalLabel(text = repository.stars.toString())
+                    Spacer(Modifier.weight(1f))
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .background(
+                                color = MaterialTheme.colorScheme.tertiary,
+                                shape = RoundedCornerShape(999.dp)
+                            )
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    GithubTechnicalLabel(
+                        text = repository.language ?: stringResource(R.string.github_unknown_language)
+                    )
+                }
             }
         }
     }

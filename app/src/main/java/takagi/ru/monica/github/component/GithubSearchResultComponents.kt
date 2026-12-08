@@ -30,7 +30,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import takagi.ru.monica.R
+import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.design.GithubExpressiveShapes
+import takagi.ru.monica.github.design.GithubIconShapeContainer
+import takagi.ru.monica.github.design.GithubMetaTag
+import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.domain.GithubIssueSearchResult
 import takagi.ru.monica.github.domain.GithubIssueSearchType
 import takagi.ru.monica.github.domain.GithubIssueState
@@ -56,19 +60,30 @@ fun GithubIssueSearchResultRow(
             .githubCollectionPadding()
     ) {
         Row(verticalAlignment = Alignment.Top) {
-            Icon(
-                imageVector = when (result.type) {
-                    GithubIssueSearchType.PULL_REQUEST -> Icons.AutoMirrored.Filled.CallSplit
-                    GithubIssueSearchType.ISSUE -> if (result.state == GithubIssueState.OPEN) {
-                        Icons.Default.RadioButtonChecked
-                    } else {
-                        Icons.Default.CheckCircle
-                    }
-                },
-                contentDescription = null,
-                tint = accent,
-                modifier = Modifier.padding(top = 2.dp).size(20.dp)
-            )
+            val statusIcon = when (result.type) {
+                GithubIssueSearchType.PULL_REQUEST -> Icons.AutoMirrored.Filled.CallSplit
+                GithubIssueSearchType.ISSUE -> if (result.state == GithubIssueState.OPEN) {
+                    Icons.Default.RadioButtonChecked
+                } else {
+                    Icons.Default.CheckCircle
+                }
+            }
+            if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
+                GithubIconShapeContainer(
+                    icon = statusIcon,
+                    containerColor = accent.copy(alpha = 0.16f),
+                    contentColor = accent,
+                    size = 40.dp,
+                    iconSize = 19.dp
+                )
+            } else {
+                Icon(
+                    imageVector = statusIcon,
+                    contentDescription = null,
+                    tint = accent,
+                    modifier = Modifier.padding(top = 2.dp).size(20.dp)
+                )
+            }
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -150,16 +165,9 @@ private fun SearchResultTypeBadge(result: GithubIssueSearchResult, accent: Color
         result.isDraft -> stringResource(R.string.github_pr_draft)
         else -> stringResource(R.string.github_pr_search_badge)
     }
-    Surface(
-        shape = GithubExpressiveShapes.compact,
-        color = accent.copy(alpha = 0.12f)
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = accent,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-        )
-    }
+    GithubMetaTag(
+        text = label,
+        containerColor = accent.copy(alpha = 0.15f),
+        contentColor = accent
+    )
 }

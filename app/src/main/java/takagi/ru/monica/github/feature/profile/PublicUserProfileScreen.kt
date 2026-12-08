@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package takagi.ru.monica.github.feature.profile
 
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +26,12 @@ import androidx.compose.material.icons.filled.Work
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ContainedLoadingIndicator
+import takagi.ru.monica.data.DesignStyle
+import takagi.ru.monica.github.design.LocalDesignStyle
+import androidx.compose.foundation.background
+import takagi.ru.monica.github.design.githubCardBorder
+import takagi.ru.monica.github.design.githubCardColor
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -111,7 +119,8 @@ fun PublicUserProfileScreen(
                 onOpenExternal = onOpenExternal
             )
             state.isLoadingUser -> Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
+                if (LocalDesignStyle.current == DesignStyle.MATERIAL) ContainedLoadingIndicator()
+                else CircularProgressIndicator()
             }
             state.userError -> GithubMessageState(
                 title = stringResource(R.string.github_public_profile_error),
@@ -237,7 +246,8 @@ private fun PublicUserContributionSection(
     Surface(
         modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
         shape = GithubExpressiveShapes.container,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+        color = githubCardColor(),
+        border = githubCardBorder()
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
             when {
@@ -303,7 +313,7 @@ private fun PublicUserReadmeSection(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = GithubExpressiveShapes.container,
-                color = MaterialTheme.colorScheme.surfaceContainerLow
+                color = githubCardColor()
             ) {
                 MarkdownPreviewText(
                     markdown = state.readme,
@@ -340,30 +350,76 @@ private fun PublicUserHeader(
     onSignIn: () -> Unit,
     onOpenExternal: (String) -> Unit
 ) {
+    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Column(modifier = Modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            GithubAvatar(
-                login = user.login,
-                avatarUrl = user.avatarUrl,
-                size = 72.dp,
-                shape = GithubExpressiveShapes.container
-            )
-            Spacer(Modifier.width(14.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(user.name ?: user.login, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+        val identityCard: @Composable () -> Unit = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (material) {
+                    Box(
+                        modifier = Modifier
+                            .size(82.dp)
+                            .background(
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
+                                GithubExpressiveShapes.avatarExpressive
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        GithubAvatar(
+                            login = user.login,
+                            avatarUrl = user.avatarUrl,
+                            size = 72.dp,
+                            shape = GithubExpressiveShapes.avatarExpressive,
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        )
+                    }
+                } else {
+                    GithubAvatar(
+                        login = user.login,
+                        avatarUrl = user.avatarUrl,
+                        size = 72.dp,
+                        shape = GithubExpressiveShapes.container
+                    )
+                }
+                Spacer(Modifier.width(14.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        user.name ?: user.login,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = if (material) FontWeight.ExtraBold else FontWeight.SemiBold
+                    )
+                    Text(
+                        stringResource(R.string.github_user_handle, user.login),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = if (material) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.78f)
+                            else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            user.bio?.takeIf(String::isNotBlank)?.let {
                 Text(
-                    stringResource(R.string.github_user_handle, user.login),
+                    it,
                     style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = if (material) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.9f)
+                        else MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(top = 14.dp),
                 )
             }
         }
-        user.bio?.takeIf(String::isNotBlank)?.let {
-            Text(
-                it,
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.padding(top = 14.dp),
-            )
+        if (material) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = GithubExpressiveShapes.prominent,
+                color = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                border = githubCardBorder(highlighted = true)
+            ) {
+                Column(modifier = Modifier.padding(20.dp)) {
+                    identityCard()
+                }
+            }
+        } else {
+            identityCard()
         }
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = 16.dp),

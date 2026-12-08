@@ -91,7 +91,11 @@ import takagi.ru.monica.github.component.GithubSectionHeader
 import takagi.ru.monica.github.component.GithubSheetHeader
 import takagi.ru.monica.github.component.GithubUserMetadataLine
 import takagi.ru.monica.github.component.GithubUserGroup
+import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.design.GithubExpressiveShapes
+import takagi.ru.monica.github.design.GithubIconShapeContainer
+import takagi.ru.monica.github.design.GithubMetaTag
+import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.domain.GithubIssue
 import takagi.ru.monica.github.domain.GithubIssueComment
 import takagi.ru.monica.github.domain.GithubIssueCommentDraft
@@ -695,21 +699,26 @@ private fun IssueRow(
         modifier = modifier.fillMaxWidth().githubCollectionSurface().heightIn(min = 56.dp)
             .clickable(role = Role.Button, onClick = onClick).githubCollectionPadding()
     ) {
+        val material = LocalDesignStyle.current == DesignStyle.MATERIAL
+        val statusAccent = if (issue.state == GithubIssueState.OPEN) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.tertiary
+        val statusIcon = if (issue.state == GithubIssueState.OPEN) Icons.Default.RadioButtonChecked else Icons.Default.CheckCircle
         Row(verticalAlignment = Alignment.Top) {
-            Icon(
-                imageVector = if (issue.state == GithubIssueState.OPEN) {
-                    Icons.Default.RadioButtonChecked
-                } else {
-                    Icons.Default.CheckCircle
-                },
-                contentDescription = null,
-                tint = if (issue.state == GithubIssueState.OPEN) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.colorScheme.tertiary
-                },
-                modifier = Modifier.padding(top = 1.dp).size(18.dp)
-            )
+            if (material) {
+                GithubIconShapeContainer(
+                    icon = statusIcon,
+                    containerColor = statusAccent.copy(alpha = 0.16f),
+                    contentColor = statusAccent,
+                    size = 40.dp,
+                    iconSize = 19.dp
+                )
+            } else {
+                Icon(
+                    imageVector = statusIcon,
+                    contentDescription = null,
+                    tint = statusAccent,
+                    modifier = Modifier.padding(top = 1.dp).size(18.dp)
+                )
+            }
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -729,23 +738,31 @@ private fun IssueRow(
                     ),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 4.dp)
+                    modifier = Modifier.padding(top = 5.dp)
                 )
             }
             if (issue.comments > 0) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        Icons.Default.ChatBubbleOutline,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                if (material) {
+                    GithubMetaTag(
+                        text = issue.comments.toString(),
+                        icon = Icons.Default.ChatBubbleOutline,
+                        modifier = Modifier.padding(start = 8.dp)
                     )
-                    Spacer(Modifier.width(4.dp))
-                    Text(
-                        issue.comments.toString(),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                } else {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            Icons.Default.ChatBubbleOutline,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text(
+                            issue.comments.toString(),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
             }
         }

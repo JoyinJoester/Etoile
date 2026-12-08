@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package takagi.ru.monica.github.feature.auth
 
 import androidx.compose.foundation.layout.Arrangement
@@ -44,7 +46,13 @@ import androidx.compose.ui.unit.dp
 import takagi.ru.monica.R
 import takagi.ru.monica.github.component.GithubAvatar
 import takagi.ru.monica.github.component.GithubDetailScaffold
+import androidx.compose.material3.ButtonDefaults
+import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.design.GithubExpressiveShapes
+import takagi.ru.monica.github.design.LocalDesignStyle
+import takagi.ru.monica.github.design.githubCardBorder
+import takagi.ru.monica.github.design.githubCardColor
+import takagi.ru.monica.github.design.githubHighlightedCardColor
 import takagi.ru.monica.github.domain.GithubAccount
 import takagi.ru.monica.github.domain.GithubSession
 
@@ -141,7 +149,19 @@ fun GithubAccountsScreen(
             }
 
             additionalAccountsContent()
-            Button(
+            val material = LocalDesignStyle.current == DesignStyle.MATERIAL
+            if (material) {
+                Button(
+                    onClick = onAddAccount,
+                    enabled = !state.isAccountActionRunning,
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.fillMaxWidth().padding(top = 20.dp).heightIn(min = 52.dp)
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.github_add_account), style = MaterialTheme.typography.labelLarge)
+                }
+            } else Button(
                 onClick = onAddAccount,
                 enabled = !state.isAccountActionRunning,
                 modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
@@ -204,12 +224,13 @@ private fun GithubAccountRow(
                 account.login
             }
         },
-        shape = GithubExpressiveShapes.control,
+        shape = GithubExpressiveShapes.container,
         color = if (selected) {
-            MaterialTheme.colorScheme.secondaryContainer
+            githubHighlightedCardColor()
         } else {
-            MaterialTheme.colorScheme.surfaceContainerLow
-        }
+            githubCardColor()
+        },
+        border = githubCardBorder(highlighted = selected)
     ) {
         Row(
             modifier = Modifier.padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
@@ -218,8 +239,8 @@ private fun GithubAccountRow(
             GithubAvatar(
                 login = account.login,
                 avatarUrl = account.avatarUrl,
-                size = 44.dp,
-                shape = GithubExpressiveShapes.control
+                size = 46.dp,
+                shape = if (selected && LocalDesignStyle.current == DesignStyle.MATERIAL) GithubExpressiveShapes.avatarExpressive else GithubExpressiveShapes.iconSquircle
             )
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.Start) {

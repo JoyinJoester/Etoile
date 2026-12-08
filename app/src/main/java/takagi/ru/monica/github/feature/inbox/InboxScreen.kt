@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package takagi.ru.monica.github.feature.inbox
 
 import takagi.ru.monica.github.design.GithubAdaptiveLayout
@@ -22,6 +24,18 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.automirrored.filled.CallSplit
+import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.NewReleases
+import androidx.compose.material3.LoadingIndicator
+import takagi.ru.monica.github.design.githubCardColor
+import androidx.compose.material.icons.filled.Schedule
+import takagi.ru.monica.github.component.githubCollectionSurface
+import takagi.ru.monica.github.design.GithubIconShapeContainer
+import takagi.ru.monica.github.design.GithubMetaTag
+import takagi.ru.monica.github.design.githubHighlightedCardColor
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.DoneAll
@@ -141,6 +155,9 @@ fun InboxScreen(
                         action = if (isReadView) null else stringResource(R.string.github_mark_all_read),
                         onAction = { onAction(InboxAction.MarkAllRead) },
                         actionEnabled = !state.isTriaging && state.unreadIds.isNotEmpty(),
+                        icon = Icons.Default.Notifications,
+                        iconContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                        iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                         compact = true
                     )
                 }
@@ -263,24 +280,40 @@ private fun InboxNotificationRow(
         else -> semanticColors.release
     }
 
+    val subjectIcon = when {
+        item.subjectType.contains("Pull", ignoreCase = true) -> Icons.AutoMirrored.Filled.CallSplit
+        item.subjectType.contains("Release", ignoreCase = true) -> Icons.Default.NewReleases
+        item.subjectType.contains("Discussion", ignoreCase = true) -> Icons.Default.Forum
+        item.subjectType.contains("Issue", ignoreCase = true) -> Icons.Default.BugReport
+        else -> Icons.Default.Notifications
+    }
     Column(
         modifier = modifier.fillMaxWidth().heightIn(min = 56.dp)
-            .padding(vertical = if (expressive) 4.dp else 0.dp)
-            .clip(if (expressive) GithubExpressiveShapes.control else androidx.compose.ui.graphics.RectangleShape)
-            .background(if (expressive) {
-                if (unread) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow
-            } else Color.Transparent)
+            .githubCollectionSurface(highlighted = unread)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = if (expressive) 16.dp else 0.dp, vertical = 15.dp)
     ) {
         Row(verticalAlignment = Alignment.Top) {
-            Box(modifier = Modifier.padding(top = 4.dp).size(10.dp).background(if (unread) accent else Color.Transparent, CircleShape))
-            Spacer(Modifier.width(12.dp))
+            if (expressive) {
+                GithubIconShapeContainer(
+                    icon = subjectIcon,
+                    containerColor = if (unread) accent.copy(alpha = 0.18f)
+                        else MaterialTheme.colorScheme.surfaceContainerHigh,
+                    contentColor = if (unread) accent else MaterialTheme.colorScheme.onSurfaceVariant,
+                    size = 40.dp,
+                    iconSize = 20.dp,
+                    modifier = Modifier.padding(top = 2.dp)
+                )
+                Spacer(Modifier.width(12.dp))
+            } else {
+                Box(modifier = Modifier.padding(top = 4.dp).size(10.dp).background(if (unread) accent else Color.Transparent, CircleShape))
+                Spacer(Modifier.width(12.dp))
+            }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     item.title,
                     style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = if (unread) FontWeight.SemiBold else FontWeight.Normal,
+                    fontWeight = if (unread) FontWeight.Bold else FontWeight.Normal,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -288,28 +321,42 @@ private fun InboxNotificationRow(
                     item.repository,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 6.dp)
+                    modifier = Modifier.padding(top = 5.dp)
                 )
                 FlowRow(
-                    modifier = Modifier.padding(top = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    modifier = Modifier.padding(top = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Text(item.subjectType, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(
-                        githubRelativeTime(item.updatedAt),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    if (expressive) {
+                        GithubMetaTag(
+                            text = item.subjectType,
+                            containerColor = if (unread) accent.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = if (unread) accent else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        GithubMetaTag(
+                            text = githubRelativeTime(item.updatedAt),
+                            icon = Icons.Default.Schedule,
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    } else {
+                        Text(item.subjectType, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(githubRelativeTime(item.updatedAt), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
             Column(horizontalAlignment = Alignment.End) {
                 Box(contentAlignment = Alignment.Center) {
                     if (isTriageBusy) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.padding(top = 6.dp).size(24.dp),
-                            strokeWidth = 3.dp
-                        )
+                        if (expressive) {
+                            LoadingIndicator(modifier = Modifier.size(32.dp))
+                        } else {
+                            CircularProgressIndicator(
+                                modifier = Modifier.padding(top = 6.dp).size(24.dp),
+                                strokeWidth = 3.dp
+                            )
+                        }
                     } else {
                         IconButton(onClick = { menuExpanded = true }) {
                             Icon(

@@ -48,7 +48,7 @@ internal fun markdownReadingAnnotator(
                     withLink(LinkAnnotation.Url(target, linkStyles, listener)) {
                         buildMarkdownAnnotatedString(
                             source, text.children.drop(1).dropLast(1),
-                            DefaultAnnotatorSettings(linkStyles, codeStyle, annotator),
+                            DefaultAnnotatorSettings(linkTextSpanStyle = linkStyles, codeSpanStyle = codeStyle, annotator = annotator, highlightSpanStyle = SpanStyle()),
                         )
                     }
                     true

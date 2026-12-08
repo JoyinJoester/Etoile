@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package takagi.ru.monica.github.component
 
 import android.graphics.Color as AndroidColor
@@ -29,6 +31,31 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ContainedLoadingIndicator
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.FilledTonalToggleButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.FilledTonalToggleButtonDefaults
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.foundation.border
+import androidx.compose.material.icons.filled.Schedule
+import takagi.ru.monica.github.design.GithubIconShapeContainer
+import takagi.ru.monica.github.design.GithubMetaTag
+import takagi.ru.monica.github.design.GithubTonalPillBadge
+import takagi.ru.monica.github.design.githubCanvasColor
+import takagi.ru.monica.github.design.githubCardBorder
+import takagi.ru.monica.github.design.githubCardColor
+import takagi.ru.monica.github.design.githubChromeColor
+import takagi.ru.monica.github.design.githubChromeDividerColor
+import takagi.ru.monica.github.design.githubLanguageColor
+import takagi.ru.monica.github.design.githubSubtleCardColor
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
@@ -164,11 +191,12 @@ fun GithubModalBottomSheet(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.surface,
-        shape = GithubExpressiveShapes.prominent,
+        containerColor = if (material) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.surface,
+        shape = if (material) RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp) else GithubExpressiveShapes.prominent,
         content = content
     )
 }
@@ -218,25 +246,53 @@ fun GithubDetailScaffold(
     content: @Composable (PaddingValues) -> Unit
 ) {
     val separateSubtitle = subtitle != null && LocalDensity.current.fontScale > 1.2f
+    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
+    val canvasColor = githubCanvasColor()
+    val chromeColor = githubChromeColor()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { if (snackbarHostState != null) SnackbarHost(snackbarHostState) },
         floatingActionButton = floatingActionButton,
         topBar = {
-            Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                modifier = Modifier.fillMaxWidth().background(if (material) chromeColor else canvasColor),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
                 TopAppBar(
                     modifier = Modifier.widthIn(max = contentMaxWidth).fillMaxWidth(),
+                    scrollBehavior = scrollBehavior,
                     navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = backContentDescription)
+                        if (material) {
+                            FilledTonalIconButton(
+                                onClick = onBack,
+                                shapes = IconButtonDefaults.shapes(),
+                                modifier = Modifier
+                                    .padding(start = 6.dp)
+                                    .sizeIn(
+                                        minWidth = GithubExpressiveSizes.minimumTouchTarget,
+                                        minHeight = GithubExpressiveSizes.minimumTouchTarget
+                                    ),
+                                colors = IconButtonDefaults.filledTonalIconButtonColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                    contentColor = MaterialTheme.colorScheme.onSurface
+                                )
+                            ) {
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = backContentDescription)
+                            }
+                        } else {
+                            IconButton(onClick = onBack) {
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = backContentDescription)
+                            }
                         }
                     },
                     title = {
-                        Column {
+                        Column(modifier = Modifier.padding(start = if (material) 6.dp else 0.dp)) {
                             Text(
                                 title,
-                                style = MaterialTheme.typography.titleMedium,
+                                style = if (material) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
+                                fontWeight = if (material) FontWeight.Bold else FontWeight.SemiBold,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -253,7 +309,8 @@ fun GithubDetailScaffold(
                     },
                     actions = actions,
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.background
+                        containerColor = if (material) chromeColor else canvasColor,
+                        scrolledContainerColor = if (material) chromeColor else canvasColor
                     )
                 )
                 if (separateSubtitle) {
@@ -271,9 +328,12 @@ fun GithubDetailScaffold(
                     modifier = Modifier.widthIn(max = contentMaxWidth)
                         .padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
                 )
+                if (material) {
+                    HorizontalDivider(thickness = 1.dp, color = githubChromeDividerColor())
+                }
             }
         },
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = canvasColor,
         content = { padding ->
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 Box(Modifier.widthIn(max = contentMaxWidth).fillMaxSize()) {
@@ -338,27 +398,55 @@ fun GithubSectionHeader(
     action: String? = null,
     onAction: (() -> Unit)? = null,
     compact: Boolean = false,
-    actionEnabled: Boolean = true
+    actionEnabled: Boolean = true,
+    icon: ImageVector? = null,
+    iconContainerColor: Color? = null,
+    iconTint: Color? = null,
+    badgeText: String? = null
 ) {
+    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     BoxWithConstraints(
-        modifier = modifier.fillMaxWidth().padding(top = if (compact) 16.dp else 24.dp, bottom = 8.dp)
+        modifier = modifier.fillMaxWidth().padding(top = if (compact) 16.dp else 22.dp, bottom = 10.dp)
     ) {
-        val heading: @Composable (Modifier) -> Unit = { textModifier ->
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                modifier = textModifier.semantics { heading() }
-            )
+        val heading: @Composable (Modifier) -> Unit = { rowModifier ->
+            Row(
+                modifier = rowModifier,
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                if (material && icon != null) {
+                    GithubIconShapeContainer(
+                        icon = icon,
+                        containerColor = iconContainerColor ?: MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = iconTint ?: MaterialTheme.colorScheme.onPrimaryContainer,
+                        size = 30.dp,
+                        iconSize = 17.dp,
+                        shape = RoundedCornerShape(10.dp)
+                    )
+                }
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = if (material) FontWeight.Bold else FontWeight.SemiBold,
+                    modifier = Modifier.weight(1f, fill = false).semantics { heading() }
+                )
+                if (material && !badgeText.isNullOrBlank()) {
+                    GithubTonalPillBadge(
+                        text = badgeText,
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                }
+            }
         }
         val actionContent: @Composable () -> Unit = {
             if (action != null && onAction != null) {
                 TextButton(
                     onClick = onAction,
                     enabled = actionEnabled,
-                    contentPadding = PaddingValues(horizontal = 8.dp)
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                 ) {
-                    Text(action, style = MaterialTheme.typography.labelLarge)
+                    Text(action, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -385,21 +473,16 @@ fun GithubMetric(
     onClick: (() -> Unit)? = null,
     compact: Boolean = false
 ) {
+    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
+    val metricShape = if (material) RoundedCornerShape(20.dp) else GithubExpressiveShapes.control
+    val metricColor = githubCardColor()
+    val border = githubCardBorder()
     if (onClick != null) {
-        Surface(
-            onClick = onClick,
-            modifier = modifier,
-            shape = GithubExpressiveShapes.control,
-            color = MaterialTheme.colorScheme.surfaceContainerLow
-        ) {
+        Surface(onClick = onClick, modifier = modifier, shape = metricShape, color = metricColor, border = border) {
             GithubMetricContent(value = value, label = label, accent = accent, compact = compact)
         }
     } else {
-        Surface(
-            modifier = modifier,
-            shape = GithubExpressiveShapes.control,
-            color = MaterialTheme.colorScheme.surfaceContainerLow
-        ) {
+        Surface(modifier = modifier, shape = metricShape, color = metricColor, border = border) {
             GithubMetricContent(value = value, label = label, accent = accent, compact = compact)
         }
     }
@@ -436,17 +519,44 @@ fun GithubFilterRow(
     val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        // A segment must remain readable at large text sizes; long labels keep scrolling chips.
-        val requiredWidth = labels.sumOf { it.length.coerceAtLeast(4) * 10 + 40 }.dp * fontScale
-        if (material && labels.size in 2..3 && maxWidth >= requiredWidth) {
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                labels.forEachIndexed { index, label ->
-                    SegmentedButton(
-                        selected = selectedIndex == index,
-                        onClick = { onSelected(index) },
-                        shape = SegmentedButtonDefaults.itemShape(index, labels.size),
-                        label = { Text(label) }
-                    )
+        val requiredWidth = labels.sumOf { it.length.coerceAtLeast(4) * 10 + 44 }.dp * fontScale
+        if (material && labels.size in 2..4 && maxWidth >= requiredWidth) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = GithubExpressiveShapes.pill,
+                color = githubSubtleCardColor(),
+                border = githubCardBorder()
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)
+                ) {
+                    labels.forEachIndexed { index, label ->
+                        val checked = selectedIndex == index
+                        val shapes = when (index) {
+                            0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                            labels.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                            else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                        }
+                        FilledTonalToggleButton(
+                            checked = checked,
+                            onCheckedChange = { onSelected(index) },
+                            modifier = Modifier.weight(1f).heightIn(min = 42.dp),
+                            shapes = shapes,
+                            colors = FilledTonalToggleButtonDefaults.colors(
+                                containerColor = Color.Transparent,
+                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        ) {
+                            if (checked) {
+                                Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(6.dp))
+                            }
+                            Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge, fontWeight = if (checked) FontWeight.Bold else FontWeight.Medium)
+                        }
+                    }
                 }
             }
         } else {
@@ -455,15 +565,29 @@ fun GithubFilterRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 labels.forEachIndexed { index, label ->
+                    val selected = selectedIndex == index
                     FilterChip(
-                        selected = selectedIndex == index,
+                        selected = selected,
                         onClick = { onSelected(index) },
                         label = { Text(label) },
-                        shape = GithubExpressiveShapes.control,
+                        leadingIcon = if (material && selected) {
+                            { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                        } else null,
+                        shape = if (material) GithubExpressiveShapes.pill else GithubExpressiveShapes.control,
+                        colors = if (material) {
+                            FilterChipDefaults.filterChipColors(
+                                containerColor = githubCardColor(),
+                                selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        } else FilterChipDefaults.filterChipColors(),
                         border = FilterChipDefaults.filterChipBorder(
                             enabled = true,
-                            selected = selectedIndex == index,
-                            borderColor = MaterialTheme.colorScheme.outlineVariant
+                            selected = selected,
+                            borderColor = if (material) MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.42f) else MaterialTheme.colorScheme.outlineVariant,
+                            selectedBorderColor = if (material) MaterialTheme.colorScheme.primary.copy(alpha = 0.55f) else Color.Transparent,
+                            selectedBorderWidth = if (material) 1.25.dp else 0.dp
                         )
                     )
                 }
@@ -483,23 +607,30 @@ fun GithubSearchField(
     enabled: Boolean = true,
     keyboardActions: KeyboardActions = KeyboardActions.Default
 ) {
-    if (compact || LocalDesignStyle.current == DesignStyle.MATERIAL) {
+    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
+    if (compact || material) {
+        val searchContainer = if (material) githubCardColor() else MaterialTheme.colorScheme.surfaceContainerLow
+        val searchShape = if (material) GithubExpressiveShapes.pill else GithubExpressiveShapes.control
+        val searchBorder = githubCardBorder()
         TextField(
             value = value,
             onValueChange = onValueChange,
-            modifier = modifier.fillMaxWidth().semantics { contentDescription = label },
+            modifier = modifier
+                .fillMaxWidth()
+                .then(if (material && searchBorder != null) Modifier.border(searchBorder, searchShape) else Modifier)
+                .semantics { contentDescription = label },
             singleLine = true,
             enabled = enabled,
             keyboardActions = keyboardActions,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
             trailingIcon = trailingIcon,
             placeholder = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            shape = GithubExpressiveShapes.control,
+            shape = searchShape,
             colors = TextFieldDefaults.colors(
-                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                focusedContainerColor = searchContainer,
+                unfocusedContainerColor = searchContainer,
+                disabledContainerColor = searchContainer,
                 focusedIndicatorColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
                 disabledIndicatorColor = Color.Transparent
@@ -532,11 +663,15 @@ fun GithubMessageState(
     onAction: (() -> Unit)? = null
 ) {
     val material = LocalDesignStyle.current == DesignStyle.MATERIAL
+    val border = githubCardBorder()
+    val cardShape = GithubExpressiveShapes.container
     Column(
         modifier = modifier.fillMaxWidth().then(
-            if (material) Modifier.padding(vertical = 8.dp)
-                .clip(GithubExpressiveShapes.container)
-                .background(MaterialTheme.colorScheme.surfaceContainerLow).padding(16.dp)
+            if (material) Modifier.padding(vertical = 6.dp)
+                .clip(cardShape)
+                .background(githubCardColor())
+                .then(if (border != null) Modifier.border(border, cardShape) else Modifier)
+                .padding(18.dp)
             else Modifier.padding(vertical = 28.dp)
         ),
         horizontalAlignment = Alignment.Start
@@ -592,27 +727,40 @@ fun GithubEmptyState(
         }
         return
     }
+    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Column(
-        modifier = modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 36.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
-            modifier = Modifier.size(56.dp).background(accentContainer, CircleShape),
+            modifier = Modifier
+                .size(if (material) 88.dp else 56.dp)
+                .background(
+                    if (material) accentContainer.copy(alpha = 0.42f) else accentContainer,
+                    if (material) GithubExpressiveShapes.emptyBadge else CircleShape
+                ),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = accent,
-                modifier = Modifier.size(GithubExpressiveSizes.standardIcon)
-            )
+            Box(
+                modifier = Modifier
+                    .size(if (material) 64.dp else 56.dp)
+                    .background(accentContainer, if (material) GithubExpressiveShapes.emptyBadge else CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = accent,
+                    modifier = Modifier.size(if (material) 28.dp else GithubExpressiveSizes.standardIcon)
+                )
+            }
         }
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
+            style = if (material) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 16.dp)
+            modifier = Modifier.padding(top = 18.dp)
         )
         if (description != null) {
             Text(
@@ -620,16 +768,26 @@ fun GithubEmptyState(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 6.dp)
+                modifier = Modifier.padding(top = 8.dp)
             )
         }
         if (actionLabel != null && onAction != null) {
-            Button(
-                onClick = onAction,
-                shape = GithubExpressiveShapes.control,
-                modifier = Modifier.padding(top = 18.dp)
-            ) {
-                Text(actionLabel)
+            if (material) {
+                Button(
+                    onClick = onAction,
+                    shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.padding(top = 20.dp).heightIn(min = 48.dp)
+                ) {
+                    Text(actionLabel)
+                }
+            } else {
+                Button(
+                    onClick = onAction,
+                    shape = GithubExpressiveShapes.control,
+                    modifier = Modifier.padding(top = 18.dp)
+                ) {
+                    Text(actionLabel)
+                }
             }
         }
     }
@@ -650,7 +808,11 @@ fun GithubCenteredProgress(
         modifier = modifier.fillMaxWidth().padding(vertical = 32.dp),
         contentAlignment = Alignment.Center
     ) {
-        CircularProgressIndicator(modifier = Modifier.size(30.dp), strokeWidth = 3.dp)
+        if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
+            ContainedLoadingIndicator()
+        } else {
+            CircularProgressIndicator(modifier = Modifier.size(30.dp), strokeWidth = 3.dp)
+        }
     }
 }
 
@@ -689,47 +851,97 @@ fun GithubRepositoryRow(
             }
             Column(modifier = Modifier.weight(1f)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                imageVector = if (repository.isPrivate) Icons.Default.Lock else Icons.Default.Public,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(18.dp)
-            )
-            Spacer(Modifier.width(10.dp))
-            Text(
-                text = repository.fullName,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.weight(1f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            if (material) {
+                GithubIconShapeContainer(
+                    icon = if (repository.isPrivate) Icons.Default.Lock else Icons.Default.Public,
+                    containerColor = if (repository.isPrivate) MaterialTheme.colorScheme.tertiaryContainer
+                        else MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = if (repository.isPrivate) MaterialTheme.colorScheme.onTertiaryContainer
+                        else MaterialTheme.colorScheme.onPrimaryContainer,
+                    size = 40.dp,
+                    iconSize = 19.dp
+                )
+                Spacer(Modifier.width(12.dp))
+            } else {
+                Icon(
+                    imageVector = if (repository.isPrivate) Icons.Default.Lock else Icons.Default.Public,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(Modifier.width(10.dp))
+            }
+            val slashIndex = repository.fullName.indexOf('/')
+            if (material && slashIndex in 1 until repository.fullName.lastIndex) {
+                val muted = MaterialTheme.colorScheme.onSurfaceVariant
+                val strong = MaterialTheme.colorScheme.onSurface
+                val formatted = buildAnnotatedString {
+                    withStyle(SpanStyle(color = muted, fontWeight = FontWeight.Medium)) {
+                        append(repository.fullName.substring(0, slashIndex + 1))
+                    }
+                    withStyle(SpanStyle(color = strong, fontWeight = FontWeight.Bold)) {
+                        append(repository.fullName.substring(slashIndex + 1))
+                    }
+                }
+                Text(formatted, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            } else {
+                Text(repository.fullName, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
             if (trailingContent != null) {
                 trailingContent()
                 Spacer(Modifier.width(8.dp))
             }
             Icon(Icons.Default.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.outline, modifier = Modifier.size(18.dp))
         }
+        val indent = if (material) 0.dp else 28.dp
         Text(
             text = repository.description ?: descriptionFallback,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 28.dp, top = 6.dp),
+            modifier = Modifier.padding(start = indent, top = if (material) 10.dp else 6.dp),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
         FlowRow(
-            modifier = Modifier.padding(start = 28.dp, top = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.padding(start = indent, top = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (material) 6.dp else 16.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Text(repository.language ?: languageFallback, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Star, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.width(4.dp))
-                Text(formatStars(repository.stars), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val langColor = githubLanguageColor(repository.language)
+            if (material) {
+                GithubMetaTag(
+                    text = repository.language ?: languageFallback,
+                    dotColor = langColor,
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f),
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                )
+                GithubMetaTag(
+                    text = formatStars(repository.stars),
+                    icon = Icons.Default.Star,
+                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    iconTint = MaterialTheme.colorScheme.primary
+                )
+                GithubMetaTag(
+                    text = githubRelativeTimeOrElse(repository.updatedAt, updatedFallback),
+                    icon = Icons.Default.Schedule,
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else {
+                Text(repository.language ?: languageFallback, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.Star, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.width(4.dp))
+                    Text(formatStars(repository.stars), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Text(
+                    githubRelativeTimeOrElse(repository.updatedAt, updatedFallback),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.align(Alignment.CenterVertically)
+                )
             }
-            Text(githubRelativeTimeOrElse(repository.updatedAt, updatedFallback), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
             }
         }
@@ -782,20 +994,13 @@ fun GithubMetadataRow(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier.size(38.dp).background(
-                    MaterialTheme.colorScheme.secondaryContainer,
-                    GithubExpressiveShapes.compact
-                ),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                    modifier = Modifier.size(19.dp)
-                )
-            }
+            GithubIconShapeContainer(
+                icon = icon,
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                size = 38.dp,
+                iconSize = 19.dp
+            )
             if (stacked) {
                 Column(
                     modifier = Modifier.weight(1f),
@@ -837,7 +1042,7 @@ fun GithubLabelRow(
         labels.forEach { label ->
             val background = githubLabelColor(label.color)
             val foreground = if (background.luminance() > 0.52f) Color.Black else Color.White
-            Surface(shape = GithubExpressiveShapes.control, color = background) {
+            Surface(shape = if (LocalDesignStyle.current == DesignStyle.MATERIAL) GithubExpressiveShapes.pill else GithubExpressiveShapes.control, color = background) {
                 Text(
                     text = label.name,
                     style = MaterialTheme.typography.labelMedium,

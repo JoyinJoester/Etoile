@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package takagi.ru.monica.github.feature.auth
 
 import android.annotation.SuppressLint
@@ -51,6 +53,11 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ContainedLoadingIndicator
+import takagi.ru.monica.data.DesignStyle
+import takagi.ru.monica.github.design.LocalDesignStyle
+import takagi.ru.monica.github.design.githubCardBorder
+import takagi.ru.monica.github.design.githubCardColor
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -483,7 +490,7 @@ private fun DeviceSignInProgress(title: String, description: String) {
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        CircularProgressIndicator(modifier = Modifier.size(28.dp), strokeWidth = 3.dp)
+        if (LocalDesignStyle.current == DesignStyle.MATERIAL) ContainedLoadingIndicator() else CircularProgressIndicator(modifier = Modifier.size(28.dp), strokeWidth = 3.dp)
         Column(modifier = Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(
@@ -571,7 +578,7 @@ private fun DeviceFlowUnavailableNotice() {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = GithubExpressiveShapes.container,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+        color = githubCardColor()
     ) {
         Text(
             text = stringResource(R.string.github_device_sign_in_unavailable),

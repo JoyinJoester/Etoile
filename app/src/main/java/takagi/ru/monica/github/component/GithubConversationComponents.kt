@@ -36,6 +36,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import takagi.ru.monica.R
 import takagi.ru.monica.github.design.GithubExpressiveShapes
+import takagi.ru.monica.github.design.githubCardBorder
+import takagi.ru.monica.github.design.githubCardColor
 import takagi.ru.monica.github.domain.GithubIssueComment
 import takagi.ru.monica.github.domain.GithubReactionContent
 import takagi.ru.monica.github.domain.GithubReactionCounts
@@ -75,7 +77,8 @@ fun GithubCommentComposer(
         Surface(
             modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
             shape = GithubExpressiveShapes.container,
-            color = MaterialTheme.colorScheme.surfaceContainerLow
+            color = githubCardColor(),
+            border = githubCardBorder()
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 OutlinedTextField(
@@ -146,7 +149,8 @@ fun GithubCommentCard(
     Surface(
         modifier = modifier.fillMaxWidth().padding(bottom = 12.dp),
         shape = GithubExpressiveShapes.container,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+        color = githubCardColor(),
+        border = githubCardBorder()
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             GithubUserMetadataLine(

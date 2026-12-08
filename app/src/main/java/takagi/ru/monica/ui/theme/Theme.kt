@@ -38,16 +38,22 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 // ============================================
 // 📱 默认配色方案 (Material Design 3 默认紫色)
 // ============================================
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+private val DarkColorScheme = generateCustomMaterialColorScheme(
+    darkTheme = true,
+    primarySeed = 0xFF4E6CEF,
+    secondarySeed = 0xFF5D6B8B,
+    tertiarySeed = 0xFFCF5C8C,
+    neutralSeed = 0xFF585E6C,
+    neutralVariantSeed = 0xFF5D6478
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+private val LightColorScheme = generateCustomMaterialColorScheme(
+    darkTheme = false,
+    primarySeed = 0xFF3B5BDB,
+    secondarySeed = 0xFF51607F,
+    tertiarySeed = 0xFFBD4B7D,
+    neutralSeed = 0xFF5C6270,
+    neutralVariantSeed = 0xFF5D6478
 )
 
 // ============================================
@@ -963,7 +969,7 @@ fun EtoileTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     oledPureBlackEnabled: Boolean = false,
     colorScheme: ColorScheme = ColorScheme.DEFAULT,
-    designStyle: DesignStyle = DesignStyle.NOTHING,
+    designStyle: DesignStyle = DesignStyle.MATERIAL,
     customPrimaryColor: Long = 0xFF6650a4,
     customSecondaryColor: Long = 0xFF625b71,
     customTertiaryColor: Long = 0xFF7D5260,
@@ -1347,21 +1353,22 @@ fun EtoileTheme(
 
 private fun MaterialColorScheme.withPureBlackSurfaces(): MaterialColorScheme {
     val pureBlack = Color(0xFF000000)
-    val elevatedBlack = Color(0xFF050505)
-    val outlineBlack = Color(0xFF141414)
+    val lowBlack = Color(0xFF09090C)
+    val cardBlack = Color(0xFF111116)
+    val highBlack = Color(0xFF1A1A22)
     return copy(
         background = pureBlack,
         surface = pureBlack,
         surfaceDim = pureBlack,
-        surfaceBright = elevatedBlack,
+        surfaceBright = highBlack,
         surfaceContainerLowest = pureBlack,
-        surfaceContainerLow = pureBlack,
-        surfaceContainer = pureBlack,
-        surfaceContainerHigh = elevatedBlack,
-        surfaceContainerHighest = outlineBlack,
+        surfaceContainerLow = lowBlack,
+        surfaceContainer = cardBlack,
+        surfaceContainerHigh = highBlack,
+        surfaceContainerHighest = Color(0xFF23232D),
         inverseSurface = Color(0xFFF2F2F2),
-        surfaceVariant = outlineBlack,
-        outlineVariant = Color(0xFF1F1F1F),
+        surfaceVariant = highBlack,
+        outlineVariant = Color(0xFF262630),
         scrim = pureBlack
     )
 }

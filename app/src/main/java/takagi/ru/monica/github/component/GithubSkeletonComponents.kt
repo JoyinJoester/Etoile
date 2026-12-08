@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package takagi.ru.monica.github.component
 
 import androidx.compose.animation.core.LinearEasing
@@ -12,13 +14,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,15 +36,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import takagi.ru.monica.R
 import takagi.ru.monica.data.DesignStyle
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.design.GithubExpressiveShapes
+import takagi.ru.monica.github.design.LocalDesignStyle
+import takagi.ru.monica.github.design.githubCardColor
 
 /**
  * Loading affordance for a paged list.
- *
- * A first load has nothing to preserve, so it renders placeholders shaped like the rows that are
- * about to arrive. A refresh keeps the existing rows visible and only adds a progress line, which
- * avoids replacing content the reader is already looking at.
  */
 @Composable
 fun GithubListLoadingState(
@@ -58,7 +57,11 @@ fun GithubListLoadingState(
         return
     }
     if (hasItems) {
-        LinearProgressIndicator(modifier = modifier.fillMaxWidth())
+        if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
+            LinearWavyProgressIndicator(modifier = modifier.fillMaxWidth().padding(vertical = 4.dp))
+        } else {
+            LinearProgressIndicator(modifier = modifier.fillMaxWidth())
+        }
     } else {
         GithubSkeletonList(row = row, modifier = modifier, rowCount = rowCount)
     }
@@ -66,22 +69,11 @@ fun GithubListLoadingState(
 
 /** Placeholder silhouettes covering the list shapes Etoile renders. */
 enum class GithubSkeletonRow {
-    /** Avatar or status dot beside a title and one metadata line. */
     LIST,
-
-    /** Tonal card with a title, metadata line, and trailing chips. */
     CARD,
-
-    /** Leading icon beside a single line, for file trees and reference lists. */
     COMPACT
 }
 
-/**
- * First-load placeholder for a list.
- *
- * The shimmer animation is created once per list and shared by every placeholder inside it, so a
- * long list does not spawn one infinite animation per row.
- */
 @Composable
 fun GithubSkeletonList(
     row: GithubSkeletonRow,
@@ -94,15 +86,16 @@ fun GithubSkeletonList(
     }
     val brush = rememberGithubSkeletonBrush()
     val description = stringResource(R.string.github_loading)
+    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Column(
         modifier = modifier
             .fillMaxWidth()
             .semantics { contentDescription = description },
-        verticalArrangement = Arrangement.spacedBy(if (row == GithubSkeletonRow.COMPACT) 4.dp else 10.dp)
+        verticalArrangement = Arrangement.spacedBy(if (row == GithubSkeletonRow.COMPACT) 4.dp else if (material) 8.dp else 10.dp)
     ) {
         repeat(rowCount) { index ->
             when (row) {
-                GithubSkeletonRow.LIST -> SkeletonListRow(brush = brush, index = index)
+                GithubSkeletonRow.LIST -> SkeletonListRow(brush = brush, index = index, material = material)
                 GithubSkeletonRow.CARD -> SkeletonCardRow(brush = brush, index = index)
                 GithubSkeletonRow.COMPACT -> SkeletonCompactRow(brush = brush, index = index)
             }
@@ -111,12 +104,24 @@ fun GithubSkeletonList(
 }
 
 @Composable
-private fun SkeletonListRow(brush: Brush, index: Int) {
+private fun SkeletonListRow(brush: Brush, index: Int, material: Boolean) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(
+                if (material) Modifier
+                    .background(githubCardColor(), RoundedCornerShape(22.dp))
+                    .padding(16.dp)
+                else Modifier.padding(vertical = 12.dp)
+            ),
         verticalAlignment = Alignment.Top
     ) {
-        SkeletonBlock(brush = brush, width = 40.dp, height = 40.dp, shape = CircleShape)
+        SkeletonBlock(
+            brush = brush,
+            width = 40.dp,
+            height = 40.dp,
+            shape = if (material) RoundedCornerShape(14.dp) else CircleShape
+        )
         Spacer(Modifier.width(12.dp))
         Column(
             modifier = Modifier.fillMaxWidth(),
@@ -133,15 +138,15 @@ private fun SkeletonCardRow(brush: Brush, index: Int) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow, GithubExpressiveShapes.container)
+            .background(githubCardColor(), GithubExpressiveShapes.container)
             .padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         SkeletonBlock(brush = brush, width = titleWidth(index), height = 16.dp)
         SkeletonBlock(brush = brush, width = metadataWidth(index), height = 12.dp)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SkeletonBlock(brush = brush, width = 64.dp, height = 20.dp, shape = GithubExpressiveShapes.compact)
-            SkeletonBlock(brush = brush, width = 48.dp, height = 20.dp, shape = GithubExpressiveShapes.compact)
+            SkeletonBlock(brush = brush, width = 64.dp, height = 20.dp, shape = GithubExpressiveShapes.pill)
+            SkeletonBlock(brush = brush, width = 48.dp, height = 20.dp, shape = GithubExpressiveShapes.pill)
         }
     }
 }
@@ -168,10 +173,6 @@ private fun SkeletonBlock(
     Box(modifier = Modifier.size(width = width, height = height).background(brush, shape))
 }
 
-/**
- * A single travelling gradient shared by every placeholder in one list. The gradient spans a fixed
- * pixel window rather than each placeholder's own width so one brush suits every block size.
- */
 @Composable
 private fun rememberGithubSkeletonBrush(): Brush {
     val transition = rememberInfiniteTransition(label = "githubSkeleton")
@@ -194,14 +195,12 @@ private fun rememberGithubSkeletonBrush(): Brush {
     }
 }
 
-// Staggering the widths keeps a column of placeholders from reading as a table.
 private fun titleWidth(index: Int): Dp = TITLE_WIDTHS[index % TITLE_WIDTHS.size]
-
 private fun metadataWidth(index: Int): Dp = METADATA_WIDTHS[index % METADATA_WIDTHS.size]
 
 private val TITLE_WIDTHS = listOf(220.dp, 168.dp, 196.dp, 148.dp)
 private val METADATA_WIDTHS = listOf(120.dp, 148.dp, 104.dp, 132.dp)
-private val SkeletonBlockShape = RoundedCornerShape(6.dp)
+private val SkeletonBlockShape = RoundedCornerShape(8.dp)
 
 private const val DEFAULT_ROW_COUNT = 6
 private const val SHIMMER_WINDOW_PX = 420f

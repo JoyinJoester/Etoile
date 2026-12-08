@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package takagi.ru.monica.github.feature.explore
 
 import takagi.ru.monica.github.design.GithubAdaptiveLayout
@@ -58,7 +60,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.IconButtonDefaults
+import takagi.ru.monica.github.design.githubCardColor
 import androidx.compose.material.icons.filled.ExpandMore
 import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.design.LocalDesignStyle
@@ -205,7 +210,13 @@ fun ExploreScreen(
                     }
                 }
                 githubFullSpanItem(key = "results-header") {
-                    GithubSectionHeader(title = resultTitle, compact = true)
+                    GithubSectionHeader(
+                        title = resultTitle,
+                        icon = if (state.isCurated) Icons.Default.Star else Icons.Default.Search,
+                        iconContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                        iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                        compact = true
+                    )
                 }
                 if (state.isLoading) {
                     githubFullSpanItem(key = "loading") {
@@ -315,6 +326,13 @@ internal fun ExploreSearchToolbar(
             FilledTonalIconToggleButton(
                 checked = flipMode,
                 onCheckedChange = onFlipModeChange,
+                shapes = IconButtonDefaults.toggleableShapes(),
+                colors = if (expressive) IconButtonDefaults.filledTonalIconToggleButtonColors(
+                    containerColor = githubCardColor(),
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                    checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                ) else IconButtonDefaults.filledTonalIconToggleButtonColors(),
                 modifier = Modifier.size(if (expressive) 48.dp else 56.dp)
             ) {
                 Icon(
@@ -329,6 +347,11 @@ internal fun ExploreSearchToolbar(
             if (expressive) {
                 FilledTonalButton(
                     onClick = { expanded = true },
+                    shapes = ButtonDefaults.shapes(),
+                    colors = ButtonDefaults.filledTonalButtonColors(
+                        containerColor = githubCardColor(),
+                        contentColor = MaterialTheme.colorScheme.onSurface
+                    ),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
                 ) {
                     Text(

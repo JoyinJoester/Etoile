@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package takagi.ru.monica.github.feature.repository
 
 import androidx.compose.foundation.layout.Column
@@ -11,7 +13,13 @@ import androidx.compose.material.icons.automirrored.filled.CallSplit
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.ui.text.font.FontWeight
+import takagi.ru.monica.data.DesignStyle
+import takagi.ru.monica.github.design.LocalDesignStyle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -28,6 +36,9 @@ import androidx.compose.ui.unit.dp
 import takagi.ru.monica.R
 import takagi.ru.monica.github.component.GithubMessageState
 import takagi.ru.monica.github.design.GithubExpressiveShapes
+import takagi.ru.monica.github.design.githubCardBorder
+import takagi.ru.monica.github.design.githubHighlightedCardColor
+import takagi.ru.monica.github.design.githubSubtleCardColor
 import takagi.ru.monica.github.domain.GithubRepository
 
 @Composable
@@ -82,7 +93,7 @@ internal fun RepositoryActionControls(
             )
         }
         if (isSignedIn && state.isLoadingViewerState) {
-            androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 4.dp))
+            if (LocalDesignStyle.current == DesignStyle.MATERIAL) LinearWavyProgressIndicator(Modifier.fillMaxWidth().padding(top = 6.dp)) else androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 4.dp))
         }
         if (isSignedIn && state.viewerStateError) {
             GithubMessageState(
@@ -164,26 +175,46 @@ private fun RepositoryQuickAction(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Surface(
         onClick = onClick,
         enabled = enabled,
-        shape = GithubExpressiveShapes.control,
-        color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer,
+        shape = if (material) RoundedCornerShape(18.dp) else GithubExpressiveShapes.control,
+        color = if (selected) githubHighlightedCardColor()
+            else if (material) githubSubtleCardColor()
+            else MaterialTheme.colorScheme.surfaceContainer,
         contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
-        modifier = modifier.heightIn(min = 92.dp)
+        border = githubCardBorder(highlighted = selected),
+        modifier = modifier.heightIn(min = 90.dp)
     ) {
         Column(
-            Modifier.padding(horizontal = 6.dp, vertical = 10.dp),
+            Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)
         ) {
-            if (busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-            else Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
-            Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 2,
+            if (busy) {
+                if (material) LoadingIndicator(Modifier.size(24.dp))
+                else CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+            } else {
+                Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
+            }
+            Text(
+                label,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                maxLines = 2,
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-            count?.let { Text(it.toString(), style = MaterialTheme.typography.labelMedium, maxLines = 1,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) }
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center
+            )
+            count?.let {
+                Text(
+                    it.toString(),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }

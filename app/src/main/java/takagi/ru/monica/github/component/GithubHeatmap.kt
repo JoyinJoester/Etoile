@@ -112,7 +112,7 @@ fun GithubContributionHeatmap(
                                         .size(cellSize)
                                         .background(
                                             color = githubContributionLevelColor(day.level),
-                                            shape = RoundedCornerShape(3.dp)
+                                            shape = RoundedCornerShape(4.dp)
                                         )
                                         .then(
                                             if (isSelected) {
@@ -172,7 +172,7 @@ private fun GithubContributionCalendar.monthLabelsByWeek(locale: Locale): List<S
 /** 贡献等级 0-4 → 主题色阶；空档用轮廓色。 */
 @Composable
 fun githubContributionLevelColor(level: Int) = when (level) {
-    0 -> MaterialTheme.colorScheme.surfaceContainerHigh
+    0 -> MaterialTheme.colorScheme.surfaceContainerHighest
     1 -> MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
     2 -> MaterialTheme.colorScheme.primary.copy(alpha = 0.6f)
     3 -> MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)

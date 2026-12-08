@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package takagi.ru.monica.github.feature.repository
 
 import androidx.compose.foundation.clickable
@@ -31,6 +33,22 @@ import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ContainedLoadingIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
+import takagi.ru.monica.github.component.GithubSegmentedGroup
+import takagi.ru.monica.github.component.GithubSegmentedItem
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.ui.draw.clip
+import takagi.ru.monica.github.design.GithubIconShapeContainer
+import takagi.ru.monica.github.design.GithubMetaTag
+import takagi.ru.monica.github.design.GithubTonalPillBadge
+import takagi.ru.monica.github.design.githubCardBorder
+import takagi.ru.monica.github.design.githubCardColor
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Button
 import androidx.compose.material3.AlertDialog
@@ -117,7 +135,8 @@ fun RepositoryDetailScreen(
             when {
                 details == null && state.isLoadingDetails -> {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator()
+                        if (LocalDesignStyle.current == DesignStyle.MATERIAL) ContainedLoadingIndicator()
+                        else CircularProgressIndicator()
                     }
                 }
                 details == null -> GithubMessageState(
@@ -173,7 +192,11 @@ fun RepositoryDetailScreen(
                 }
             }
             if (state.isLoadingDetails && details != null) {
-                LinearProgressIndicator(Modifier.fillMaxWidth().align(Alignment.TopCenter))
+                if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
+                    LinearWavyProgressIndicator(Modifier.fillMaxWidth().align(Alignment.TopCenter))
+                } else {
+                    LinearProgressIndicator(Modifier.fillMaxWidth().align(Alignment.TopCenter))
+                }
             }
         }
     }
@@ -190,27 +213,30 @@ private fun RepositorySummary(
     actions: @Composable () -> Unit
 ) {
     val repository = details.repository
-    // 头部信息直接铺在页面背景上（官方风格），不再包卡片
+    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Column(modifier = Modifier.fillMaxWidth()) {
+        val headerContent: @Composable () -> Unit = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(
-                    shape = GithubExpressiveShapes.control,
-                    color = MaterialTheme.colorScheme.primaryContainer
+                    shape = if (material) GithubExpressiveShapes.heroBadge else GithubExpressiveShapes.control,
+                    color = if (repository.isPrivate) MaterialTheme.colorScheme.tertiaryContainer
+                        else MaterialTheme.colorScheme.primaryContainer
                 ) {
-                    Box(modifier = Modifier.padding(13.dp), contentAlignment = Alignment.Center) {
+                    Box(modifier = Modifier.padding(if (material) 15.dp else 13.dp), contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = if (repository.isPrivate) Icons.Default.Lock else Icons.Default.Public,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer
+                            tint = if (repository.isPrivate) MaterialTheme.colorScheme.onTertiaryContainer
+                                else MaterialTheme.colorScheme.onPrimaryContainer
                         )
                     }
                 }
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = repository.name,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.SemiBold,
+                        style = if (material) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineSmall,
+                        fontWeight = if (material) FontWeight.ExtraBold else FontWeight.SemiBold,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -226,7 +252,7 @@ private fun RepositorySummary(
                 text = repository.description ?: stringResource(R.string.github_no_description),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 18.dp)
+                modifier = Modifier.padding(top = 14.dp)
             )
 
             if (details.isArchived || details.isFork || details.topics.isNotEmpty()) {
@@ -252,7 +278,34 @@ private fun RepositorySummary(
                 }
             }
             actions()
+        }
 
+        if (material) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = GithubExpressiveShapes.prominent,
+                color = githubCardColor(),
+                border = githubCardBorder()
+            ) {
+                Column(modifier = Modifier.padding(20.dp)) {
+                    headerContent()
+                }
+            }
+        } else {
+            headerContent()
+        }
+
+        if (material) {
+            Button(
+                onClick = { onBrowseCode(details) },
+                shapes = ButtonDefaults.shapes(),
+                modifier = Modifier.fillMaxWidth().padding(top = 14.dp).heightIn(min = 52.dp)
+            ) {
+                Icon(Icons.Default.Code, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.github_browse_code), style = MaterialTheme.typography.labelLarge)
+            }
+        } else {
             Button(
                 onClick = { onBrowseCode(details) },
                 modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
@@ -262,37 +315,44 @@ private fun RepositorySummary(
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.github_browse_code))
             }
-            Spacer(Modifier.height(16.dp))
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.surfaceContainerLow
-            ) {
-                Column(modifier = Modifier.padding(vertical = 6.dp)) {
-            GithubCompactNavRow(
-                icon = Icons.Default.BugReport,
-                iconContainer = GithubSectionTints.issues,
-                label = stringResource(R.string.github_view_issues),
-                count = formatCount(details.openIssues)
-            ) { onOpenIssues(details) }
-            GithubCompactNavRow(
-                icon = Icons.AutoMirrored.Filled.CallSplit,
-                iconContainer = GithubSectionTints.pulls,
-                label = stringResource(R.string.github_view_pull_requests)
-            ) { onOpenPullRequests(details) }
-            GithubCompactNavRow(
-                icon = Icons.Default.NewReleases,
-                iconContainer = GithubSectionTints.neutral,
-                label = stringResource(R.string.github_view_releases)
-            ) { onOpenReleases(details) }
-            GithubCompactNavRow(
-                icon = Icons.Default.MoreHoriz,
-                iconContainer = GithubSectionTints.neutral,
-                label = stringResource(R.string.github_repository_more),
-                showDivider = false
-            ) { onOpenMore() }
-                }
+        }
+
+        Spacer(Modifier.height(14.dp))
+        GithubSegmentedGroup {
+            GithubSegmentedItem(index = 0, count = 4) {
+                GithubCompactNavRow(
+                    icon = Icons.Default.BugReport,
+                    iconContainer = GithubSectionTints.issues,
+                    label = stringResource(R.string.github_view_issues),
+                    count = formatCount(details.openIssues),
+                    showDivider = false
+                ) { onOpenIssues(details) }
             }
+            GithubSegmentedItem(index = 1, count = 4) {
+                GithubCompactNavRow(
+                    icon = Icons.AutoMirrored.Filled.CallSplit,
+                    iconContainer = GithubSectionTints.pulls,
+                    label = stringResource(R.string.github_view_pull_requests),
+                    showDivider = false
+                ) { onOpenPullRequests(details) }
+            }
+            GithubSegmentedItem(index = 2, count = 4) {
+                GithubCompactNavRow(
+                    icon = Icons.Default.NewReleases,
+                    iconContainer = GithubSectionTints.neutral,
+                    label = stringResource(R.string.github_view_releases),
+                    showDivider = false
+                ) { onOpenReleases(details) }
+            }
+            GithubSegmentedItem(index = 3, count = 4) {
+                GithubCompactNavRow(
+                    icon = Icons.Default.MoreHoriz,
+                    iconContainer = GithubSectionTints.neutral,
+                    label = stringResource(R.string.github_repository_more),
+                    showDivider = false
+                ) { onOpenMore() }
+            }
+        }
     }
 }
 
@@ -366,44 +426,82 @@ internal fun GithubCompactNavRow(
 ) {
     val contentAlpha = if (enabled) 1f else 0.38f
     val nothing = LocalDesignStyle.current == DesignStyle.NOTHING
+    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
+            .heightIn(min = if (material) 62.dp else 56.dp)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = 15.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Surface(
-            shape = GithubExpressiveShapes.compact,
-            color = if (nothing) Color.Transparent else iconContainer.copy(alpha = contentAlpha),
-            modifier = Modifier.size(34.dp)
-        ) {
-            Box(contentAlignment = Alignment.Center) {
-                Icon(
-                    icon,
-                    contentDescription = null,
-                    tint = if (nothing) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha)
-                        else Color.White.copy(alpha = contentAlpha),
-                    modifier = Modifier.size(19.dp)
-                )
+        if (material) {
+            GithubIconShapeContainer(
+                icon = icon,
+                containerColor = iconContainer.copy(alpha = 0.16f * contentAlpha),
+                contentColor = iconContainer.copy(alpha = contentAlpha),
+                size = 40.dp,
+                iconSize = 20.dp
+            )
+        } else {
+            Surface(
+                shape = GithubExpressiveShapes.compact,
+                color = if (nothing) Color.Transparent else iconContainer.copy(alpha = contentAlpha),
+                modifier = Modifier.size(34.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        icon,
+                        contentDescription = null,
+                        tint = if (nothing) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha)
+                            else Color.White.copy(alpha = contentAlpha),
+                        modifier = Modifier.size(19.dp)
+                    )
+                }
             }
         }
         Text(
             text = label,
             style = MaterialTheme.typography.bodyLarge,
+            fontWeight = if (material) FontWeight.SemiBold else FontWeight.Normal,
             color = LocalContentColor.current.copy(alpha = contentAlpha),
             modifier = Modifier
                 .weight(1f)
                 .padding(start = 14.dp)
         )
         if (count != null) {
-            Text(
-                text = count,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha),
-                modifier = Modifier.padding(start = 14.dp)
-            )
+            if (material) {
+                GithubTonalPillBadge(
+                    text = count,
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.padding(start = 8.dp)
+                )
+            } else {
+                Text(
+                    text = count,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha),
+                    modifier = Modifier.padding(start = 14.dp)
+                )
+            }
+        }
+        if (material) {
+            Spacer(Modifier.width(8.dp))
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    Icons.Default.ChevronRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(16.dp)
+                )
+            }
         }
     }
     if (showDivider) {
@@ -559,29 +657,12 @@ private fun TopicsFailureNotice(failure: RepositoryWriteFailure, modifier: Modif
 
 @Composable
 private fun RepositoryTag(text: String, icon: ImageVector? = null) {
-    Surface(
-        shape = GithubExpressiveShapes.control,
-        color = MaterialTheme.colorScheme.secondaryContainer
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            icon?.let {
-                Icon(
-                    imageVector = it,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer
-                )
-                Spacer(Modifier.width(6.dp))
-            }
-            Text(
-                text = text,
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSecondaryContainer
-            )
-        }
-    }
+    GithubMetaTag(
+        text = text,
+        icon = icon,
+        containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.72f),
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+    )
 }
 
 @Composable
@@ -591,7 +672,12 @@ private fun RepositoryReadme(
     onRetry: () -> Unit,
     onOpenExternal: (String) -> Unit
 ) {
-    GithubSectionHeader(title = stringResource(R.string.github_readme))
+    GithubSectionHeader(
+        title = stringResource(R.string.github_readme),
+        icon = Icons.Default.Description,
+        iconContainerColor = MaterialTheme.colorScheme.primaryContainer,
+        iconTint = MaterialTheme.colorScheme.onPrimaryContainer
+    )
     when {
         state.isLoadingReadme -> {
             Box(
@@ -616,7 +702,8 @@ private fun RepositoryReadme(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = GithubExpressiveShapes.container,
-                color = MaterialTheme.colorScheme.surfaceContainerLowest
+                color = githubCardColor(),
+                border = githubCardBorder()
             ) {
                 MarkdownPreviewText(
                     markdown = state.readme,

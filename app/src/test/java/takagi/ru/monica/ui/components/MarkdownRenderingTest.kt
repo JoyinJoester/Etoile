@@ -31,7 +31,7 @@ class MarkdownRenderingTest {
         return content.buildMarkdownAnnotatedString(
             style = TextStyle.Default,
             annotatorSettings = DefaultAnnotatorSettings(
-                linkTextSpanStyle = TextLinkStyles(), codeSpanStyle = SpanStyle(),
+                linkTextSpanStyle = TextLinkStyles(), codeSpanStyle = SpanStyle(), highlightSpanStyle = SpanStyle(),
                 annotator = markdownReadingAnnotator(markdownInlineImages(content).associateBy { it.offset }, renderImages, SpanStyle(), references = markdownReferenceLinks(content)),
             ),
         )

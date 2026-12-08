@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package takagi.ru.monica.github.component
 
 import androidx.compose.animation.animateColorAsState
@@ -14,6 +16,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButtonDefaults
+import takagi.ru.monica.data.DesignStyle
+import takagi.ru.monica.github.design.LocalDesignStyle
+import takagi.ru.monica.github.design.githubCardBorder
+import takagi.ru.monica.github.design.githubCardColor
+import takagi.ru.monica.github.design.githubHighlightedCardColor
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -68,6 +76,11 @@ fun GithubListSearchField(
         )
         FilledTonalIconButton(
             onClick = onOpenOrdering,
+            shapes = IconButtonDefaults.shapes(),
+            colors = if (LocalDesignStyle.current == DesignStyle.MATERIAL) IconButtonDefaults.filledTonalIconButtonColors(
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+            ) else IconButtonDefaults.filledTonalIconButtonColors(),
             modifier = Modifier.sizeIn(
                 minWidth = GithubExpressiveSizes.minimumTouchTarget,
                 minHeight = GithubExpressiveSizes.minimumTouchTarget
@@ -157,18 +170,19 @@ private fun GithubOrderingOption(
 ) {
     val containerColor by animateColorAsState(
         targetValue = if (selected) {
-            MaterialTheme.colorScheme.secondaryContainer
+            githubHighlightedCardColor()
         } else {
-            MaterialTheme.colorScheme.surfaceContainerLow
+            githubCardColor()
         },
         animationSpec = GithubExpressiveMotion.quickTween(),
         label = "github-ordering-option"
     )
     Surface(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        shape = GithubExpressiveShapes.control,
-        color = containerColor
+        modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
+        shape = GithubExpressiveShapes.container,
+        color = containerColor,
+        border = githubCardBorder(highlighted = selected)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),

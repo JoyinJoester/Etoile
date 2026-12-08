@@ -34,7 +34,13 @@ import takagi.ru.monica.R
 import takagi.ru.monica.github.component.GithubDetailScaffold
 import takagi.ru.monica.github.component.GithubMetadataRow
 import takagi.ru.monica.github.component.GithubMessageState
+import androidx.compose.material.icons.filled.Info
 import takagi.ru.monica.github.component.GithubSectionHeader
+import takagi.ru.monica.github.component.GithubSegmentedGroup
+import takagi.ru.monica.github.component.GithubSegmentedItem
+import takagi.ru.monica.github.design.GithubExpressiveShapes
+import takagi.ru.monica.github.design.githubCardBorder
+import takagi.ru.monica.github.design.githubCardColor
 import takagi.ru.monica.github.component.githubRelativeTime
 import takagi.ru.monica.github.domain.GithubRepositoryDetails
 
@@ -83,20 +89,30 @@ fun RepositoryMoreScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 item {
-                    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                        Column(Modifier.padding(vertical = 6.dp)) {
+                    GithubSegmentedGroup {
+                        GithubSegmentedItem(index = 0, count = 6) {
                             GithubCompactNavRow(Icons.Default.Forum, GithubSectionTints.discussions,
-                                stringResource(R.string.github_discussions)) {
+                                stringResource(R.string.github_discussions), showDivider = false) {
                                 onOpenDiscussions(details)
                             }
+                        }
+                        GithubSegmentedItem(index = 1, count = 6) {
                             GithubCompactNavRow(Icons.Default.PlayArrow, GithubSectionTints.actions,
-                                stringResource(R.string.github_view_actions)) { onOpenActions(details) }
+                                stringResource(R.string.github_view_actions), showDivider = false) { onOpenActions(details) }
+                        }
+                        GithubSegmentedItem(index = 2, count = 6) {
                             GithubCompactNavRow(Icons.Default.Code, GithubSectionTints.neutral,
-                                stringResource(R.string.github_commits)) { onOpenCommits(details) }
+                                stringResource(R.string.github_commits), showDivider = false) { onOpenCommits(details) }
+                        }
+                        GithubSegmentedItem(index = 3, count = 6) {
                             GithubCompactNavRow(Icons.Default.AccountTree, GithubSectionTints.neutral,
-                                stringResource(R.string.github_view_branches)) { onOpenBranches(details) }
+                                stringResource(R.string.github_view_branches), showDivider = false) { onOpenBranches(details) }
+                        }
+                        GithubSegmentedItem(index = 4, count = 6) {
                             GithubCompactNavRow(Icons.Default.LocalOffer, GithubSectionTints.neutral,
-                                stringResource(R.string.github_view_tags)) { onOpenTags(details) }
+                                stringResource(R.string.github_view_tags), showDivider = false) { onOpenTags(details) }
+                        }
+                        GithubSegmentedItem(index = 5, count = 6) {
                             GithubCompactNavRow(Icons.Default.Group, GithubSectionTints.neutral,
                                 stringResource(R.string.github_view_collaborators), showDivider = false) {
                                 onOpenCollaborators(details)
@@ -105,13 +121,28 @@ fun RepositoryMoreScreen(
                     }
                 }
                 item {
-                    GithubSectionHeader(stringResource(R.string.github_repository_information))
-                    GithubMetadataRow(Icons.Default.AccountTree, stringResource(R.string.github_default_branch), details.defaultBranch)
-                    details.license?.let {
-                        GithubMetadataRow(Icons.Default.LocalOffer, stringResource(R.string.github_license), it)
-                    }
-                    details.repository.updatedAt?.let {
-                        GithubMetadataRow(Icons.Default.Update, stringResource(R.string.github_updated_recently), githubRelativeTime(it))
+                    GithubSectionHeader(
+                        title = stringResource(R.string.github_repository_information),
+                        icon = Icons.Default.Info,
+                        iconContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                        compact = true
+                    )
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = GithubExpressiveShapes.container,
+                        color = githubCardColor(),
+                        border = githubCardBorder()
+                    ) {
+                        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                            GithubMetadataRow(Icons.Default.AccountTree, stringResource(R.string.github_default_branch), details.defaultBranch)
+                            details.license?.let {
+                                GithubMetadataRow(Icons.Default.LocalOffer, stringResource(R.string.github_license), it)
+                            }
+                            details.repository.updatedAt?.let {
+                                GithubMetadataRow(Icons.Default.Update, stringResource(R.string.github_updated_recently), githubRelativeTime(it))
+                            }
+                        }
                     }
                     if (state.isLoadingBranchProtection || state.branchProtectionError || state.branchProtection != null) {
                         RepositoryBranchProtection(state) { onAction(RepositoryDetailAction.RetryBranchProtection) }
