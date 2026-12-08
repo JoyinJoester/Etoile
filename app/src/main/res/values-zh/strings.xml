@@ -19,8 +19,7 @@
     <string name="github_palette_sunset">日落橙</string>
     <string name="github_palette_forest">森林绿</string>
     <string name="github_palette_purple">科技紫</string>
-    <string name="github_palette_miui">MIUI 蓝</string>
-    <string name="app_name">Etoile</string>
+<string name="app_name">Etoile</string>
     
     <string name="cancel">取消</string>
     
@@ -286,11 +285,7 @@
     <string name="github_light">浅色</string>
     <string name="github_dark">深色</string>
     <string name="github_palette">配色</string>
-
-    <string name="github_design_style">设计风格</string>
-    <string name="github_design_material">Material 3 Expressive</string>
-    <string name="github_design_nothing">Nothing</string>
-    <string name="github_design_miunix">Miuix</string>
+<string name="github_design_material">Material 3 Expressive</string>
     <string name="github_search_results">搜索结果</string>
     <string name="github_search_error">无法加载 GitHub 结果。</string>
     <string name="github_retry">重试</string>

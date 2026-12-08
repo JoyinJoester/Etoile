@@ -31,9 +31,6 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import takagi.ru.monica.data.ColorScheme
-import takagi.ru.monica.data.DesignStyle
-import takagi.ru.monica.github.design.LocalDesignStyle
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 // ============================================
 // 📱 默认配色方案 (Material Design 3 默认紫色)
@@ -969,7 +966,6 @@ fun EtoileTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     oledPureBlackEnabled: Boolean = false,
     colorScheme: ColorScheme = ColorScheme.DEFAULT,
-    designStyle: DesignStyle = DesignStyle.MATERIAL,
     customPrimaryColor: Long = 0xFF6650a4,
     customSecondaryColor: Long = 0xFF625b71,
     customTertiaryColor: Long = 0xFF7D5260,
@@ -978,9 +974,6 @@ fun EtoileTheme(
     content: @Composable () -> Unit
 ) {
     val baseColorScheme = when {
-        designStyle == DesignStyle.NOTHING -> {
-            if (darkTheme) NothingDarkColorScheme else NothingLightColorScheme
-        }
         colorScheme == ColorScheme.DEFAULT && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
@@ -1000,32 +993,6 @@ fun EtoileTheme(
         
         colorScheme == ColorScheme.TECH_PURPLE -> {
             if (darkTheme) TechPurpleDarkColorScheme else TechPurpleLightColorScheme
-        }
-
-        colorScheme == ColorScheme.MIUI_BLUE -> {
-            if (darkTheme) {
-                generatedSchemeForMonet(
-                    darkTheme = true,
-                    primary = MIUIBluePrimaryDark,
-                    secondary = MIUIBlueSecondaryDark,
-                    tertiary = MIUIBlueTertiaryDark,
-                    neutral = MIUIBlueBackgroundDark,
-                    neutralVariant = MIUIBlueSurfaceDark
-                )
-            } else {
-                generatedSchemeForMonet(
-                    darkTheme = false,
-                    primary = MIUIBluePrimary,
-                    secondary = MIUIBlueSecondary,
-                    tertiary = MIUIBlueTertiary,
-                    neutral = MIUIBlueBackground,
-                    neutralVariant = MIUIBlueSurface
-                )
-            }
-        }
-
-        colorScheme == ColorScheme.NOTHING -> {
-            if (darkTheme) NothingDarkColorScheme else NothingLightColorScheme
         }
 
         colorScheme == ColorScheme.BLACK_MAMBA -> {
@@ -1315,39 +1282,16 @@ fun EtoileTheme(
     val overscrollFactory = remember(density) {
         with(density) { EtoileOverscrollFactory(16.dp.toPx(), 24.dp.toPx()) }
     }
-    // MiuixTheme installs its own window-sized overscroll. Override it INSIDE the theme
-    // so all design styles, lists and horizontal components share the same short rebound.
-    MiuixTheme(colors = finalColorScheme.toMiuixColors(darkTheme)) {
-        CompositionLocalProvider(
-            LocalOverscrollFactory provides overscrollFactory,
-            LocalDesignStyle provides designStyle
-        ) {
-            if (designStyle == DesignStyle.MATERIAL) {
-                MaterialExpressiveTheme(
-                    colorScheme = finalColorScheme,
-                    typography = ExpressiveTypography,
-                    shapes = ExpressiveShapes,
-                    motionScheme = MotionScheme.expressive(),
-                    content = retainedContent
-                )
-            } else {
-                MaterialTheme(
-                    colorScheme = finalColorScheme,
-                    typography = when (designStyle) {
-                        DesignStyle.NOTHING -> NothingTypography
-                        DesignStyle.MATERIAL -> ExpressiveTypography
-                        DesignStyle.MIUIX -> Typography
-                    },
-                    shapes = when (designStyle) {
-                        DesignStyle.NOTHING -> NothingShapes
-                        DesignStyle.MIUIX -> MiuixStyleShapes
-                        DesignStyle.MATERIAL -> ExpressiveShapes
-                    },
-                    motionScheme = MotionScheme.standard(),
-                    content = retainedContent
-                )
-            }
-        }
+    CompositionLocalProvider(
+        LocalOverscrollFactory provides overscrollFactory
+    ) {
+        MaterialExpressiveTheme(
+            colorScheme = finalColorScheme,
+            typography = ExpressiveTypography,
+            shapes = ExpressiveShapes,
+            motionScheme = MotionScheme.expressive(),
+            content = retainedContent
+        )
     }
 }
 

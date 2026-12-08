@@ -120,8 +120,7 @@
     <string name="github_appearance_subtitle">Phong cách, chế độ sáng tối và bảng màu</string>
     <string name="github_language">Ngôn ngữ</string>
     <string name="github_language_description">Chọn ngôn ngữ hiển thị của ứng dụng. Thay đổi có hiệu lực ngay.</string>
-    <string name="github_design_style">Phong cách giao diện</string>
-    <string name="github_theme">Chế độ màu</string>
+<string name="github_theme">Chế độ màu</string>
     <string name="github_system">Theo hệ thống</string>
     <string name="github_light">Sáng</string>
     <string name="github_dark">Tối</string>
@@ -131,5 +130,4 @@
     <string name="github_palette_sunset">Cam hoàng hôn</string>
     <string name="github_palette_forest">Xanh lá rừng</string>
     <string name="github_palette_purple">Tím công nghệ</string>
-    <string name="github_palette_miui">Xanh MIUI</string>
 </resources>

@@ -47,9 +47,7 @@ import takagi.ru.monica.R
 import takagi.ru.monica.github.component.GithubAvatar
 import takagi.ru.monica.github.component.GithubDetailScaffold
 import androidx.compose.material3.ButtonDefaults
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.design.GithubExpressiveShapes
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.design.githubCardBorder
 import takagi.ru.monica.github.design.githubCardColor
 import takagi.ru.monica.github.design.githubHighlightedCardColor
@@ -149,27 +147,15 @@ fun GithubAccountsScreen(
             }
 
             additionalAccountsContent()
-            val material = LocalDesignStyle.current == DesignStyle.MATERIAL
-            if (material) {
-                Button(
-                    onClick = onAddAccount,
-                    enabled = !state.isAccountActionRunning,
-                    shapes = ButtonDefaults.shapes(),
-                    modifier = Modifier.fillMaxWidth().padding(top = 20.dp).heightIn(min = 52.dp)
-                ) {
-                    Icon(Icons.Default.Add, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.github_add_account), style = MaterialTheme.typography.labelLarge)
-                }
-            } else Button(
+            Button(
                 onClick = onAddAccount,
                 enabled = !state.isAccountActionRunning,
-                modifier = Modifier.fillMaxWidth().padding(top = 20.dp),
-                shape = GithubExpressiveShapes.control
+                shapes = ButtonDefaults.shapes(),
+                modifier = Modifier.fillMaxWidth().padding(top = 20.dp).heightIn(min = 52.dp)
             ) {
                 Icon(Icons.Default.Add, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.github_add_account))
+                Text(stringResource(R.string.github_add_account), style = MaterialTheme.typography.labelLarge)
             }
             Spacer(Modifier.height(28.dp))
         }
@@ -240,7 +226,7 @@ private fun GithubAccountRow(
                 login = account.login,
                 avatarUrl = account.avatarUrl,
                 size = 46.dp,
-                shape = if (selected && LocalDesignStyle.current == DesignStyle.MATERIAL) GithubExpressiveShapes.avatarExpressive else GithubExpressiveShapes.iconSquircle
+                shape = if (selected) GithubExpressiveShapes.avatarExpressive else GithubExpressiveShapes.iconSquircle
             )
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.Start) {

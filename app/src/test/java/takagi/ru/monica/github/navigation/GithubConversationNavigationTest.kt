@@ -31,7 +31,6 @@ import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import takagi.ru.monica.R
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.GithubConversationNavScope
 import takagi.ru.monica.github.githubConversationsGraph
 import takagi.ru.monica.github.domain.*
@@ -60,7 +59,7 @@ class GithubConversationNavigationTest {
 
     private fun render() {
         controller.get().setContent {
-            EtoileTheme(darkTheme = false, designStyle = DesignStyle.MATERIAL) {
+            EtoileTheme(darkTheme = false) {
                 Surface(Modifier.fillMaxSize()) {
                     val navigation = rememberNavController()
                     nav = navigation

@@ -20,7 +20,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.gitlab.domain.*
 import takagi.ru.monica.ui.theme.EtoileTheme
 
@@ -41,7 +40,7 @@ class GitLabListRestorationTest {
     private fun verifyRestoration(projects: Boolean) {
         val visible = mutableStateOf(true)
         controller.get().setContent {
-            EtoileTheme(darkTheme = false, designStyle = DesignStyle.MATERIAL) {
+            EtoileTheme(darkTheme = false) {
                 Surface(Modifier.fillMaxSize()) {
                     val holder = rememberSaveableStateHolder()
                     if (visible.value) holder.SaveableStateProvider("list") {

@@ -54,8 +54,6 @@ import androidx.compose.material.icons.filled.Public
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ContainedLoadingIndicator
-import takagi.ru.monica.data.DesignStyle
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.design.githubCardBorder
 import takagi.ru.monica.github.design.githubCardColor
 import androidx.compose.material3.HorizontalDivider
@@ -490,7 +488,7 @@ private fun DeviceSignInProgress(title: String, description: String) {
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (LocalDesignStyle.current == DesignStyle.MATERIAL) ContainedLoadingIndicator() else CircularProgressIndicator(modifier = Modifier.size(28.dp), strokeWidth = 3.dp)
+        ContainedLoadingIndicator()
         Column(modifier = Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(

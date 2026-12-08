@@ -18,7 +18,6 @@ import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import takagi.ru.monica.R
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.domain.*
 import takagi.ru.monica.github.feature.releases.*
 import takagi.ru.monica.ui.theme.EtoileTheme
@@ -147,7 +146,7 @@ class NativeReleaseSafetyTest {
     }
     private fun label(id: Int) = host.get().getString(id)
     private fun render(content: @Composable () -> Unit) {
-        host.get().setContent { EtoileTheme(darkTheme = false, designStyle = DesignStyle.MATERIAL) {
+        host.get().setContent { EtoileTheme(darkTheme = false) {
             Surface(Modifier.fillMaxSize(), content = content)
         } }
     }

@@ -369,7 +369,6 @@ android {
         unitTests.includeAndroidResources = true
         unitTests.all {
             maxHeapSize = '2g'
-            // The shared Miuix theme dependency contains Java 21 classes.
             javaLauncher = javaToolchains.launcherFor {
                 languageVersion = JavaLanguageVersion.of(21)
             }
@@ -526,10 +525,6 @@ dependencies {
     // Coroutines
     implementation libs.kotlin.coroutines.android
 
-    // Miuix (MIUI-style Compose Multiplatform UI)
-    implementation libs.miuix.ui
-    implementation libs.miuix.preference
-    implementation libs.miuix.squircle
 
     // Markdown full rendering (GFM: tables, task lists, code fences, images)
     implementation libs.markdown.renderer

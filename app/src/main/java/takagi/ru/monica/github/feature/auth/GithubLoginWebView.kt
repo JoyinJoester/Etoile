@@ -220,7 +220,7 @@ internal fun GithubLoginWebView(
         }
         // 底部悬浮工具栏（Monica Steam 风格）。登录代码独立成行，避免把
         // 工具栏撑得过宽；形状取全局 MaterialTheme.shapes.extraLarge：
-        // Material=28dp 圆角、Nothing=16dp 利落圆角、Miuix=squircle。
+        // Material 3 Expressive 容器圆角。
         Surface(
             modifier = Modifier
                 .align(Alignment.BottomCenter)

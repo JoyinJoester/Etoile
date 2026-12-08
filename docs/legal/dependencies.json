@@ -2797,7 +2797,7 @@
           "spdx": "Apache-2.0"
         }
       ],
-      "licenseMetadata": "Maven POM: com.google.code.gson:gson:2.8.9",
+      "licenseMetadata": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.8.9/gson-2.8.9.pom",
       "artifacts": [
         "gson-2.8.9.jar"
       ],
@@ -3546,43 +3546,6 @@
     },
     {
       "ecosystem": "Maven",
-      "name": "org.jetbrains.compose.material3:material3-window-size-class",
-      "version": "1.12.0-alpha03",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: org.jetbrains.compose.material3:material3-window-size-class:1.12.0-alpha03",
-      "artifacts": [],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "org.jetbrains.compose.material3:material3-window-size-class-android",
-      "version": "1.12.0-alpha03",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: org.jetbrains.compose.material3:material3-window-size-class-android:1.12.0-alpha03",
-      "artifacts": [
-        "material3-window-size-class.aar"
-      ],
-      "notices": [
-        {
-          "source": "material3-window-size-class.aar!META-INF/org/jetbrains/compose/material3/material3-window-size-class/LICENSE.txt",
-          "text": "bb28c48e3e078166e91cfc2b6db7ffebb8a0973b9e23b3df060561292d8d69ec"
-        }
-      ]
-    },
-    {
-      "ecosystem": "Maven",
       "name": "org.jetbrains.compose.runtime:runtime",
       "version": "1.12.1",
       "licenses": [
@@ -4233,166 +4196,6 @@
       "licenseMetadata": "https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.7/snakeyaml-2.7.pom",
       "artifacts": [
         "snakeyaml-2.7.jar"
-      ],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "top.yukonga.miuix.kmp:miuix-core",
-      "version": "0.9.4",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-core:0.9.4",
-      "artifacts": [],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "top.yukonga.miuix.kmp:miuix-core-android",
-      "version": "0.9.4",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-core-android:0.9.4",
-      "artifacts": [
-        "miuix-core.aar"
-      ],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "top.yukonga.miuix.kmp:miuix-preference",
-      "version": "0.9.4",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-preference:0.9.4",
-      "artifacts": [],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "top.yukonga.miuix.kmp:miuix-preference-android",
-      "version": "0.9.4",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-preference-android:0.9.4",
-      "artifacts": [
-        "miuix-preference.aar"
-      ],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "top.yukonga.miuix.kmp:miuix-shader",
-      "version": "0.9.4",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-shader:0.9.4",
-      "artifacts": [],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "top.yukonga.miuix.kmp:miuix-shader-android",
-      "version": "0.9.4",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-shader-android:0.9.4",
-      "artifacts": [
-        "miuix-shader.aar"
-      ],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "top.yukonga.miuix.kmp:miuix-squircle",
-      "version": "0.9.4",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-squircle:0.9.4",
-      "artifacts": [],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "top.yukonga.miuix.kmp:miuix-squircle-android",
-      "version": "0.9.4",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-squircle-android:0.9.4",
-      "artifacts": [
-        "miuix-squircle.aar"
-      ],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "top.yukonga.miuix.kmp:miuix-ui",
-      "version": "0.9.4",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-ui:0.9.4",
-      "artifacts": [],
-      "notices": []
-    },
-    {
-      "ecosystem": "Maven",
-      "name": "top.yukonga.miuix.kmp:miuix-ui-android",
-      "version": "0.9.4",
-      "licenses": [
-        {
-          "name": "The Apache Software License, Version 2.0",
-          "url": "https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE",
-          "spdx": "Apache-2.0"
-        }
-      ],
-      "licenseMetadata": "Maven POM: top.yukonga.miuix.kmp:miuix-ui-android:0.9.4",
-      "artifacts": [
-        "miuix-ui.aar"
       ],
       "notices": []
     }

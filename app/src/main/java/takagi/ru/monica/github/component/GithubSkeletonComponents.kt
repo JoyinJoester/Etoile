@@ -17,9 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -35,9 +33,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import takagi.ru.monica.R
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.design.GithubExpressiveShapes
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.design.githubCardColor
 
 /**
@@ -52,16 +48,8 @@ fun GithubListLoadingState(
     rowCount: Int = DEFAULT_ROW_COUNT
 ) {
     if (!isLoading) return
-    if (LocalDesignStyle.current == DesignStyle.NOTHING) {
-        GithubCenteredProgress(modifier)
-        return
-    }
     if (hasItems) {
-        if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
-            LinearWavyProgressIndicator(modifier = modifier.fillMaxWidth().padding(vertical = 4.dp))
-        } else {
-            LinearProgressIndicator(modifier = modifier.fillMaxWidth())
-        }
+        LinearWavyProgressIndicator(modifier = modifier.fillMaxWidth().padding(vertical = 4.dp))
     } else {
         GithubSkeletonList(row = row, modifier = modifier, rowCount = rowCount)
     }
@@ -80,22 +68,17 @@ fun GithubSkeletonList(
     modifier: Modifier = Modifier,
     rowCount: Int = DEFAULT_ROW_COUNT
 ) {
-    if (LocalDesignStyle.current == DesignStyle.NOTHING) {
-        GithubCenteredProgress(modifier)
-        return
-    }
     val brush = rememberGithubSkeletonBrush()
     val description = stringResource(R.string.github_loading)
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Column(
         modifier = modifier
             .fillMaxWidth()
             .semantics { contentDescription = description },
-        verticalArrangement = Arrangement.spacedBy(if (row == GithubSkeletonRow.COMPACT) 4.dp else if (material) 8.dp else 10.dp)
+        verticalArrangement = Arrangement.spacedBy(if (row == GithubSkeletonRow.COMPACT) 4.dp else 8.dp)
     ) {
         repeat(rowCount) { index ->
             when (row) {
-                GithubSkeletonRow.LIST -> SkeletonListRow(brush = brush, index = index, material = material)
+                GithubSkeletonRow.LIST -> SkeletonListRow(brush = brush, index = index)
                 GithubSkeletonRow.CARD -> SkeletonCardRow(brush = brush, index = index)
                 GithubSkeletonRow.COMPACT -> SkeletonCompactRow(brush = brush, index = index)
             }
@@ -104,23 +87,19 @@ fun GithubSkeletonList(
 }
 
 @Composable
-private fun SkeletonListRow(brush: Brush, index: Int, material: Boolean) {
+private fun SkeletonListRow(brush: Brush, index: Int) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .then(
-                if (material) Modifier
-                    .background(githubCardColor(), RoundedCornerShape(22.dp))
-                    .padding(16.dp)
-                else Modifier.padding(vertical = 12.dp)
-            ),
+            .background(githubCardColor(), RoundedCornerShape(22.dp))
+            .padding(16.dp),
         verticalAlignment = Alignment.Top
     ) {
         SkeletonBlock(
             brush = brush,
             width = 40.dp,
             height = 40.dp,
-            shape = if (material) RoundedCornerShape(14.dp) else CircleShape
+            shape = RoundedCornerShape(14.dp)
         )
         Spacer(Modifier.width(12.dp))
         Column(

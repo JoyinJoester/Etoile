@@ -27,9 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import takagi.ru.monica.R
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.design.GithubExpressiveShapes
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.design.githubCardBorder
 import takagi.ru.monica.github.design.githubCardColor
 import takagi.ru.monica.github.domain.GithubUserSummary
@@ -42,11 +40,10 @@ fun GithubUserRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Surface(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().padding(vertical = 3.dp),
-        shape = if (material) RoundedCornerShape(20.dp) else GithubExpressiveShapes.compact,
+        shape = RoundedCornerShape(20.dp),
         color = githubCardColor(),
         border = githubCardBorder()
     ) {
@@ -92,7 +89,6 @@ fun GithubUserGroup(
 ) {
     if (users.isEmpty()) return
     val navigate = LocalGithubUserNavigator.current
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Column(modifier = modifier.fillMaxWidth()) {
         Text(
             text = title,
@@ -109,7 +105,7 @@ fun GithubUserGroup(
                     Surface(
                         onClick = { navigate(user.login) },
                         modifier = Modifier.heightIn(min = 48.dp),
-                        shape = if (material) GithubExpressiveShapes.pill else GithubExpressiveShapes.control,
+                        shape = GithubExpressiveShapes.pill,
                         color = MaterialTheme.colorScheme.secondaryContainer,
                         border = githubCardBorder()
                     ) {

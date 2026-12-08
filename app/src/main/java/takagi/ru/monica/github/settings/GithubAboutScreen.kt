@@ -25,12 +25,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import takagi.ru.monica.BuildConfig
 import takagi.ru.monica.R
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.component.*
 import takagi.ru.monica.github.design.GithubExpressiveShapes
 import takagi.ru.monica.github.design.GithubMetaTag
 import takagi.ru.monica.github.design.GithubTonalPillBadge
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.design.githubCardBorder
 import takagi.ru.monica.github.design.githubCardColor
 import takagi.ru.monica.ui.components.MarkdownPreviewText
@@ -38,7 +36,6 @@ import takagi.ru.monica.ui.components.MarkdownPreviewText
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun GithubAboutScreen(onBack: () -> Unit, onOpenDocument: (String) -> Unit, onOpenExternal: (String) -> Unit) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     val scheme = MaterialTheme.colorScheme
     GithubDetailScaffold(
         title = stringResource(R.string.github_about),
@@ -54,187 +51,146 @@ fun GithubAboutScreen(onBack: () -> Unit, onOpenDocument: (String) -> Unit, onOp
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            if (material) {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = GithubExpressiveShapes.prominent,
-                    color = scheme.primaryContainer,
-                    contentColor = scheme.onPrimaryContainer,
-                    border = githubCardBorder(highlighted = true)
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = GithubExpressiveShapes.prominent,
+                color = scheme.primaryContainer,
+                contentColor = scheme.onPrimaryContainer,
+                border = githubCardBorder(highlighted = true)
+            ) {
+                Column(
+                    modifier = Modifier.padding(22.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
-                    Column(
-                        modifier = Modifier.padding(22.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        Box(
+                            modifier = Modifier
+                                .size(70.dp)
+                                .background(scheme.primary.copy(alpha = 0.22f), GithubExpressiveShapes.heroBadge),
+                            contentAlignment = Alignment.Center
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(70.dp)
-                                    .background(scheme.primary.copy(alpha = 0.22f), GithubExpressiveShapes.heroBadge),
+                                    .size(56.dp)
+                                    .background(scheme.primary, GithubExpressiveShapes.heroBadge),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(56.dp)
-                                        .background(scheme.primary, GithubExpressiveShapes.heroBadge),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        Icons.Default.Star,
-                                        contentDescription = null,
-                                        tint = scheme.onPrimary,
-                                        modifier = Modifier.size(28.dp)
-                                    )
-                                }
+                                Icon(
+                                    Icons.Default.Star,
+                                    contentDescription = null,
+                                    tint = scheme.onPrimary,
+                                    modifier = Modifier.size(28.dp)
+                                )
                             }
-                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
+                        }
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Text(
+                                    stringResource(R.string.app_name),
+                                    style = MaterialTheme.typography.headlineSmall,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                                GithubTonalPillBadge(
+                                    text = BuildConfig.VERSION_NAME,
+                                    containerColor = scheme.primary,
+                                    contentColor = scheme.onPrimary
+                                )
+                            }
+                            SelectionContainer {
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Text(
-                                        stringResource(R.string.app_name),
-                                        style = MaterialTheme.typography.headlineSmall,
-                                        fontWeight = FontWeight.ExtraBold
+                                        stringResource(R.string.github_about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = scheme.onPrimaryContainer.copy(alpha = 0.85f)
                                     )
-                                    GithubTonalPillBadge(
-                                        text = BuildConfig.VERSION_NAME,
-                                        containerColor = scheme.primary,
-                                        contentColor = scheme.onPrimary
-                                    )
-                                }
-                                SelectionContainer {
-                                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        Text(
-                                            stringResource(R.string.github_about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
-                                            style = MaterialTheme.typography.labelLarge,
-                                            color = scheme.onPrimaryContainer.copy(alpha = 0.85f)
+                                    FlowRow(
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        GithubMetaTag(
+                                            text = BuildConfig.APPLICATION_ID,
+                                            containerColor = scheme.surface.copy(alpha = 0.42f),
+                                            contentColor = scheme.onPrimaryContainer
                                         )
-                                        FlowRow(
-                                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                                        ) {
-                                            GithubMetaTag(
-                                                text = BuildConfig.APPLICATION_ID,
-                                                containerColor = scheme.surface.copy(alpha = 0.42f),
-                                                contentColor = scheme.onPrimaryContainer
-                                            )
-                                            GithubMetaTag(
-                                                text = stringResource(R.string.github_about_build, BuildConfig.GIT_SHA),
-                                                containerColor = scheme.surface.copy(alpha = 0.42f),
-                                                contentColor = scheme.onPrimaryContainer
-                                            )
-                                        }
+                                        GithubMetaTag(
+                                            text = stringResource(R.string.github_about_build, BuildConfig.GIT_SHA),
+                                            containerColor = scheme.surface.copy(alpha = 0.42f),
+                                            contentColor = scheme.onPrimaryContainer
+                                        )
                                     }
                                 }
                             }
                         }
-                        Text(
-                            stringResource(R.string.github_about_unofficial),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = scheme.onPrimaryContainer.copy(alpha = 0.88f)
-                        )
                     }
-                }
-                GithubSectionHeader(
-                    title = stringResource(R.string.github_about),
-                    icon = Icons.Default.Info,
-                    iconContainerColor = scheme.secondaryContainer,
-                    iconTint = scheme.onSecondaryContainer,
-                    compact = true
-                )
-                GithubSegmentedGroup {
-                    GithubSegmentedItem(index = 0, count = 5) {
-                        GithubPreferenceRow(
-                            Icons.Default.PrivacyTip,
-                            stringResource(R.string.github_privacy),
-                            stringResource(R.string.github_legal_offline),
-                            iconContainerColor = scheme.primaryContainer,
-                            iconTint = scheme.onPrimaryContainer,
-                            onClick = { onOpenDocument("privacy") }
-                        )
-                    }
-                    GithubSegmentedItem(index = 1, count = 5) {
-                        GithubPreferenceRow(
-                            Icons.Default.Description,
-                            stringResource(R.string.github_license),
-                            "GNU GPL v3",
-                            iconContainerColor = scheme.secondaryContainer,
-                            iconTint = scheme.onSecondaryContainer,
-                            onClick = { onOpenDocument("license") }
-                        )
-                    }
-                    GithubSegmentedItem(index = 2, count = 5) {
-                        GithubPreferenceRow(
-                            Icons.Default.Description,
-                            stringResource(R.string.github_third_party_notices),
-                            stringResource(R.string.github_legal_offline),
-                            iconContainerColor = scheme.tertiaryContainer,
-                            iconTint = scheme.onTertiaryContainer,
-                            onClick = { onOpenDocument("notices") }
-                        )
-                    }
-                    GithubSegmentedItem(index = 3, count = 5) {
-                        GithubPreferenceRow(
-                            Icons.Default.Code,
-                            stringResource(R.string.github_source_code),
-                            "JoyinJoester/Etoile",
-                            iconContainerColor = scheme.primaryContainer,
-                            iconTint = scheme.onPrimaryContainer,
-                            onClick = { onOpenExternal("https://github.com/JoyinJoester/Etoile") }
-                        )
-                    }
-                    GithubSegmentedItem(index = 4, count = 5) {
-                        GithubPreferenceRow(
-                            Icons.Default.Feedback,
-                            stringResource(R.string.github_feedback),
-                            stringResource(R.string.github_feedback_privacy),
-                            iconContainerColor = scheme.surfaceContainerHigh,
-                            iconTint = scheme.onSurfaceVariant,
-                            onClick = { onOpenExternal("https://github.com/JoyinJoester/Etoile/issues") }
-                        )
-                    }
-                }
-            } else {
-                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
-                SelectionContainer {
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(
-                            stringResource(R.string.github_about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        Text(BuildConfig.APPLICATION_ID, style = MaterialTheme.typography.bodySmall)
-                        Text(stringResource(R.string.github_about_build, BuildConfig.GIT_SHA), style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-                Text(stringResource(R.string.github_about_unofficial), style = MaterialTheme.typography.bodyMedium)
-                GithubPreferenceGroup {
-                    GithubPreferenceRow(
-                        Icons.Default.PrivacyTip, stringResource(R.string.github_privacy),
-                        stringResource(R.string.github_legal_offline), onClick = { onOpenDocument("privacy") }
+                    Text(
+                        stringResource(R.string.github_about_unofficial),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = scheme.onPrimaryContainer.copy(alpha = 0.88f)
                     )
-                    GithubPreferenceGroupDivider()
+                }
+            }
+            GithubSectionHeader(
+                title = stringResource(R.string.github_about),
+                icon = Icons.Default.Info,
+                iconContainerColor = scheme.secondaryContainer,
+                iconTint = scheme.onSecondaryContainer,
+                compact = true
+            )
+            GithubSegmentedGroup {
+                GithubSegmentedItem(index = 0, count = 5) {
                     GithubPreferenceRow(
-                        Icons.Default.Description, stringResource(R.string.github_license), "GNU GPL v3",
+                        Icons.Default.PrivacyTip,
+                        stringResource(R.string.github_privacy),
+                        stringResource(R.string.github_legal_offline),
+                        iconContainerColor = scheme.primaryContainer,
+                        iconTint = scheme.onPrimaryContainer,
+                        onClick = { onOpenDocument("privacy") }
+                    )
+                }
+                GithubSegmentedItem(index = 1, count = 5) {
+                    GithubPreferenceRow(
+                        Icons.Default.Description,
+                        stringResource(R.string.github_license),
+                        "GNU GPL v3",
+                        iconContainerColor = scheme.secondaryContainer,
+                        iconTint = scheme.onSecondaryContainer,
                         onClick = { onOpenDocument("license") }
                     )
-                    GithubPreferenceGroupDivider()
+                }
+                GithubSegmentedItem(index = 2, count = 5) {
                     GithubPreferenceRow(
-                        Icons.Default.Description, stringResource(R.string.github_third_party_notices),
-                        stringResource(R.string.github_legal_offline), onClick = { onOpenDocument("notices") }
+                        Icons.Default.Description,
+                        stringResource(R.string.github_third_party_notices),
+                        stringResource(R.string.github_legal_offline),
+                        iconContainerColor = scheme.tertiaryContainer,
+                        iconTint = scheme.onTertiaryContainer,
+                        onClick = { onOpenDocument("notices") }
                     )
-                    GithubPreferenceGroupDivider()
+                }
+                GithubSegmentedItem(index = 3, count = 5) {
                     GithubPreferenceRow(
-                        Icons.Default.Code, stringResource(R.string.github_source_code), "JoyinJoester/Etoile",
+                        Icons.Default.Code,
+                        stringResource(R.string.github_source_code),
+                        "JoyinJoester/Etoile",
+                        iconContainerColor = scheme.primaryContainer,
+                        iconTint = scheme.onPrimaryContainer,
                         onClick = { onOpenExternal("https://github.com/JoyinJoester/Etoile") }
                     )
-                    GithubPreferenceGroupDivider()
+                }
+                GithubSegmentedItem(index = 4, count = 5) {
                     GithubPreferenceRow(
-                        Icons.Default.Feedback, stringResource(R.string.github_feedback),
-                        stringResource(R.string.github_feedback_privacy), onClick = { onOpenExternal("https://github.com/JoyinJoester/Etoile/issues") }
+                        Icons.Default.Feedback,
+                        stringResource(R.string.github_feedback),
+                        stringResource(R.string.github_feedback_privacy),
+                        iconContainerColor = scheme.surfaceContainerHigh,
+                        iconTint = scheme.onSurfaceVariant,
+                        onClick = { onOpenExternal("https://github.com/JoyinJoester/Etoile/issues") }
                     )
                 }
             }
@@ -265,7 +221,6 @@ fun GithubLegalScreen(document: String, onBack: () -> Unit) {
         }
     }
     val scroll = key(path) { rememberScrollState() }
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     GithubDetailScaffold(
         title = stringResource(title),
         onBack = onBack,
@@ -291,7 +246,7 @@ fun GithubLegalScreen(document: String, onBack: () -> Unit) {
                         Text(
                             result.getOrThrow(),
                             style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.padding(if (material) 18.dp else 0.dp)
+                            modifier = Modifier.padding(18.dp)
                         )
                     }
                 }
@@ -304,7 +259,7 @@ fun GithubLegalScreen(document: String, onBack: () -> Unit) {
                     MarkdownPreviewText(
                         result.getOrThrow(),
                         documentBaseUrl = "https://github.com/JoyinJoester/Etoile/blob/main/THIRD_PARTY_NOTICES.md",
-                        modifier = Modifier.padding(if (material) 18.dp else 0.dp)
+                        modifier = Modifier.padding(18.dp)
                     )
                 }
             }

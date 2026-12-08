@@ -26,8 +26,6 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import takagi.ru.monica.data.DesignStyle
-import takagi.ru.monica.github.design.LocalDesignStyle
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.OutlinedTextField
@@ -76,7 +74,6 @@ internal fun ActionsWorkflowRow(
     viewerAccountId: Long? = null,
     uncertainToggle: Boolean = false
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     var menuOpen by remember(workflow.id, viewerAccountId) { mutableStateOf(false) }
     val requestToggle = githubConfirmedAction(
         title = stringResource(if (workflow.state == GithubWorkflowState.ACTIVE) R.string.github_disable_workflow else R.string.github_enable_workflow),
@@ -114,43 +111,21 @@ internal fun ActionsWorkflowRow(
         ) {
             WorkflowStateBadge(workflow.state)
             Spacer(Modifier.weight(1f))
-            if (material) {
-                Box {
-                    IconButton(onClick = { menuOpen = true }) {
-                        Icon(Icons.Default.MoreVert, stringResource(R.string.github_more_actions))
-                    }
-                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(if (workflow.state == GithubWorkflowState.ACTIVE)
-                                R.string.github_disable_workflow else R.string.github_enable_workflow)) },
-                            enabled = canManage && !isUpdating,
-                            onClick = { menuOpen = false; requestToggle() }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.github_actions_dispatch)) },
-                            enabled = canManage && workflow.state == GithubWorkflowState.ACTIVE && !isDispatching,
-                            onClick = { menuOpen = false; onRequestDispatch() }
-                        )
-                    }
+            Box {
+                IconButton(onClick = { menuOpen = true }) {
+                    Icon(Icons.Default.MoreVert, stringResource(R.string.github_more_actions))
                 }
-            } else {
-                Switch(
-                    checked = workflow.state == GithubWorkflowState.ACTIVE,
-                    onCheckedChange = { requestToggle() },
-                    enabled = canManage && !isUpdating,
-                    thumbContent = null,
-                    modifier = Modifier.padding(start = 4.dp).semantics {
-                        contentDescription = workflowToggleDescription
-                    }
-                )
-                IconButton(
-                    onClick = onRequestDispatch,
-                    enabled = canManage && workflow.state == GithubWorkflowState.ACTIVE && !isDispatching,
-                    modifier = Modifier.padding(start = 2.dp)
-                ) {
-                    Icon(
-                        Icons.Default.PlayArrow,
-                        contentDescription = stringResource(R.string.github_actions_dispatch)
+                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(if (workflow.state == GithubWorkflowState.ACTIVE)
+                            R.string.github_disable_workflow else R.string.github_enable_workflow)) },
+                        enabled = canManage && !isUpdating,
+                        onClick = { menuOpen = false; requestToggle() }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.github_actions_dispatch)) },
+                        enabled = canManage && workflow.state == GithubWorkflowState.ACTIVE && !isDispatching,
+                        onClick = { menuOpen = false; onRequestDispatch() }
                     )
                 }
             }

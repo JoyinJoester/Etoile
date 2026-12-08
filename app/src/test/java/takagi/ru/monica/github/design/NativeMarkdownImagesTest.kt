@@ -27,7 +27,6 @@ import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import takagi.ru.monica.R
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.ui.components.MarkdownPreviewText
 import takagi.ru.monica.ui.theme.EtoileTheme
 import java.util.concurrent.atomic.AtomicInteger
@@ -89,7 +88,7 @@ class NativeMarkdownImagesTest {
         SingletonImageLoader.setUnsafe(loader)
     }
     private fun render(markdown: String) {
-        host.get().setContent { EtoileTheme(darkTheme = false, designStyle = DesignStyle.MATERIAL) {
+        host.get().setContent { EtoileTheme(darkTheme = false) {
             Surface(Modifier.fillMaxSize()) { MarkdownPreviewText(markdown) }
         } }
     }

@@ -1,6 +1,5 @@
 package takagi.ru.monica.github.component
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,8 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -24,49 +22,32 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.design.GithubExpressiveShapes
-import takagi.ru.monica.github.design.LocalDesignStyle
-import takagi.ru.monica.ui.theme.NothingMonoFamily
+import takagi.ru.monica.github.design.githubCardBorder
+import takagi.ru.monica.github.design.githubCardColor
 
-/**
- * Nothing-flavoured building blocks: monospace ALL-CAPS labels, hairline borders
- * instead of shadows, and discrete segment bars. Colors come from the active
- * color scheme so these still read correctly under the app's other themes.
- */
-
-/**
- * An instrument-panel label: monospace, upper case, wide tracking.
- * 只有 Nothing 风格才用等宽大写，其它风格退回普通标签体，避免观感串味。
- */
+/** Compact metadata label styled with Material 3 Expressive typography. */
 @Composable
 fun GithubTechnicalLabel(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onSurfaceVariant
 ) {
-    val nothing = LocalDesignStyle.current == DesignStyle.NOTHING
     Text(
-        text = if (nothing) text.uppercase() else text,
+        text = text,
         modifier = modifier,
-        style = if (nothing) {
-            MaterialTheme.typography.labelSmall.copy(fontFamily = NothingMonoFamily)
-        } else {
-            MaterialTheme.typography.labelMedium
-        },
+        style = MaterialTheme.typography.labelMedium,
         color = color,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis
     )
 }
 
-/**
- * A section heading with a trailing hairline rule and an optional count, the
- * "technical manual" header treatment.
- */
+/** Section heading with an optional trailing badge or action. */
 @Composable
 fun GithubTechnicalSectionHeader(
     label: String,
@@ -77,13 +58,12 @@ fun GithubTechnicalSectionHeader(
         modifier = modifier.fillMaxWidth().heightIn(min = 28.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
-            Text(label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-        } else {
-            GithubTechnicalLabel(label)
-            Spacer(Modifier.width(12.dp))
-            HorizontalDivider(Modifier.weight(1f), color = MaterialTheme.colorScheme.outlineVariant)
-        }
+        Text(
+            label,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.weight(1f)
+        )
         if (trailing != null) {
             Spacer(Modifier.width(12.dp))
             trailing()
@@ -91,10 +71,7 @@ fun GithubTechnicalSectionHeader(
     }
 }
 
-/**
- * A flat, borderless-shadow container. Layering is expressed through a hairline
- * outline and background contrast rather than elevation.
- */
+/** Tactile M3E bordered container card. */
 @Composable
 fun GithubFlatCard(
     modifier: Modifier = Modifier,
@@ -104,17 +81,14 @@ fun GithubFlatCard(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = GithubExpressiveShapes.container,
-        color = if (LocalDesignStyle.current == DesignStyle.MATERIAL) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.surface,
-        border = if (LocalDesignStyle.current == DesignStyle.MATERIAL) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        color = githubCardColor(),
+        border = githubCardBorder()
     ) {
         Column(modifier = Modifier.padding(contentPadding), content = content)
     }
 }
 
-/**
- * An outlined pill tag. Selected tags invert to the display color, which is the
- * one high-contrast moment the language allows per control.
- */
+/** Tonal pill tag styled for M3E. */
 @Composable
 fun GithubTechnicalTag(
     label: String,
@@ -123,19 +97,8 @@ fun GithubTechnicalTag(
     count: Int? = null,
     onClick: (() -> Unit)? = null
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
-    val borderColor = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline
-    val backgroundColor = when {
-        material && selected -> MaterialTheme.colorScheme.secondaryContainer
-        material -> MaterialTheme.colorScheme.surfaceContainerHigh
-        selected -> MaterialTheme.colorScheme.onSurface
-        else -> Color.Transparent
-    }
-    val contentColor = when {
-        material && selected -> MaterialTheme.colorScheme.onSecondaryContainer
-        selected && !material -> MaterialTheme.colorScheme.surface
-        else -> MaterialTheme.colorScheme.onSurfaceVariant
-    }
+    val backgroundColor = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh
+    val contentColor = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant
     val tagContent: @Composable () -> Unit = {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -156,33 +119,29 @@ fun GithubTechnicalTag(
             selected = selected,
             onClick = onClick,
             modifier = modifier.heightIn(min = 48.dp),
-            shape = RoundedCornerShape(999.dp),
+            shape = CircleShape,
             color = backgroundColor,
-            border = if (material) null else BorderStroke(1.dp, borderColor),
+            border = githubCardBorder(highlighted = selected),
             content = tagContent
         )
     } else {
         Surface(
             modifier = modifier.heightIn(min = 32.dp),
-            shape = RoundedCornerShape(999.dp),
+            shape = CircleShape,
             color = backgroundColor,
-            border = if (material) null else BorderStroke(1.dp, borderColor),
+            border = githubCardBorder(highlighted = selected),
             content = tagContent
         )
     }
 }
 
-/**
- * The signature segmented bar: discrete blocks with square ends, no radius, no
- * gradient. Reads as an instrument gauge rather than a progress animation.
- */
 @Composable
 fun GithubSegmentedBar(
     filled: Int,
     total: Int,
     modifier: Modifier = Modifier,
     segmentHeight: Dp = 6.dp,
-    filledColor: Color = MaterialTheme.colorScheme.onSurface
+    filledColor: Color = MaterialTheme.colorScheme.primary
 ) {
     val segments = total.coerceAtLeast(1)
     val litSegments = filled.coerceIn(0, segments)
@@ -196,13 +155,12 @@ fun GithubSegmentedBar(
                 modifier = Modifier
                     .weight(1f)
                     .height(segmentHeight)
-                    .background(if (index < litSegments) filledColor else emptyColor)
+                    .background(if (index < litSegments) filledColor else emptyColor, CircleShape)
             )
         }
     }
 }
 
-/** A dot used as a bullet or state indicator. Small, monoline, no fill effects. */
 @Composable
 fun GithubTechnicalDot(
     modifier: Modifier = Modifier,
@@ -212,15 +170,10 @@ fun GithubTechnicalDot(
     Box(
         modifier = modifier
             .size(size)
-            .background(color, RoundedCornerShape(999.dp))
+            .background(color, CircleShape)
     )
 }
 
-/**
- * A decorative dot-matrix panel: a fixed grid of small dots where a deterministic
- * subset is lit. Purely presentational — used as Nothing-style "technical" filler
- * on tiles and headers.
- */
 @Composable
 fun GithubDotMatrix(
     columns: Int,
@@ -228,12 +181,11 @@ fun GithubDotMatrix(
     modifier: Modifier = Modifier,
     litRatio: Float = 0.35f,
     seed: Int = 0,
-    litColor: Color = MaterialTheme.colorScheme.onSurface,
-    unlitColor: Color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f),
+    litColor: Color = MaterialTheme.colorScheme.primary,
+    unlitColor: Color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f),
     dotSize: Dp = 3.dp,
     spacing: Dp = 4.dp
 ) {
-    val total = (columns * rows).coerceAtLeast(1)
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(spacing)
@@ -246,34 +198,10 @@ fun GithubDotMatrix(
                     Box(
                         modifier = Modifier
                             .size(dotSize)
-                            .background(if (lit) litColor else unlitColor, RoundedCornerShape(999.dp))
+                            .background(if (lit) litColor else unlitColor, CircleShape)
                     )
                 }
             }
-        }
-    }
-}
-
-/** A row of evenly spaced hairline dots, e.g. as a quiet divider inside tiles. */
-@Composable
-fun GithubDotDivider(
-    modifier: Modifier = Modifier,
-    dotSize: Dp = 3.dp,
-    spacing: Dp = 8.dp,
-    color: Color = MaterialTheme.colorScheme.outlineVariant
-) {
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        repeat(9) { index ->
-            Box(
-                modifier = Modifier
-                    .padding(horizontal = spacing / 2)
-                    .size(dotSize)
-                    .background(if (index % 2 == 0) color else color.copy(alpha = 0.4f), RoundedCornerShape(999.dp))
-            )
         }
     }
 }

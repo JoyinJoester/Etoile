@@ -10,7 +10,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import takagi.ru.monica.github.GithubAdaptiveScaffold
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.domain.*
 import takagi.ru.monica.github.feature.actions.*
 import takagi.ru.monica.github.feature.auth.*
@@ -240,7 +239,7 @@ internal fun LargeScreenSamples(page: String, onBack: () -> Unit, onReport: (Str
                 selected = if (page == "store-detail") GithubStoreApp(sampleRepositories[1], wideRelease) else null,
                 selectedFdroid = if (page == "fdroid-detail") wideFdroidApps.first() else null
             )) }
-            GithubAdaptiveScaffold(GithubDestination.STORE, session, LocalDesignStyle.current,
+            GithubAdaptiveScaffold(GithubDestination.STORE, session,
                 onDestinationSelected = { onReport(it.name) }, onOpenSettings = { onReport("Settings") }) { modifier ->
                 // Production inputs live in StoreViewModel; mirror that lifetime during
                 // fixture activity recreation when the emulator changes window size.
@@ -264,7 +263,7 @@ internal fun LargeScreenSamples(page: String, onBack: () -> Unit, onReport: (Str
                 "explore-prs" -> ExploreSearchKind.PULL_REQUESTS
                 else -> ExploreSearchKind.ISSUES
             }
-            GithubAdaptiveScaffold(GithubDestination.EXPLORE, session, LocalDesignStyle.current,
+            GithubAdaptiveScaffold(GithubDestination.EXPLORE, session,
                 onDestinationSelected = { onReport(it.name) }, onOpenSettings = { onReport("Settings") }) { modifier ->
                 ExploreScreen(
                     ExploreUiState(query = "adaptive", searchKind = kind, isLoading = false,

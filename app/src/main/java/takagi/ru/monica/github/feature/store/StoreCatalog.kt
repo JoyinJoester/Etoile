@@ -52,8 +52,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.filled.Link
-import takagi.ru.monica.data.DesignStyle
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.design.GithubIconShapeContainer
 import takagi.ru.monica.github.design.GithubMetaTag
 import takagi.ru.monica.github.design.githubCardBorder
@@ -325,10 +323,6 @@ internal fun StoreSourceSection(
     state: StoreUiState,
     onAction: (StoreAction) -> Unit
 ) {
-    if (LocalDesignStyle.current != DesignStyle.MATERIAL) {
-        StoreSourceEditor(state, onAction)
-        return
-    }
     var showSources by rememberSaveable { mutableStateOf(false) }
     GithubPreferenceGroup {
         GithubPreferenceRow(
@@ -364,52 +358,30 @@ private fun StoreSourceEditor(
     onAction: (StoreAction) -> Unit
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
-        if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
-            androidx.compose.material3.OutlinedTextField(
-                value = state.sourceInput,
-                onValueChange = { onAction(StoreAction.SourceInputChanged(it)) },
-                label = { Text(stringResource(R.string.github_store_source_hint)) },
-                singleLine = true,
-                isError = state.sourceInputError,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = {
-                    if (state.sourceInput.isNotBlank() && !state.isLoadingSources) {
-                        onAction(StoreAction.AddSource)
-                    }
-                }),
-                modifier = Modifier.fillMaxWidth(),
-                shape = GithubExpressiveShapes.control,
-                leadingIcon = { Icon(Icons.Default.Link, contentDescription = null) },
-                trailingIcon = {
-                    IconButton(
-                        onClick = { onAction(StoreAction.AddSource) },
-                        enabled = state.sourceInput.isNotBlank() && !state.isLoadingSources
-                    ) {
-                        Icon(Icons.Default.Add, contentDescription = stringResource(R.string.github_store_add_source))
-                    }
+        androidx.compose.material3.OutlinedTextField(
+            value = state.sourceInput,
+            onValueChange = { onAction(StoreAction.SourceInputChanged(it)) },
+            label = { Text(stringResource(R.string.github_store_source_hint)) },
+            singleLine = true,
+            isError = state.sourceInputError,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = {
+                if (state.sourceInput.isNotBlank() && !state.isLoadingSources) {
+                    onAction(StoreAction.AddSource)
                 }
-            )
-        } else {
-            GithubSearchField(
-                value = state.sourceInput,
-                onValueChange = { onAction(StoreAction.SourceInputChanged(it)) },
-                label = stringResource(R.string.github_store_source_hint),
-                modifier = Modifier.fillMaxWidth(),
-                trailingIcon = if (state.sourceInput.isNotBlank()) {
-                    {
-                        IconButton(onClick = { onAction(StoreAction.AddSource) }) {
-                            Icon(
-                                imageVector = Icons.Default.Add,
-                                contentDescription = stringResource(R.string.github_store_add_source)
-                            )
-                        }
-                    }
-                } else {
-                    null
-                },
-                compact = true
-            )
-        }
+            }),
+            modifier = Modifier.fillMaxWidth(),
+            shape = GithubExpressiveShapes.control,
+            leadingIcon = { Icon(Icons.Default.Link, contentDescription = null) },
+            trailingIcon = {
+                IconButton(
+                    onClick = { onAction(StoreAction.AddSource) },
+                    enabled = state.sourceInput.isNotBlank() && !state.isLoadingSources
+                ) {
+                    Icon(Icons.Default.Add, contentDescription = stringResource(R.string.github_store_add_source))
+                }
+            }
+        )
         if (state.sourceInputError) {
             Text(
                 text = stringResource(R.string.github_store_source_invalid),
@@ -426,12 +398,6 @@ private fun StoreSourceEditor(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                if (LocalDesignStyle.current != DesignStyle.MATERIAL) {
-                    GithubTechnicalLabel(
-                        text = stringResource(R.string.github_store_my_sources),
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
                 state.filteredSources.forEach { source ->
                     Surface(
                         onClick = { onAction(StoreAction.OpenApp(source)) },
@@ -476,34 +442,23 @@ internal fun StoreAppTile(
     repository: GithubRepository,
     onClick: () -> Unit
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Surface(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
-        shape = if (material) GithubExpressiveShapes.container else GithubExpressiveShapes.control,
+        shape = GithubExpressiveShapes.container,
         color = githubCardColor(),
         border = githubCardBorder()
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (material) {
-                    GithubIconShapeContainer(
-                        icon = Icons.Default.Android,
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        size = 38.dp,
-                        iconSize = 20.dp
-                    )
-                    Spacer(Modifier.width(10.dp))
-                } else {
-                    Icon(
-                        imageVector = Icons.Default.Android,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(26.dp)
-                    )
-                    Spacer(Modifier.width(8.dp))
-                }
+                GithubIconShapeContainer(
+                    icon = Icons.Default.Android,
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    size = 38.dp,
+                    iconSize = 20.dp
+                )
+                Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = repository.name,
@@ -523,53 +478,24 @@ internal fun StoreAppTile(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 10.dp)
             )
-            if (material) {
-                FlowRow(
-                    modifier = Modifier.padding(top = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    GithubMetaTag(
-                        text = repository.stars.toString(),
-                        icon = Icons.Default.Star,
-                        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        iconTint = MaterialTheme.colorScheme.primary
-                    )
-                    GithubMetaTag(
-                        text = repository.language ?: stringResource(R.string.github_unknown_language),
-                        dotColor = githubLanguageColor(repository.language) ?: MaterialTheme.colorScheme.tertiary,
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f),
-                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                    )
-                }
-            } else {
-                Row(
-                    modifier = Modifier.padding(top = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Star,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(14.dp)
-                    )
-                    Spacer(Modifier.width(4.dp))
-                    GithubTechnicalLabel(text = repository.stars.toString())
-                    Spacer(Modifier.weight(1f))
-                    Box(
-                        modifier = Modifier
-                            .size(8.dp)
-                            .background(
-                                color = MaterialTheme.colorScheme.tertiary,
-                                shape = RoundedCornerShape(999.dp)
-                            )
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    GithubTechnicalLabel(
-                        text = repository.language ?: stringResource(R.string.github_unknown_language)
-                    )
-                }
+            FlowRow(
+                modifier = Modifier.padding(top = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                GithubMetaTag(
+                    text = repository.stars.toString(),
+                    icon = Icons.Default.Star,
+                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    iconTint = MaterialTheme.colorScheme.primary
+                )
+                GithubMetaTag(
+                    text = repository.language ?: stringResource(R.string.github_unknown_language),
+                    dotColor = githubLanguageColor(repository.language) ?: MaterialTheme.colorScheme.tertiary,
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f),
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                )
             }
         }
     }

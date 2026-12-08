@@ -27,8 +27,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ContainedLoadingIndicator
-import takagi.ru.monica.data.DesignStyle
-import takagi.ru.monica.github.design.LocalDesignStyle
 import androidx.compose.foundation.background
 import takagi.ru.monica.github.design.githubCardBorder
 import takagi.ru.monica.github.design.githubCardColor
@@ -119,8 +117,7 @@ fun PublicUserProfileScreen(
                 onOpenExternal = onOpenExternal
             )
             state.isLoadingUser -> Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) {
-                if (LocalDesignStyle.current == DesignStyle.MATERIAL) ContainedLoadingIndicator()
-                else CircularProgressIndicator()
+                ContainedLoadingIndicator()
             }
             state.userError -> GithubMessageState(
                 title = stringResource(R.string.github_public_profile_error),
@@ -350,11 +347,16 @@ private fun PublicUserHeader(
     onSignIn: () -> Unit,
     onOpenExternal: (String) -> Unit
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Column(modifier = Modifier.fillMaxWidth()) {
-        val identityCard: @Composable () -> Unit = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (material) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = GithubExpressiveShapes.prominent,
+            color = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            border = githubCardBorder(highlighted = true)
+        ) {
+            Column(modifier = Modifier.padding(20.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
                         modifier = Modifier
                             .size(82.dp)
@@ -373,53 +375,29 @@ private fun PublicUserHeader(
                             contentColor = MaterialTheme.colorScheme.onPrimary
                         )
                     }
-                } else {
-                    GithubAvatar(
-                        login = user.login,
-                        avatarUrl = user.avatarUrl,
-                        size = 72.dp,
-                        shape = GithubExpressiveShapes.container
-                    )
+                    Spacer(Modifier.width(14.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            user.name ?: user.login,
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                        Text(
+                            stringResource(R.string.github_user_handle, user.login),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.78f)
+                        )
+                    }
                 }
-                Spacer(Modifier.width(14.dp))
-                Column(modifier = Modifier.weight(1f)) {
+                user.bio?.takeIf(String::isNotBlank)?.let {
                     Text(
-                        user.name ?: user.login,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = if (material) FontWeight.ExtraBold else FontWeight.SemiBold
-                    )
-                    Text(
-                        stringResource(R.string.github_user_handle, user.login),
+                        it,
                         style = MaterialTheme.typography.bodyLarge,
-                        color = if (material) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.78f)
-                            else MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.9f),
+                        modifier = Modifier.padding(top = 14.dp),
                     )
                 }
             }
-            user.bio?.takeIf(String::isNotBlank)?.let {
-                Text(
-                    it,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = if (material) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.9f)
-                        else MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(top = 14.dp),
-                )
-            }
-        }
-        if (material) {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = GithubExpressiveShapes.prominent,
-                color = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                border = githubCardBorder(highlighted = true)
-            ) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    identityCard()
-                }
-            }
-        } else {
-            identityCard()
         }
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = 16.dp),

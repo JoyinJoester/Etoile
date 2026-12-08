@@ -80,8 +80,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import takagi.ru.monica.R
-import takagi.ru.monica.data.DesignStyle
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.component.GithubUserLink
 import takagi.ru.monica.github.component.GithubDetailScaffold
 import takagi.ru.monica.github.component.GithubMessageState
@@ -135,8 +133,7 @@ fun RepositoryDetailScreen(
             when {
                 details == null && state.isLoadingDetails -> {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        if (LocalDesignStyle.current == DesignStyle.MATERIAL) ContainedLoadingIndicator()
-                        else CircularProgressIndicator()
+                        ContainedLoadingIndicator()
                     }
                 }
                 details == null -> GithubMessageState(
@@ -192,11 +189,7 @@ fun RepositoryDetailScreen(
                 }
             }
             if (state.isLoadingDetails && details != null) {
-                if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
-                    LinearWavyProgressIndicator(Modifier.fillMaxWidth().align(Alignment.TopCenter))
-                } else {
-                    LinearProgressIndicator(Modifier.fillMaxWidth().align(Alignment.TopCenter))
-                }
+                LinearWavyProgressIndicator(Modifier.fillMaxWidth().align(Alignment.TopCenter))
             }
         }
     }
@@ -213,16 +206,15 @@ private fun RepositorySummary(
     actions: @Composable () -> Unit
 ) {
     val repository = details.repository
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Column(modifier = Modifier.fillMaxWidth()) {
         val headerContent: @Composable () -> Unit = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(
-                    shape = if (material) GithubExpressiveShapes.heroBadge else GithubExpressiveShapes.control,
+                    shape = GithubExpressiveShapes.heroBadge,
                     color = if (repository.isPrivate) MaterialTheme.colorScheme.tertiaryContainer
                         else MaterialTheme.colorScheme.primaryContainer
                 ) {
-                    Box(modifier = Modifier.padding(if (material) 15.dp else 13.dp), contentAlignment = Alignment.Center) {
+                    Box(modifier = Modifier.padding(15.dp), contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = if (repository.isPrivate) Icons.Default.Lock else Icons.Default.Public,
                             contentDescription = null,
@@ -235,8 +227,8 @@ private fun RepositorySummary(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = repository.name,
-                        style = if (material) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineSmall,
-                        fontWeight = if (material) FontWeight.ExtraBold else FontWeight.SemiBold,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.ExtraBold,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -280,41 +272,25 @@ private fun RepositorySummary(
             actions()
         }
 
-        if (material) {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = GithubExpressiveShapes.prominent,
-                color = githubCardColor(),
-                border = githubCardBorder()
-            ) {
-                Column(modifier = Modifier.padding(20.dp)) {
-                    headerContent()
-                }
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = GithubExpressiveShapes.prominent,
+            color = githubCardColor(),
+            border = githubCardBorder()
+        ) {
+            Column(modifier = Modifier.padding(20.dp)) {
+                headerContent()
             }
-        } else {
-            headerContent()
         }
 
-        if (material) {
-            Button(
-                onClick = { onBrowseCode(details) },
-                shapes = ButtonDefaults.shapes(),
-                modifier = Modifier.fillMaxWidth().padding(top = 14.dp).heightIn(min = 52.dp)
-            ) {
-                Icon(Icons.Default.Code, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.github_browse_code), style = MaterialTheme.typography.labelLarge)
-            }
-        } else {
-            Button(
-                onClick = { onBrowseCode(details) },
-                modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
-                shape = GithubExpressiveShapes.control
-            ) {
-                Icon(Icons.Default.Code, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.github_browse_code))
-            }
+        Button(
+            onClick = { onBrowseCode(details) },
+            shapes = ButtonDefaults.shapes(),
+            modifier = Modifier.fillMaxWidth().padding(top = 14.dp).heightIn(min = 52.dp)
+        ) {
+            Icon(Icons.Default.Code, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.github_browse_code), style = MaterialTheme.typography.labelLarge)
         }
 
         Spacer(Modifier.height(14.dp))
@@ -425,83 +401,52 @@ internal fun GithubCompactNavRow(
     onClick: () -> Unit
 ) {
     val contentAlpha = if (enabled) 1f else 0.38f
-    val nothing = LocalDesignStyle.current == DesignStyle.NOTHING
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = if (material) 62.dp else 56.dp)
+            .heightIn(min = 62.dp)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 15.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (material) {
-            GithubIconShapeContainer(
-                icon = icon,
-                containerColor = iconContainer.copy(alpha = 0.16f * contentAlpha),
-                contentColor = iconContainer.copy(alpha = contentAlpha),
-                size = 40.dp,
-                iconSize = 20.dp
-            )
-        } else {
-            Surface(
-                shape = GithubExpressiveShapes.compact,
-                color = if (nothing) Color.Transparent else iconContainer.copy(alpha = contentAlpha),
-                modifier = Modifier.size(34.dp)
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        icon,
-                        contentDescription = null,
-                        tint = if (nothing) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha)
-                            else Color.White.copy(alpha = contentAlpha),
-                        modifier = Modifier.size(19.dp)
-                    )
-                }
-            }
-        }
+        GithubIconShapeContainer(
+            icon = icon,
+            containerColor = iconContainer.copy(alpha = 0.16f * contentAlpha),
+            contentColor = iconContainer.copy(alpha = contentAlpha),
+            size = 40.dp,
+            iconSize = 20.dp
+        )
         Text(
             text = label,
             style = MaterialTheme.typography.bodyLarge,
-            fontWeight = if (material) FontWeight.SemiBold else FontWeight.Normal,
+            fontWeight = FontWeight.SemiBold,
             color = LocalContentColor.current.copy(alpha = contentAlpha),
             modifier = Modifier
                 .weight(1f)
                 .padding(start = 14.dp)
         )
         if (count != null) {
-            if (material) {
-                GithubTonalPillBadge(
-                    text = count,
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    modifier = Modifier.padding(start = 8.dp)
-                )
-            } else {
-                Text(
-                    text = count,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = contentAlpha),
-                    modifier = Modifier.padding(start = 14.dp)
-                )
-            }
+            GithubTonalPillBadge(
+                text = count,
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.padding(start = 8.dp)
+            )
         }
-        if (material) {
-            Spacer(Modifier.width(8.dp))
-            Box(
-                modifier = Modifier
-                    .size(28.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    Icons.Default.ChevronRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(16.dp)
-                )
-            }
+        Spacer(Modifier.width(8.dp))
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                Icons.Default.ChevronRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(16.dp)
+            )
         }
     }
     if (showDivider) {

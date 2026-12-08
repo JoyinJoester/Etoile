@@ -24,7 +24,6 @@ import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import takagi.ru.monica.R
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.domain.*
 import takagi.ru.monica.github.feature.actions.*
 import takagi.ru.monica.github.feature.releases.*
@@ -46,7 +45,7 @@ class RepositoryConfirmationIsolationTest {
         var state by mutableStateOf(original)
         val actions = mutableListOf<RepositoryBranchesAction>()
         controller.get().setContent {
-            EtoileTheme(darkTheme = false, designStyle = DesignStyle.MATERIAL) {
+            EtoileTheme(darkTheme = false) {
                 Surface {
                     RepositoryBranchesScreen(state, actions::add, {}, {}, {}, {}, {})
                 }
@@ -71,7 +70,7 @@ class RepositoryConfirmationIsolationTest {
         var state by mutableStateOf(original)
         val actions = mutableListOf<RepositoryWebhooksAction>()
         controller.get().setContent {
-            EtoileTheme(darkTheme = false, designStyle = DesignStyle.MATERIAL) {
+            EtoileTheme(darkTheme = false) {
                 Surface { RepositoryWebhooksScreen(state, actions::add, {}, {}, {}) }
             }
         }
@@ -96,7 +95,7 @@ class RepositoryConfirmationIsolationTest {
         var state by mutableStateOf(original)
         val actions = mutableListOf<ActionsRunDetailAction>()
         controller.get().setContent {
-            EtoileTheme(darkTheme = false, designStyle = DesignStyle.MATERIAL) {
+            EtoileTheme(darkTheme = false) {
                 Surface { ActionsRunDetailScreen(state, actions::add, {}, {}, {}, enableArtifactDownloads = false) }
             }
         }
@@ -118,7 +117,7 @@ class RepositoryConfirmationIsolationTest {
             isLoading = false, viewerAccountId = 1L, canManage = true, journalReady = true))
         val actions = mutableListOf<ReleasesAction>()
         controller.get().setContent {
-            EtoileTheme(darkTheme = false, designStyle = DesignStyle.MATERIAL) {
+            EtoileTheme(darkTheme = false) {
                 Surface { ReleasesScreen(state, actions::add, {}, {}, {}, enableAssetAttachments = false) }
             }
         }
@@ -254,7 +253,7 @@ class RepositoryConfirmationIsolationTest {
         val actions = mutableListOf<ActionsWorkflowsAction>()
         var inspected = 0
         controller.get().setContent {
-            EtoileTheme(darkTheme = false, designStyle = DesignStyle.MATERIAL) {
+            EtoileTheme(darkTheme = false) {
                 Surface { ActionsWorkflowsScreen(workflowState(1).copy(unconfirmedOperations = setOf(pending)),
                     actions::add, {}, { inspected++ }, {}) }
             }
@@ -273,7 +272,7 @@ class RepositoryConfirmationIsolationTest {
         var accountId by mutableStateOf(1L)
         var submissions = 0
         controller.get().setContent {
-            EtoileTheme(darkTheme = false, designStyle = DesignStyle.MATERIAL) {
+            EtoileTheme(darkTheme = false) {
                 Surface { WorkflowDispatchScreen("o/r", workflow, ref, inputs, { ref = it }, { inputs = it }, false,
                     {}, { _, _, _ -> submissions++ }, unconfirmed = true, viewerAccountId = accountId) }
             }
@@ -295,7 +294,7 @@ class RepositoryConfirmationIsolationTest {
 
     private fun renderWorkflows(state: () -> ActionsWorkflowsUiState, action: (ActionsWorkflowsAction) -> Unit, fontScale: Float = 1f) {
         controller.get().setContent {
-            EtoileTheme(darkTheme = false, designStyle = DesignStyle.MATERIAL) {
+            EtoileTheme(darkTheme = false) {
                 val density = androidx.compose.ui.platform.LocalDensity.current
                 androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides
                     androidx.compose.ui.unit.Density(density.density, fontScale)) {

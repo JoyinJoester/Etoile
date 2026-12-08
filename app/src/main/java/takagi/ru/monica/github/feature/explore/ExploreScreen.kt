@@ -65,8 +65,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.IconButtonDefaults
 import takagi.ru.monica.github.design.githubCardColor
 import androidx.compose.material.icons.filled.ExpandMore
-import takagi.ru.monica.data.DesignStyle
-import takagi.ru.monica.github.design.LocalDesignStyle
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -298,7 +296,6 @@ internal fun ExploreSearchToolbar(
     modifier: Modifier = Modifier
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val expressive = LocalDesignStyle.current == DesignStyle.MATERIAL
 
     val searchField: @Composable (Modifier) -> Unit = { fieldModifier ->
         GithubSearchField(
@@ -327,13 +324,13 @@ internal fun ExploreSearchToolbar(
                 checked = flipMode,
                 onCheckedChange = onFlipModeChange,
                 shapes = IconButtonDefaults.toggleableShapes(),
-                colors = if (expressive) IconButtonDefaults.filledTonalIconToggleButtonColors(
+                colors = IconButtonDefaults.filledTonalIconToggleButtonColors(
                     containerColor = githubCardColor(),
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                     checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                     checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                ) else IconButtonDefaults.filledTonalIconToggleButtonColors(),
-                modifier = Modifier.size(if (expressive) 48.dp else 56.dp)
+                ),
+                modifier = Modifier.size(48.dp)
             ) {
                 Icon(
                     imageVector = if (flipMode) Icons.AutoMirrored.Filled.ViewList else Icons.Default.AutoStories,
@@ -344,43 +341,27 @@ internal fun ExploreSearchToolbar(
     }
     val scopeControl: @Composable (Modifier) -> Unit = { scopeModifier ->
         Box(scopeModifier) {
-            if (expressive) {
-                FilledTonalButton(
-                    onClick = { expanded = true },
-                    shapes = ButtonDefaults.shapes(),
-                    colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = githubCardColor(),
-                        contentColor = MaterialTheme.colorScheme.onSurface
-                    ),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                ) {
-                    Text(
-                        selectedLabel,
-                        modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.labelLarge,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Icon(
-                        Icons.Default.ExpandMore,
-                        contentDescription = label,
-                        modifier = Modifier.padding(start = 8.dp)
-                    )
-                }
-            } else {
-                FilledTonalIconButton(
-                    onClick = { expanded = true },
-                    modifier = Modifier.size(56.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Tune,
-                        contentDescription = stringResource(
-                            R.string.github_explore_filter_description,
-                            label,
-                            selectedLabel
-                        )
-                    )
-                }
+            FilledTonalButton(
+                onClick = { expanded = true },
+                shapes = ButtonDefaults.shapes(),
+                colors = ButtonDefaults.filledTonalButtonColors(
+                    containerColor = githubCardColor(),
+                    contentColor = MaterialTheme.colorScheme.onSurface
+                ),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            ) {
+                Text(
+                    selectedLabel,
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Icon(
+                    Icons.Default.ExpandMore,
+                    contentDescription = label,
+                    modifier = Modifier.padding(start = 8.dp)
+                )
             }
             DropdownMenu(
                 expanded = expanded,
@@ -404,41 +385,15 @@ internal fun ExploreSearchToolbar(
             }
         }
     }
-    BoxWithConstraints(modifier.fillMaxWidth()) {
-        // Preserve room for queries when actions or large fonts would squeeze the field.
-        val stacked = expressive || maxWidth < 360.dp || LocalDensity.current.fontScale > 1.3f
-        if (stacked) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                searchField(Modifier.fillMaxWidth())
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    if (expressive) {
-                        scopeControl(Modifier.weight(1f))
-                        flipControl()
-                    } else {
-                        Text(
-                            selectedLabel,
-                            modifier = Modifier.weight(1f),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        flipControl()
-                        scopeControl(Modifier)
-                    }
-                }
-            }
-        } else {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                searchField(Modifier.weight(1f))
-                flipControl()
-                scopeControl(Modifier)
-            }
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        searchField(Modifier.fillMaxWidth())
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            scopeControl(Modifier.weight(1f))
+            flipControl()
         }
     }
 }

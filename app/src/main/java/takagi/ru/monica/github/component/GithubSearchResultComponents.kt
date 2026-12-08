@@ -30,11 +30,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import takagi.ru.monica.R
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.design.GithubExpressiveShapes
 import takagi.ru.monica.github.design.GithubIconShapeContainer
 import takagi.ru.monica.github.design.GithubMetaTag
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.domain.GithubIssueSearchResult
 import takagi.ru.monica.github.domain.GithubIssueSearchType
 import takagi.ru.monica.github.domain.GithubIssueState
@@ -68,22 +66,13 @@ fun GithubIssueSearchResultRow(
                     Icons.Default.CheckCircle
                 }
             }
-            if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
-                GithubIconShapeContainer(
-                    icon = statusIcon,
-                    containerColor = accent.copy(alpha = 0.16f),
-                    contentColor = accent,
-                    size = 40.dp,
-                    iconSize = 19.dp
-                )
-            } else {
-                Icon(
-                    imageVector = statusIcon,
-                    contentDescription = null,
-                    tint = accent,
-                    modifier = Modifier.padding(top = 2.dp).size(20.dp)
-                )
-            }
+            GithubIconShapeContainer(
+                icon = statusIcon,
+                containerColor = accent.copy(alpha = 0.16f),
+                contentColor = accent,
+                size = 40.dp,
+                iconSize = 19.dp
+            )
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(

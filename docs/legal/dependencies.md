@@ -390,10 +390,6 @@ License declarations below come from published package metadata. Complete licens
 
 - `org.jetbrains.compose.foundation:foundation-layout-android:1.12.1` — Apache-2.0
 
-- `org.jetbrains.compose.material3:material3-window-size-class:1.12.0-alpha03` — Apache-2.0
-
-- `org.jetbrains.compose.material3:material3-window-size-class-android:1.12.0-alpha03` — Apache-2.0
-
 - `org.jetbrains.compose.runtime:runtime:1.12.1` — Apache-2.0
 
 - `org.jetbrains.compose.runtime:runtime-android:1.12.1` — Apache-2.0
@@ -469,26 +465,6 @@ License declarations below come from published package metadata. Complete licens
 - `org.jspecify:jspecify:1.0.0` — Apache-2.0
 
 - `org.yaml:snakeyaml:2.7` — Apache-2.0
-
-- `top.yukonga.miuix.kmp:miuix-core:0.9.4` — Apache-2.0
-
-- `top.yukonga.miuix.kmp:miuix-core-android:0.9.4` — Apache-2.0
-
-- `top.yukonga.miuix.kmp:miuix-preference:0.9.4` — Apache-2.0
-
-- `top.yukonga.miuix.kmp:miuix-preference-android:0.9.4` — Apache-2.0
-
-- `top.yukonga.miuix.kmp:miuix-shader:0.9.4` — Apache-2.0
-
-- `top.yukonga.miuix.kmp:miuix-shader-android:0.9.4` — Apache-2.0
-
-- `top.yukonga.miuix.kmp:miuix-squircle:0.9.4` — Apache-2.0
-
-- `top.yukonga.miuix.kmp:miuix-squircle-android:0.9.4` — Apache-2.0
-
-- `top.yukonga.miuix.kmp:miuix-ui:0.9.4` — Apache-2.0
-
-- `top.yukonga.miuix.kmp:miuix-ui-android:0.9.4` — Apache-2.0
 
 ## Rust dependencies
 

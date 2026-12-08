@@ -19,8 +19,7 @@
     <string name="github_palette_sunset">Sunset orange</string>
     <string name="github_palette_forest">Forest green</string>
     <string name="github_palette_purple">Tech purple</string>
-    <string name="github_palette_miui">MIUI blue</string>
-    <string name="app_name">Etoile</string>
+<string name="app_name">Etoile</string>
     
     <string name="cancel">Cancel</string>
     
@@ -288,11 +287,7 @@
     <string name="github_light">Light</string>
     <string name="github_dark">Dark</string>
     <string name="github_palette">Palette</string>
-
-    <string name="github_design_style">Design style</string>
-    <string name="github_design_material">Material 3 Expressive</string>
-    <string name="github_design_nothing">Nothing</string>
-    <string name="github_design_miunix">Miuix</string>
+<string name="github_design_material">Material 3 Expressive</string>
     <string name="github_search_results">Search results</string>
     <string name="github_search_error">Could not load GitHub results.</string>
     <string name="github_retry">Retry</string>

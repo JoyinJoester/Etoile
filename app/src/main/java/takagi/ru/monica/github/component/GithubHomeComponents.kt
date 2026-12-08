@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ExpandMore
@@ -45,9 +44,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.design.GithubExpressiveShapes
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.design.githubCardBorder
 import takagi.ru.monica.github.design.githubCardColor
 import takagi.ru.monica.github.design.githubHighlightedCardColor
@@ -87,23 +84,19 @@ fun GithubAuthPromptCard(
     onAction: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = if (material) GithubExpressiveShapes.prominent else GithubExpressiveShapes.container,
+        shape = GithubExpressiveShapes.prominent,
         color = MaterialTheme.colorScheme.primaryContainer,
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         border = githubCardBorder(highlighted = true)
     ) {
-        Column(modifier = Modifier.padding(if (material) 22.dp else 18.dp)) {
+        Column(modifier = Modifier.padding(22.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
-                        .size(if (material) 52.dp else 44.dp)
-                        .background(
-                            MaterialTheme.colorScheme.primary,
-                            if (material) GithubExpressiveShapes.heroBadge else CircleShape
-                        ),
+                        .size(52.dp)
+                        .background(MaterialTheme.colorScheme.primary, GithubExpressiveShapes.heroBadge),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -117,7 +110,7 @@ fun GithubAuthPromptCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = title,
-                        style = if (material) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
@@ -129,27 +122,15 @@ fun GithubAuthPromptCard(
                     )
                 }
             }
-            if (material) {
-                Button(
-                    onClick = onAction,
-                    shapes = ButtonDefaults.shapes(),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 18.dp)
-                        .heightIn(min = 52.dp)
-                ) {
-                    Text(actionLabel, style = MaterialTheme.typography.labelLarge)
-                }
-            } else {
-                Button(
-                    onClick = onAction,
-                    modifier = Modifier
-                        .align(Alignment.End)
-                        .padding(top = 12.dp),
-                    shape = GithubExpressiveShapes.control
-                ) {
-                    Text(actionLabel)
-                }
+            Button(
+                onClick = onAction,
+                shapes = ButtonDefaults.shapes(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 18.dp)
+                    .heightIn(min = 52.dp)
+            ) {
+                Text(actionLabel, style = MaterialTheme.typography.labelLarge)
             }
         }
     }
@@ -183,16 +164,11 @@ fun GithubSegmentedGroup(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
-    if (material) {
-        Column(
-            modifier = modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(3.dp),
-            content = content
-        )
-    } else {
-        GithubPreferenceGroup(modifier = modifier, content = content)
-    }
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+        content = content
+    )
 }
 
 @Composable
@@ -204,35 +180,21 @@ fun GithubSegmentedItem(
     highlighted: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
-    if (material) {
-        Surface(
-            modifier = modifier.fillMaxWidth(),
-            shape = GithubExpressiveShapes.segmentedItem(index, count),
-            color = color ?: if (highlighted) githubHighlightedCardColor() else githubCardColor(),
-            border = githubCardBorder(highlighted)
-        ) {
-            content()
-        }
-    } else {
-        Column(modifier = modifier.fillMaxWidth()) {
-            content()
-            if (index < count - 1) {
-                GithubPreferenceGroupDivider()
-            }
-        }
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = GithubExpressiveShapes.segmentedItem(index, count),
+        color = color ?: if (highlighted) githubHighlightedCardColor() else githubCardColor(),
+        border = githubCardBorder(highlighted)
+    ) {
+        content()
     }
 }
 
 @Composable
 fun GithubPreferenceGroupDivider(modifier: Modifier = Modifier) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     HorizontalDivider(
-        modifier = modifier.padding(
-            start = if (material) 68.dp else 72.dp,
-            end = if (material) 16.dp else 20.dp
-        ),
-        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (material) 0.45f else 0.55f)
+        modifier = modifier.padding(start = 68.dp, end = 16.dp),
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
     )
 }
 
@@ -306,7 +268,6 @@ fun GithubWrappedFilterRow(
     onSelected: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     FlowRow(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -318,26 +279,22 @@ fun GithubWrappedFilterRow(
                 selected = selected,
                 onClick = { onSelected(index) },
                 label = { Text(label) },
-                leadingIcon = if (material && selected) {
+                leadingIcon = if (selected) {
                     { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
                 } else null,
-                shape = if (material) GithubExpressiveShapes.pill else GithubExpressiveShapes.control,
-                colors = if (material) {
-                    FilterChipDefaults.filterChipColors(
-                        containerColor = githubCardColor(),
-                        selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                        selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer
-                    )
-                } else {
-                    FilterChipDefaults.filterChipColors()
-                },
+                shape = GithubExpressiveShapes.pill,
+                colors = FilterChipDefaults.filterChipColors(
+                    containerColor = githubCardColor(),
+                    selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer
+                ),
                 border = FilterChipDefaults.filterChipBorder(
                     enabled = true,
                     selected = selected,
-                    borderColor = if (material) MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.42f) else MaterialTheme.colorScheme.outlineVariant,
-                    selectedBorderColor = if (material) MaterialTheme.colorScheme.primary.copy(alpha = 0.55f) else Color.Transparent,
-                    selectedBorderWidth = if (material) 1.25.dp else 0.dp
+                    borderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.42f),
+                    selectedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
+                    selectedBorderWidth = 1.25.dp
                 )
             )
         }

@@ -58,7 +58,7 @@ class SettingsDeviceTest {
     fun settingsChildrenReturnToTheSameSettingsPage() {
         capture("settings")
         for ((title, content, name) in listOf(
-            Triple(R.string.github_appearance, R.string.github_design_style, "appearance"),
+            Triple(R.string.github_appearance, R.string.github_theme, "appearance"),
             Triple(R.string.github_language, R.string.github_language_description, "language"),
             Triple(R.string.github_display_scale, R.string.github_display_scale_description, "display-scale"),
         )) {

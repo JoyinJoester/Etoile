@@ -17,8 +17,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.IconButtonDefaults
-import takagi.ru.monica.data.DesignStyle
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.design.githubCardBorder
 import takagi.ru.monica.github.design.githubCardColor
 import takagi.ru.monica.github.design.githubHighlightedCardColor
@@ -77,10 +75,10 @@ fun GithubListSearchField(
         FilledTonalIconButton(
             onClick = onOpenOrdering,
             shapes = IconButtonDefaults.shapes(),
-            colors = if (LocalDesignStyle.current == DesignStyle.MATERIAL) IconButtonDefaults.filledTonalIconButtonColors(
+            colors = IconButtonDefaults.filledTonalIconButtonColors(
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-            ) else IconButtonDefaults.filledTonalIconButtonColors(),
+            ),
             modifier = Modifier.sizeIn(
                 minWidth = GithubExpressiveSizes.minimumTouchTarget,
                 minHeight = GithubExpressiveSizes.minimumTouchTarget

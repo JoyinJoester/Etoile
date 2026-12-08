@@ -15,7 +15,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import takagi.ru.monica.data.AppSettings
 import takagi.ru.monica.data.ColorScheme
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.data.Language
 import takagi.ru.monica.data.ThemeMode
 import takagi.ru.monica.github.GithubAdaptiveScaffold
@@ -64,12 +63,10 @@ import java.util.Locale
 @Composable
 internal fun M3eWorkspaceSamples(
     initialPage: String,
-    initialStyle: DesignStyle,
     initiallyDark: Boolean,
     localeTag: String,
     onReport: (String) -> Unit
 ) {
-    var style by rememberSaveable { mutableStateOf(initialStyle) }
     var theme by rememberSaveable { mutableStateOf(if (initiallyDark) ThemeMode.DARK else ThemeMode.LIGHT) }
     var palette by rememberSaveable { mutableStateOf(ColorScheme.TECH_PURPLE) }
     var language by rememberSaveable { mutableStateOf(Language.SYSTEM) }
@@ -103,7 +100,7 @@ internal fun M3eWorkspaceSamples(
             fdroidApps = listOf(FdroidApp("org.etoile.sample", "Etoile", "开源 GitHub 工作空间", "0.1", null, null, null))
         ))
     }
-    val settings = AppSettings(designStyle = style, themeMode = theme, colorScheme = palette, language = language)
+    val settings = AppSettings(themeMode = theme, colorScheme = palette, language = language)
     val session = if (initialPage == "home-guest") GithubSession.SignedOut else GithubSession.SignedIn(sampleAccount)
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
@@ -134,7 +131,6 @@ internal fun M3eWorkspaceSamples(
     CompositionLocalProvider(LocalContext provides localizedContext, LocalConfiguration provides localizedConfiguration) {
         EtoileTheme(
             darkTheme = theme == ThemeMode.DARK,
-            designStyle = style,
             colorScheme = palette
         ) {
             when {
@@ -159,8 +155,7 @@ internal fun M3eWorkspaceSamples(
                     settings = settings,
                     onBack = { settingsPage = "settings" },
                     onThemeSelected = { theme = it },
-                    onPaletteSelected = { palette = it },
-                    onDesignStyleSelected = { style = it }
+                    onPaletteSelected = { palette = it }
                 )
                 settingsPage == "language" -> GithubLanguageScreen(
                     settings = settings,
@@ -199,7 +194,6 @@ internal fun M3eWorkspaceSamples(
                 else -> GithubAdaptiveScaffold(
                     destination = destination,
                     session = session,
-                    designStyle = style,
                     onDestinationSelected = { destination = it },
                     onOpenSettings = { settingsPage = "settings" }
                 ) { modifier ->

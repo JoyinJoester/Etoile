@@ -42,7 +42,6 @@ import androidx.compose.ui.unit.dp
 import takagi.ru.monica.ui.components.MarkdownPreviewText
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.domain.*
 import takagi.ru.monica.github.feature.inbox.InboxScreen
 import takagi.ru.monica.github.feature.inbox.InboxUiState
@@ -70,21 +69,17 @@ class DesignAuditActivity : ComponentActivity() {
         enableEdgeToEdge()
         val sample = intent.getStringExtra("sample") ?: "release"
         val dark = intent.getBooleanExtra("dark", true)
-        val style = DesignStyle.entries.firstOrNull {
-            it.name.equals(intent.getStringExtra("style"), ignoreCase = true)
-        } ?: if (sample.startsWith("m3e-")) DesignStyle.MATERIAL else DesignStyle.NOTHING
         setContent {
             if (sample.startsWith("m3e-") || sample.startsWith("wide-")) {
                 M3eWorkspaceSamples(
                     initialPage = sample.removePrefix("m3e-").removePrefix("wide-"),
-                    initialStyle = style,
                     initiallyDark = dark,
                     localeTag = intent.getStringExtra("locale") ?: "en",
                     onReport = ::report
                 )
                 return@setContent
             }
-            EtoileTheme(darkTheme = dark, designStyle = style) {
+            EtoileTheme(darkTheme = dark) {
                 Surface(Modifier.fillMaxSize()) {
                     Box(Modifier.fillMaxSize()) {
                     when (sample) {

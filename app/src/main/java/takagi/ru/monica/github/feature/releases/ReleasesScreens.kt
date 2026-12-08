@@ -75,8 +75,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CancellationException
 import androidx.compose.ui.graphics.Color
-import takagi.ru.monica.data.DesignStyle
-import takagi.ru.monica.github.design.LocalDesignStyle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -894,15 +892,13 @@ private fun LazyListScope.releaseAssets(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReleaseSummary(release: GithubRelease) {
-    val nothing = LocalDesignStyle.current == DesignStyle.NOTHING
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = GithubExpressiveShapes.prominent,
-        color = if (nothing) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerLow
+        color = MaterialTheme.colorScheme.surfaceContainerLow
     ) {
-        Column(modifier = Modifier.padding(if (nothing) 0.dp else 22.dp)) {
+        Column(modifier = Modifier.padding(22.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                if (!nothing) {
                 Surface(
                     shape = GithubExpressiveShapes.control,
                     color = MaterialTheme.colorScheme.primaryContainer
@@ -915,7 +911,6 @@ private fun ReleaseSummary(release: GithubRelease) {
                     )
                 }
                 Spacer(Modifier.width(14.dp))
-                }
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = release.displayName,

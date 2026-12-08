@@ -114,8 +114,7 @@
     <string name="github_appearance_subtitle">デザイン、明暗モード、配色</string>
     <string name="github_language">言語</string>
     <string name="github_language_description">アプリの表示言語を選択します。変更はすぐに適用されます。</string>
-    <string name="github_design_style">デザイン</string>
-    <string name="github_theme">明暗モード</string>
+<string name="github_theme">明暗モード</string>
     <string name="github_system">システムに従う</string>
     <string name="github_light">ライト</string>
     <string name="github_dark">ダーク</string>
@@ -125,5 +124,4 @@
     <string name="github_palette_sunset">サンセットオレンジ</string>
     <string name="github_palette_forest">フォレストグリーン</string>
     <string name="github_palette_purple">テックパープル</string>
-    <string name="github_palette_miui">MIUI ブルー</string>
 </resources>

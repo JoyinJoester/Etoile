@@ -70,10 +70,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import takagi.ru.monica.R
 import takagi.ru.monica.data.AppSettings
-import takagi.ru.monica.data.DesignStyle
-import top.yukonga.miuix.kmp.basic.NavigationBar as MiuixNavigationBar
-import top.yukonga.miuix.kmp.basic.NavigationBarItem as MiuixNavigationBarItem
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 import takagi.ru.monica.data.ColorScheme
 import takagi.ru.monica.github.design.GithubAdaptiveLayout
 import takagi.ru.monica.github.design.GithubExpressiveMotion

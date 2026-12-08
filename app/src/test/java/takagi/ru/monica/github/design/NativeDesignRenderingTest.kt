@@ -31,7 +31,6 @@ import org.robolectric.Robolectric
 import org.robolectric.android.controller.ActivityController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.data.AppSettings
 import takagi.ru.monica.R
 import takagi.ru.monica.github.domain.*
@@ -67,7 +66,7 @@ class NativeDesignRenderingTest {
     fun userIdentityRemainsLeftAlignedBesideAvatarAndFilterSelectionWorks() {
         var selectedIndex = -1
         controller.get().setContent {
-            EtoileTheme(darkTheme = false, designStyle = DesignStyle.MATERIAL) {
+            EtoileTheme(darkTheme = false) {
                 Surface(Modifier.fillMaxSize()) {
                     Column(Modifier.padding(16.dp)) {
                         var selected by remember { mutableIntStateOf(0) }
@@ -203,7 +202,7 @@ class NativeDesignRenderingTest {
     fun settingsRemainReadableAtLargeFontOnNarrowScreen() {
         var opened = ""
         render(dark = false, fontScale = 1.5f) {
-            GithubSettingsScreen(AppSettings(designStyle = DesignStyle.MATERIAL), {}, { opened = "appearance" },
+            GithubSettingsScreen(AppSettings(), {}, { opened = "appearance" },
                 { opened = "language" }, { opened = "scale" })
         }
         listOf(R.string.github_appearance, R.string.github_language, R.string.github_display_scale).forEach {
@@ -638,7 +637,7 @@ class NativeDesignRenderingTest {
     private fun render(dark: Boolean, fontScale: Float = 1f, content: @Composable () -> Unit) {
         controller.get().setContent {
             CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale)) {
-                EtoileTheme(darkTheme = dark, designStyle = DesignStyle.MATERIAL) {
+                EtoileTheme(darkTheme = dark) {
                     Surface(Modifier.fillMaxSize(), content = content)
                 }
             }

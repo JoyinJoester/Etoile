@@ -49,7 +49,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import takagi.ru.monica.R
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.component.GithubAdaptiveGrid
 import takagi.ru.monica.github.component.GithubAvatar
 import takagi.ru.monica.github.component.GithubCenteredProgress
@@ -66,7 +65,6 @@ import takagi.ru.monica.github.component.GithubSkeletonRow
 import takagi.ru.monica.github.component.githubFullSpanItem
 import takagi.ru.monica.github.design.GithubAdaptiveLayout
 import takagi.ru.monica.github.design.GithubExpressiveShapes
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.design.githubCardBorder
 import takagi.ru.monica.github.design.githubCardColor
 import takagi.ru.monica.github.domain.GithubAccount
@@ -92,7 +90,6 @@ fun HomeScreen(
     onOpenExternal: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     BoxWithConstraints(modifier) {
         val expanded = maxWidth >= GithubAdaptiveLayout.detailWorkspaceWidth * LocalDensity.current.fontScale.coerceAtLeast(1f)
         GithubAdaptiveGrid(
@@ -101,7 +98,7 @@ fun HomeScreen(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 28.dp)
         ) {
             githubFullSpanItem(key = "intro") {
-                if (material && session is GithubSession.SignedIn) {
+                if (session is GithubSession.SignedIn) {
                     HomeSignedInHero(
                         account = session.account,
                         modifier = Modifier.padding(top = 4.dp, bottom = 4.dp)
@@ -270,7 +267,6 @@ private fun MyWorkSection(
         iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
         compact = true
     )
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     val scheme = MaterialTheme.colorScheme
     val count = 7
     GithubSegmentedGroup {
@@ -278,7 +274,7 @@ private fun MyWorkSection(
             GithubPreferenceRow(
                 icon = Icons.Default.Star,
                 title = stringResource(R.string.github_starred),
-                value = if (material) "" else stringResource(R.string.github_manage),
+                value = "",
                 iconContainerColor = scheme.tertiaryContainer,
                 iconTint = scheme.onTertiaryContainer,
                 onClick = onOpenStarred
@@ -298,7 +294,7 @@ private fun MyWorkSection(
             GithubPreferenceRow(
                 icon = Icons.Default.Public,
                 title = stringResource(R.string.github_organizations),
-                value = if (material) "" else stringResource(R.string.github_open),
+                value = "",
                 iconContainerColor = scheme.secondaryContainer,
                 iconTint = scheme.onSecondaryContainer,
                 onClick = onOpenOrganizations
@@ -308,7 +304,7 @@ private fun MyWorkSection(
             GithubPreferenceRow(
                 icon = Icons.Default.RadioButtonChecked,
                 title = stringResource(R.string.github_my_issues),
-                value = if (material) "" else stringResource(R.string.github_open),
+                value = "",
                 iconContainerColor = scheme.primaryContainer,
                 iconTint = scheme.onPrimaryContainer,
                 onClick = { onOpenMyConversations(MyConversationsKind.ISSUES) }
@@ -318,7 +314,7 @@ private fun MyWorkSection(
             GithubPreferenceRow(
                 icon = Icons.AutoMirrored.Filled.CallSplit,
                 title = stringResource(R.string.github_my_pull_requests),
-                value = if (material) "" else stringResource(R.string.github_open),
+                value = "",
                 iconContainerColor = scheme.tertiaryContainer,
                 iconTint = scheme.onTertiaryContainer,
                 onClick = { onOpenMyConversations(MyConversationsKind.PULL_REQUESTS) }
@@ -328,7 +324,7 @@ private fun MyWorkSection(
             GithubPreferenceRow(
                 icon = Icons.Default.Forum,
                 title = stringResource(R.string.github_discussions),
-                value = if (material) "" else stringResource(R.string.github_open_on_github),
+                value = "",
                 iconContainerColor = scheme.secondaryContainer,
                 iconTint = scheme.onSecondaryContainer,
                 onClick = { onOpenExternal(GithubWebUrls.discussions()) }
@@ -338,7 +334,7 @@ private fun MyWorkSection(
             GithubPreferenceRow(
                 icon = Icons.Default.Dashboard,
                 title = stringResource(R.string.github_projects),
-                value = if (material) "" else stringResource(R.string.github_open_on_github),
+                value = "",
                 iconContainerColor = scheme.surfaceContainerHigh,
                 iconTint = scheme.onSurfaceVariant,
                 onClick = { onOpenExternal(GithubWebUrls.userProjects(account.login)) }
@@ -361,7 +357,6 @@ private fun FavoritesSection(
         compact = true
     )
     val labeled = state.repositories.filter { it.labels.isNotEmpty() }
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     when {
         state.isLoading && labeled.isEmpty() ->
             GithubSkeletonList(row = GithubSkeletonRow.LIST, rowCount = 4)
@@ -379,55 +374,28 @@ private fun FavoritesSection(
             state.labels.forEach { label ->
                 val items = labeled.filter { item -> item.labels.any { it.id == label.id } }
                 if (items.isNotEmpty()) {
-                    if (material) {
-                        Surface(
-                            shape = GithubExpressiveShapes.pill,
-                            color = MaterialTheme.colorScheme.secondaryContainer,
-                            modifier = Modifier.padding(top = 12.dp, bottom = 6.dp)
-                        ) {
-                            Text(
-                                text = label.name,
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
-                            )
-                        }
-                        Column {
-                            items.forEach { item ->
-                                GithubRepositoryRow(
-                                    repository = item.repository,
-                                    descriptionFallback = descriptionFallback,
-                                    languageFallback = languageFallback,
-                                    updatedFallback = updatedFallback,
-                                    onClick = { onOpenRepository(item.repository) }
-                                )
-                            }
-                        }
-                    } else {
+                    Surface(
+                        shape = GithubExpressiveShapes.pill,
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        modifier = Modifier.padding(top = 12.dp, bottom = 6.dp)
+                    ) {
                         Text(
                             text = label.name,
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(top = 12.dp, bottom = 8.dp)
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                         )
-                        Surface(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = GithubExpressiveShapes.container,
-                            color = MaterialTheme.colorScheme.surfaceContainerLow
-                        ) {
-                            Column(modifier = Modifier.padding(horizontal = 8.dp)) {
-                                items.forEach { item ->
-                                    GithubRepositoryRow(
-                                        repository = item.repository,
-                                        descriptionFallback = descriptionFallback,
-                                        languageFallback = languageFallback,
-                                        updatedFallback = updatedFallback,
-                                        onClick = { onOpenRepository(item.repository) }
-                                    )
-                                }
-                            }
+                    }
+                    Column {
+                        items.forEach { item ->
+                            GithubRepositoryRow(
+                                repository = item.repository,
+                                descriptionFallback = descriptionFallback,
+                                languageFallback = languageFallback,
+                                updatedFallback = updatedFallback,
+                                onClick = { onOpenRepository(item.repository) }
+                            )
                         }
                     }
                 }
@@ -439,8 +407,7 @@ private fun FavoritesSection(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun HomeSignedOutHero(onSignIn: () -> Unit, modifier: Modifier = Modifier) {
-    if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
-        Surface(
+    Surface(
             modifier = modifier.fillMaxWidth(),
             shape = GithubExpressiveShapes.prominent,
             color = MaterialTheme.colorScheme.primaryContainer,
@@ -513,57 +480,6 @@ private fun HomeSignedOutHero(onSignIn: () -> Unit, modifier: Modifier = Modifie
                     )
                 }
             }
-        }
-        return
-    }
-    Column(modifier = modifier.fillMaxWidth().padding(top = 16.dp)) {
-        Text(
-            text = stringResource(R.string.github_home_welcome_title),
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = stringResource(R.string.github_home_welcome_body),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 8.dp)
-        )
-        Spacer(Modifier.height(20.dp))
-        listOf(
-            Icons.Default.Folder to R.string.github_home_welcome_feature_repositories,
-            Icons.AutoMirrored.Filled.CallSplit to R.string.github_home_welcome_feature_issues,
-            Icons.Default.Public to R.string.github_home_welcome_feature_organizations,
-            Icons.Default.Star to R.string.github_home_welcome_feature_starred
-        ).forEach { (icon, labelRes) ->
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    icon,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(20.dp)
-                )
-                Text(
-                    text = stringResource(labelRes),
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.padding(start = 12.dp)
-                )
-            }
-        }
-        Spacer(Modifier.height(24.dp))
-        Button(
-            onClick = onSignIn,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-            shape = GithubExpressiveShapes.control
-        ) {
-            Icon(Icons.Default.Person, contentDescription = null)
-            Text(
-                text = stringResource(R.string.github_sign_in),
-                modifier = Modifier.padding(start = 8.dp)
-            )
-        }
     }
 }
 
@@ -573,7 +489,6 @@ private fun ContributionsSection(
     onRetry: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Column(modifier = modifier) {
         GithubSectionHeader(
             title = stringResource(R.string.github_profile_contributions_title),
@@ -594,11 +509,7 @@ private fun ContributionsSection(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        if (material) {
-                            ContainedLoadingIndicator()
-                        } else {
-                            CircularProgressIndicator(modifier = Modifier.size(22.dp))
-                        }
+                        ContainedLoadingIndicator()
                     }
                     state.hasError -> GithubMessageState(
                         title = stringResource(R.string.github_profile_calendar_error),

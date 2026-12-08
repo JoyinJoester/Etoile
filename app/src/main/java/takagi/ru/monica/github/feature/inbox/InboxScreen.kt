@@ -64,8 +64,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import takagi.ru.monica.data.DesignStyle
-import takagi.ru.monica.github.design.LocalDesignStyle
 import takagi.ru.monica.github.design.GithubExpressiveShapes
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -271,7 +269,6 @@ private fun InboxNotificationRow(
     modifier: Modifier = Modifier
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
-    val expressive = LocalDesignStyle.current == DesignStyle.MATERIAL
     val semanticColors = githubSemanticColors()
     val accent = when (item.reason) {
         GithubNotificationReason.REVIEW_REQUESTED -> semanticColors.review
@@ -291,24 +288,19 @@ private fun InboxNotificationRow(
         modifier = modifier.fillMaxWidth().heightIn(min = 56.dp)
             .githubCollectionSurface(highlighted = unread)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = if (expressive) 16.dp else 0.dp, vertical = 15.dp)
+            .padding(horizontal = 16.dp, vertical = 15.dp)
     ) {
         Row(verticalAlignment = Alignment.Top) {
-            if (expressive) {
-                GithubIconShapeContainer(
-                    icon = subjectIcon,
-                    containerColor = if (unread) accent.copy(alpha = 0.18f)
-                        else MaterialTheme.colorScheme.surfaceContainerHigh,
-                    contentColor = if (unread) accent else MaterialTheme.colorScheme.onSurfaceVariant,
-                    size = 40.dp,
-                    iconSize = 20.dp,
-                    modifier = Modifier.padding(top = 2.dp)
-                )
-                Spacer(Modifier.width(12.dp))
-            } else {
-                Box(modifier = Modifier.padding(top = 4.dp).size(10.dp).background(if (unread) accent else Color.Transparent, CircleShape))
-                Spacer(Modifier.width(12.dp))
-            }
+            GithubIconShapeContainer(
+                icon = subjectIcon,
+                containerColor = if (unread) accent.copy(alpha = 0.18f)
+                    else MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = if (unread) accent else MaterialTheme.colorScheme.onSurfaceVariant,
+                size = 40.dp,
+                iconSize = 20.dp,
+                modifier = Modifier.padding(top = 2.dp)
+            )
+            Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     item.title,
@@ -328,35 +320,23 @@ private fun InboxNotificationRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    if (expressive) {
-                        GithubMetaTag(
-                            text = item.subjectType,
-                            containerColor = if (unread) accent.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceContainerHigh,
-                            contentColor = if (unread) accent else MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        GithubMetaTag(
-                            text = githubRelativeTime(item.updatedAt),
-                            icon = Icons.Default.Schedule,
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    } else {
-                        Text(item.subjectType, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Text(githubRelativeTime(item.updatedAt), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                    GithubMetaTag(
+                        text = item.subjectType,
+                        containerColor = if (unread) accent.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceContainerHigh,
+                        contentColor = if (unread) accent else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    GithubMetaTag(
+                        text = githubRelativeTime(item.updatedAt),
+                        icon = Icons.Default.Schedule,
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
             Column(horizontalAlignment = Alignment.End) {
                 Box(contentAlignment = Alignment.Center) {
                     if (isTriageBusy) {
-                        if (expressive) {
-                            LoadingIndicator(modifier = Modifier.size(32.dp))
-                        } else {
-                            CircularProgressIndicator(
-                                modifier = Modifier.padding(top = 6.dp).size(24.dp),
-                                strokeWidth = 3.dp
-                            )
-                        }
+                        LoadingIndicator(modifier = Modifier.size(32.dp))
                     } else {
                         IconButton(onClick = { menuExpanded = true }) {
                             Icon(
@@ -396,9 +376,6 @@ private fun InboxNotificationRow(
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.padding(start = 22.dp, top = 8.dp)
             )
-        }
-        if (!expressive) {
-            HorizontalDivider(modifier = Modifier.padding(top = 15.dp, start = 22.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
         }
     }
 }

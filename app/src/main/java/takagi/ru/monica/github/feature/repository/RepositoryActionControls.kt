@@ -18,8 +18,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.ui.text.font.FontWeight
-import takagi.ru.monica.data.DesignStyle
-import takagi.ru.monica.github.design.LocalDesignStyle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -93,7 +91,7 @@ internal fun RepositoryActionControls(
             )
         }
         if (isSignedIn && state.isLoadingViewerState) {
-            if (LocalDesignStyle.current == DesignStyle.MATERIAL) LinearWavyProgressIndicator(Modifier.fillMaxWidth().padding(top = 6.dp)) else androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 4.dp))
+            LinearWavyProgressIndicator(Modifier.fillMaxWidth().padding(top = 6.dp))
         }
         if (isSignedIn && state.viewerStateError) {
             GithubMessageState(
@@ -175,14 +173,11 @@ private fun RepositoryQuickAction(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Surface(
         onClick = onClick,
         enabled = enabled,
-        shape = if (material) RoundedCornerShape(18.dp) else GithubExpressiveShapes.control,
-        color = if (selected) githubHighlightedCardColor()
-            else if (material) githubSubtleCardColor()
-            else MaterialTheme.colorScheme.surfaceContainer,
+        shape = RoundedCornerShape(18.dp),
+        color = if (selected) githubHighlightedCardColor() else githubSubtleCardColor(),
         contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
         border = githubCardBorder(highlighted = selected),
         modifier = modifier.heightIn(min = 90.dp)
@@ -193,8 +188,7 @@ private fun RepositoryQuickAction(
             verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)
         ) {
             if (busy) {
-                if (material) LoadingIndicator(Modifier.size(24.dp))
-                else CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                LoadingIndicator(Modifier.size(24.dp))
             } else {
                 Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
             }

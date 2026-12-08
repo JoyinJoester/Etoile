@@ -52,8 +52,6 @@ import takagi.ru.monica.github.component.GithubDetailScaffold
 import takagi.ru.monica.github.component.githubCollectionSurface
 import takagi.ru.monica.github.component.githubCollectionPadding
 import takagi.ru.monica.github.component.GithubCollectionDivider
-import takagi.ru.monica.github.design.LocalDesignStyle
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.component.GithubListLoadingState
 import takagi.ru.monica.github.component.GithubSkeletonRow
 import takagi.ru.monica.github.component.GithubOpenOnGithubButton
@@ -202,7 +200,6 @@ private fun RepositoryWebhookRow(
     onToggle: (Boolean) -> Unit,
     onRequestDelete: () -> Unit
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     var menuExpanded by remember(webhook.id) { mutableStateOf(false) }
     Column(modifier = Modifier
         .fillMaxWidth()
@@ -231,44 +228,24 @@ private fun RepositoryWebhookRow(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
-            if (material) {
-                Icon(
-                    imageVector = if (webhook.isActive) Icons.Default.CheckCircle else Icons.Default.PauseCircle,
-                    contentDescription = stringResource(if (webhook.isActive) R.string.github_webhook_active else R.string.github_webhook_inactive),
-                    tint = if (webhook.isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
-                )
-                Box {
-                    IconButton(onClick = { menuExpanded = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.github_more_actions)) }
-                    DropdownMenu(menuExpanded, onDismissRequest = { menuExpanded = false }) {
-                        DropdownMenuItem(text = { Text(stringResource(R.string.github_open_on_github)) },
-                            onClick = { menuExpanded = false; onOpenExternal() })
-                        if (canManage) {
-                            DropdownMenuItem(text = { Text(stringResource(if (webhook.isActive) R.string.github_webhook_disable else R.string.github_webhook_enable)) },
-                                enabled = !isBusy, onClick = { menuExpanded = false; onToggle(!webhook.isActive) })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.github_webhook_delete), color = MaterialTheme.colorScheme.error) },
-                                enabled = !isBusy, onClick = { menuExpanded = false; onRequestDelete() })
-                        }
+            Icon(
+                imageVector = if (webhook.isActive) Icons.Default.CheckCircle else Icons.Default.PauseCircle,
+                contentDescription = stringResource(if (webhook.isActive) R.string.github_webhook_active else R.string.github_webhook_inactive),
+                tint = if (webhook.isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+            )
+            Box {
+                IconButton(onClick = { menuExpanded = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.github_more_actions)) }
+                DropdownMenu(menuExpanded, onDismissRequest = { menuExpanded = false }) {
+                    DropdownMenuItem(text = { Text(stringResource(R.string.github_open_on_github)) },
+                        onClick = { menuExpanded = false; onOpenExternal() })
+                    if (canManage) {
+                        DropdownMenuItem(text = { Text(stringResource(if (webhook.isActive) R.string.github_webhook_disable else R.string.github_webhook_enable)) },
+                            enabled = !isBusy, onClick = { menuExpanded = false; onToggle(!webhook.isActive) })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.github_webhook_delete), color = MaterialTheme.colorScheme.error) },
+                            enabled = !isBusy, onClick = { menuExpanded = false; onRequestDelete() })
                     }
                 }
-            } else if (canManage) {
-                // Active state is edited in place, so the switch replaces the read-only status glyph.
-                Switch(checked = webhook.isActive, onCheckedChange = onToggle, enabled = !isBusy)
-                IconButton(onClick = onRequestDelete, enabled = !isBusy) {
-                    Icon(
-                        imageVector = Icons.Default.Delete,
-                        contentDescription = stringResource(R.string.github_webhook_delete)
-                    )
-                }
-            } else {
-                Icon(
-                    imageVector = if (webhook.isActive) Icons.Default.CheckCircle else Icons.Default.PauseCircle,
-                    contentDescription = stringResource(
-                        if (webhook.isActive) R.string.github_webhook_active else R.string.github_webhook_inactive
-                    ),
-                    tint = if (webhook.isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
-                )
             }
-            if (!material) GithubOpenOnGithubButton(onClick = onOpenExternal)
         }
         Text(
             text = webhook.url?.takeIf(String::isNotBlank) ?: "#${webhook.id}",

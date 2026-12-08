@@ -71,8 +71,6 @@ import takagi.ru.monica.github.component.GithubSectionHeader
 import takagi.ru.monica.github.component.GithubTechnicalLabel
 import takagi.ru.monica.github.design.GithubExpressiveShapes
 import takagi.ru.monica.github.design.GithubAdaptiveLayout
-import takagi.ru.monica.github.design.LocalDesignStyle
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.domain.GithubAccount
 import takagi.ru.monica.github.domain.GithubProfileAchievement
 import takagi.ru.monica.github.domain.GithubProfileAchievementState
@@ -116,8 +114,7 @@ fun ProfileScreen(
                         modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        if (LocalDesignStyle.current == DesignStyle.MATERIAL) ContainedLoadingIndicator()
-                        else CircularProgressIndicator()
+                        ContainedLoadingIndicator()
                     }
 
                     GithubSession.SignedOut -> GithubAuthPromptCard(
@@ -247,8 +244,7 @@ fun ProfileScreen(
 
 @Composable
 private fun ProfileHeader(account: GithubAccount) {
-    if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
-        Surface(
+    Surface(
             modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
             shape = GithubExpressiveShapes.prominent,
             color = MaterialTheme.colorScheme.primaryContainer,
@@ -310,47 +306,6 @@ private fun ProfileHeader(account: GithubAccount) {
                     )
                 }
             }
-        }
-        return
-    }
-    Surface(
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-        shape = GithubExpressiveShapes.container,
-        color = if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
-            MaterialTheme.colorScheme.primaryContainer
-        } else MaterialTheme.colorScheme.surfaceContainerLow
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            GithubAvatar(
-                login = account.login,
-                avatarUrl = account.avatarUrl,
-                size = 88.dp,
-                shape = GithubExpressiveShapes.prominent
-            )
-            Spacer(Modifier.height(12.dp))
-            Text(
-                text = account.name ?: account.login,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center
-            )
-            GithubTechnicalLabel(
-                text = "@${account.login}",
-                modifier = Modifier.padding(top = 2.dp)
-            )
-            account.bio?.takeIf(String::isNotBlank)?.let { bio ->
-                Text(
-                    text = bio,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(top = 8.dp),
-                )
-            }
-        }
     }
 }
 
@@ -361,77 +316,33 @@ private fun ProfileMetrics(
     onOpenFollowers: () -> Unit,
     onOpenFollowing: () -> Unit
 ) {
-    if (LocalDesignStyle.current == DesignStyle.MATERIAL) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            GithubMetric(
-                account.publicRepositories.toString(),
-                stringResource(R.string.github_repositories),
-                MaterialTheme.colorScheme.primary,
-                Modifier.weight(1f),
-                onClick = onOpenRepositories,
-                compact = true
-            )
-            GithubMetric(
-                account.followers.toString(),
-                stringResource(R.string.github_followers),
-                MaterialTheme.colorScheme.secondary,
-                Modifier.weight(1f),
-                onClick = onOpenFollowers,
-                compact = true
-            )
-            GithubMetric(
-                account.following.toString(),
-                stringResource(R.string.github_following),
-                MaterialTheme.colorScheme.tertiary,
-                Modifier.weight(1f),
-                onClick = onOpenFollowing,
-                compact = true
-            )
-        }
-        return
-    }
-    Surface(
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-        shape = GithubExpressiveShapes.container,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        ProfileMetricLayout(
-            modifier = Modifier.fillMaxWidth().padding(8.dp),
-            metrics = listOf(
-                { metricModifier ->
-                    GithubMetric(
-                        account.publicRepositories.toString(),
-                        stringResource(R.string.github_repositories),
-                        MaterialTheme.colorScheme.primary,
-                        metricModifier,
-                        onClick = onOpenRepositories,
-                        compact = true
-                    )
-                },
-                { metricModifier ->
-                    GithubMetric(
-                        account.followers.toString(),
-                        stringResource(R.string.github_followers),
-                        MaterialTheme.colorScheme.secondary,
-                        metricModifier,
-                        onClick = onOpenFollowers,
-                        compact = true
-                    )
-                },
-                { metricModifier ->
-                    GithubMetric(
-                        account.following.toString(),
-                        stringResource(R.string.github_following),
-                        MaterialTheme.colorScheme.tertiary,
-                        metricModifier,
-                        onClick = onOpenFollowing,
-                        compact = true
-                    )
-                }
-            )
+        GithubMetric(
+            account.publicRepositories.toString(),
+            stringResource(R.string.github_repositories),
+            MaterialTheme.colorScheme.primary,
+            Modifier.weight(1f),
+            onClick = onOpenRepositories,
+            compact = true
+        )
+        GithubMetric(
+            account.followers.toString(),
+            stringResource(R.string.github_followers),
+            MaterialTheme.colorScheme.secondary,
+            Modifier.weight(1f),
+            onClick = onOpenFollowers,
+            compact = true
+        )
+        GithubMetric(
+            account.following.toString(),
+            stringResource(R.string.github_following),
+            MaterialTheme.colorScheme.tertiary,
+            Modifier.weight(1f),
+            onClick = onOpenFollowing,
+            compact = true
         )
     }
 }
@@ -549,45 +460,35 @@ private fun GithubAchievementTile(
     modifier: Modifier = Modifier
 ) {
     val alpha = if (state.unlocked) 1f else 0.35f
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     Surface(
         modifier = modifier
             .heightIn(min = 118.dp)
             .alpha(alpha),
-        shape = if (material) RoundedCornerShape(20.dp) else GithubExpressiveShapes.control,
+        shape = RoundedCornerShape(20.dp),
         color = githubCardColor(),
-        border = githubCardBorder(highlighted = state.unlocked && material)
+        border = githubCardBorder(highlighted = state.unlocked)
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            if (material) {
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .background(
-                            if (state.unlocked) MaterialTheme.colorScheme.secondaryContainer
-                            else MaterialTheme.colorScheme.surfaceContainerHigh,
-                            GithubExpressiveShapes.cloverBadge
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = state.achievement.icon(),
-                        contentDescription = null,
-                        tint = if (state.unlocked) MaterialTheme.colorScheme.onSecondaryContainer
-                            else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(22.dp)
-                    )
-                }
-            } else {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .background(
+                        if (state.unlocked) MaterialTheme.colorScheme.secondaryContainer
+                        else MaterialTheme.colorScheme.surfaceContainerHigh,
+                        GithubExpressiveShapes.cloverBadge
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
                 Icon(
                     imageVector = state.achievement.icon(),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(26.dp)
+                    tint = if (state.unlocked) MaterialTheme.colorScheme.onSecondaryContainer
+                        else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(22.dp)
                 )
             }
             Spacer(Modifier.height(6.dp))

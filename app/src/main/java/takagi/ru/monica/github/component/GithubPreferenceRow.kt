@@ -26,9 +26,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
-import takagi.ru.monica.data.DesignStyle
 import takagi.ru.monica.github.design.GithubIconShapeContainer
-import takagi.ru.monica.github.design.LocalDesignStyle
 
 /** Measure the already-composed labels once; resizing never subcomposes each preference row. */
 @Composable
@@ -41,65 +39,44 @@ fun GithubPreferenceRow(
     iconTint: Color? = null,
     onClick: () -> Unit
 ) {
-    val material = LocalDesignStyle.current == DesignStyle.MATERIAL
     val hasValue = value.isNotBlank()
     val resolvedContainer = iconContainerColor ?: MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.75f)
-    val resolvedTint = iconTint ?: if (material) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.primary
+    val resolvedTint = iconTint ?: MaterialTheme.colorScheme.onSecondaryContainer
     Layout(
-        modifier = modifier.fillMaxWidth().heightIn(min = if (material) 64.dp else 56.dp)
+        modifier = modifier.fillMaxWidth().heightIn(min = 64.dp)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = if (material) 15.dp else 20.dp, vertical = if (material) 12.dp else 10.dp),
+            .padding(horizontal = 15.dp, vertical = 12.dp),
         content = {
-            if (material) {
-                GithubIconShapeContainer(
-                    icon = icon,
-                    containerColor = resolvedContainer,
-                    contentColor = resolvedTint,
-                    size = 42.dp,
-                    iconSize = 20.dp
-                )
-            } else {
-                Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        tint = resolvedTint,
-                        modifier = Modifier.size(22.dp)
-                    )
-                }
-            }
+            GithubIconShapeContainer(
+                icon = icon,
+                containerColor = resolvedContainer,
+                contentColor = resolvedTint,
+                size = 42.dp,
+                iconSize = 20.dp
+            )
             Text(
                 title,
                 style = MaterialTheme.typography.bodyLarge,
-                fontWeight = if (material) FontWeight.SemiBold else FontWeight.Medium
+                fontWeight = FontWeight.SemiBold
             )
             Text(
                 if (hasValue) value else "",
                 style = MaterialTheme.typography.bodyMedium,
-                fontWeight = if (material && value.length <= 8 && value.all { it.isDigit() || it == '%' || it == 'k' || it == 'M' }) FontWeight.SemiBold else FontWeight.Normal,
+                fontWeight = if (value.length <= 8 && value.all { it.isDigit() || it == '%' || it == 'k' || it == 'M' }) FontWeight.SemiBold else FontWeight.Normal,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            if (material) {
-                Box(
-                    modifier = Modifier
-                        .size(28.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        Icons.Default.ChevronRight,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(16.dp)
-                    )
-                }
-            } else {
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                contentAlignment = Alignment.Center
+            ) {
                 Icon(
                     Icons.Default.ChevronRight,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.outline,
-                    modifier = Modifier.size(18.dp)
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(16.dp)
                 )
             }
         }
@@ -107,7 +84,7 @@ fun GithubPreferenceRow(
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val iconPlaceable = measurables[0].measure(loose)
         val chevron = measurables[3].measure(loose)
-        val leadingGap = if (material) 14.dp.roundToPx() else 12.dp.roundToPx()
+        val leadingGap = 14.dp.roundToPx()
         val trailingGap = 8.dp.roundToPx()
         val valueGap = 12.dp.roundToPx()
         val stackedGap = 2.dp.roundToPx()
