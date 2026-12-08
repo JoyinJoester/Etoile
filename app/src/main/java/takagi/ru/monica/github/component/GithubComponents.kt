@@ -253,36 +253,30 @@ fun GithubDetailScaffold(
         floatingActionButton = floatingActionButton,
         topBar = {
             Column(
-                modifier = Modifier.fillMaxWidth().background(chromeColor),
+                modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 TopAppBar(
                     modifier = Modifier.widthIn(max = contentMaxWidth).fillMaxWidth(),
                     scrollBehavior = scrollBehavior,
                     navigationIcon = {
-                        FilledTonalIconButton(
+                        IconButton(
                             onClick = onBack,
                             shapes = IconButtonDefaults.shapes(),
-                            modifier = Modifier
-                                .padding(start = 6.dp)
-                                .sizeIn(
-                                    minWidth = GithubExpressiveSizes.minimumTouchTarget,
-                                    minHeight = GithubExpressiveSizes.minimumTouchTarget
-                                ),
-                            colors = IconButtonDefaults.filledTonalIconButtonColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                contentColor = MaterialTheme.colorScheme.onSurface
+                            modifier = Modifier.sizeIn(
+                                minWidth = GithubExpressiveSizes.minimumTouchTarget,
+                                minHeight = GithubExpressiveSizes.minimumTouchTarget
                             )
                         ) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = backContentDescription)
                         }
                     },
                     title = {
-                        Column(modifier = Modifier.padding(start = 6.dp)) {
+                        Column {
                             Text(
                                 title,
                                 style = MaterialTheme.typography.titleLarge,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -299,7 +293,7 @@ fun GithubDetailScaffold(
                     },
                     actions = actions,
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = chromeColor,
+                        containerColor = canvasColor,
                         scrolledContainerColor = chromeColor
                     )
                 )
@@ -318,7 +312,6 @@ fun GithubDetailScaffold(
                     modifier = Modifier.widthIn(max = contentMaxWidth)
                         .padding(start = 16.dp, end = 16.dp, bottom = 8.dp)
                 )
-                HorizontalDivider(thickness = 1.dp, color = githubChromeDividerColor())
             }
         },
         containerColor = canvasColor,
@@ -397,24 +390,15 @@ fun GithubSectionHeader(
     ) {
         val heading: @Composable (Modifier) -> Unit = { rowModifier ->
             Row(
-                modifier = rowModifier,
+                modifier = rowModifier.padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                if (icon != null) {
-                    GithubIconShapeContainer(
-                        icon = icon,
-                        containerColor = iconContainerColor ?: MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = iconTint ?: MaterialTheme.colorScheme.onPrimaryContainer,
-                        size = 30.dp,
-                        iconSize = 17.dp,
-                        shape = RoundedCornerShape(10.dp)
-                    )
-                }
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f, fill = false).semantics { heading() }
                 )
                 if (!badgeText.isNullOrBlank()) {
@@ -506,41 +490,34 @@ fun GithubFilterRow(
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val requiredWidth = labels.sumOf { it.length.coerceAtLeast(4) * 10 + 44 }.dp * fontScale
         if (labels.size in 2..4 && maxWidth >= requiredWidth) {
-            Surface(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                shape = GithubExpressiveShapes.pill,
-                color = githubSubtleCardColor(),
-                border = githubCardBorder()
+                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)
-                ) {
-                    labels.forEachIndexed { index, label ->
-                        val checked = selectedIndex == index
-                        val shapes = when (index) {
-                            0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                            labels.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                            else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                labels.forEachIndexed { index, label ->
+                    val checked = selectedIndex == index
+                    val shapes = when (index) {
+                        0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                        labels.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                    }
+                    FilledTonalToggleButton(
+                        checked = checked,
+                        onCheckedChange = { onSelected(index) },
+                        modifier = Modifier.weight(1f).heightIn(min = 44.dp),
+                        shapes = shapes,
+                        colors = FilledTonalToggleButtonDefaults.colors(
+                            containerColor = githubCardColor(),
+                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            checkedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            checkedContentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                    ) {
+                        if (checked) {
+                            Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
                         }
-                        FilledTonalToggleButton(
-                            checked = checked,
-                            onCheckedChange = { onSelected(index) },
-                            modifier = Modifier.weight(1f).heightIn(min = 42.dp),
-                            shapes = shapes,
-                            colors = FilledTonalToggleButtonDefaults.colors(
-                                containerColor = Color.Transparent,
-                                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                                checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                            )
-                        ) {
-                            if (checked) {
-                                Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(Modifier.width(6.dp))
-                            }
-                            Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge, fontWeight = if (checked) FontWeight.Bold else FontWeight.Medium)
-                        }
+                        Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge, fontWeight = if (checked) FontWeight.SemiBold else FontWeight.Medium)
                     }
                 }
             }
@@ -565,13 +542,7 @@ fun GithubFilterRow(
                             selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
                             selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer
                         ),
-                        border = FilterChipDefaults.filterChipBorder(
-                            enabled = true,
-                            selected = selected,
-                            borderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.42f),
-                            selectedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
-                            selectedBorderWidth = 1.25.dp
-                        )
+                        border = null
                     )
                 }
             }
@@ -590,14 +561,13 @@ fun GithubSearchField(
     enabled: Boolean = true,
     keyboardActions: KeyboardActions = KeyboardActions.Default
 ) {
-    val searchContainer = githubCardColor()
+    val searchContainer = MaterialTheme.colorScheme.surfaceContainerHigh
     val searchShape = GithubExpressiveShapes.pill
     TextField(
         value = value,
         onValueChange = onValueChange,
         modifier = modifier
             .fillMaxWidth()
-            .border(githubCardBorder(), searchShape)
             .semantics { contentDescription = label },
         singleLine = true,
         enabled = enabled,
@@ -633,7 +603,6 @@ fun GithubMessageState(
             .padding(vertical = 6.dp)
             .clip(cardShape)
             .background(githubCardColor())
-            .border(githubCardBorder(), cardShape)
             .padding(18.dp),
         horizontalAlignment = Alignment.Start
     ) {
@@ -678,23 +647,16 @@ fun GithubEmptyState(
     ) {
         Box(
             modifier = Modifier
-                .size(88.dp)
-                .background(accentContainer.copy(alpha = 0.42f), GithubExpressiveShapes.emptyBadge),
+                .size(72.dp)
+                .background(accentContainer, GithubExpressiveShapes.emptyBadge),
             contentAlignment = Alignment.Center
         ) {
-            Box(
-                modifier = Modifier
-                    .size(64.dp)
-                    .background(accentContainer, GithubExpressiveShapes.emptyBadge),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = accent,
-                    modifier = Modifier.size(28.dp)
-                )
-            }
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = accent,
+                modifier = Modifier.size(30.dp)
+            )
         }
         Text(
             text = title,
@@ -771,12 +733,11 @@ fun GithubRepositoryRow(
         Row(verticalAlignment = Alignment.CenterVertically) {
             GithubIconShapeContainer(
                 icon = if (repository.isPrivate) Icons.Default.Lock else Icons.Default.Public,
-                containerColor = if (repository.isPrivate) MaterialTheme.colorScheme.tertiaryContainer
-                    else MaterialTheme.colorScheme.primaryContainer,
-                contentColor = if (repository.isPrivate) MaterialTheme.colorScheme.onTertiaryContainer
-                    else MaterialTheme.colorScheme.onPrimaryContainer,
-                size = 40.dp,
-                iconSize = 19.dp
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = if (repository.isPrivate) MaterialTheme.colorScheme.tertiary
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                size = 36.dp,
+                iconSize = 18.dp
             )
             Spacer(Modifier.width(12.dp))
             val slashIndex = repository.fullName.indexOf('/')
@@ -817,15 +778,11 @@ fun GithubRepositoryRow(
             val langColor = githubLanguageColor(repository.language)
             GithubMetaTag(
                 text = repository.language ?: languageFallback,
-                dotColor = langColor,
-                containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f),
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                dotColor = langColor
             )
             GithubMetaTag(
                 text = formatStars(repository.stars),
                 icon = Icons.Default.Star,
-                containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 iconTint = MaterialTheme.colorScheme.primary
             )
             GithubMetaTag(

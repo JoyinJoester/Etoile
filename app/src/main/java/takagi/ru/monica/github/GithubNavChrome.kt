@@ -290,9 +290,9 @@ internal fun GithubScaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
-            Column(
-                modifier = Modifier.fillMaxWidth().background(githubChromeColor()),
-                horizontalAlignment = Alignment.CenterHorizontally
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
             ) {
                 GithubTopAppBar(
                     destination = destination,
@@ -304,7 +304,6 @@ internal fun GithubScaffold(
                     scrollBehavior = scrollBehavior,
                     modifier = Modifier.widthIn(max = contentMaxWidth).fillMaxWidth()
                 )
-                HorizontalDivider(thickness = 1.dp, color = githubChromeDividerColor())
             }
         },
         bottomBar = {
@@ -334,87 +333,43 @@ internal fun GithubTopAppBar(
     modifier: Modifier = Modifier
 ) {
     val title = destinationLabel(destination)
-    val chromeColor = githubChromeColor()
     val signedInAccount = (session as? GithubSession.SignedIn)?.account
-    val tonalColors = IconButtonDefaults.filledTonalIconButtonColors(
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        contentColor = MaterialTheme.colorScheme.onSurface
-    )
-    val accentColors = IconButtonDefaults.filledTonalIconButtonColors(
-        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-    )
+    val subtitleText = when {
+        destination == GithubDestination.HOME && signedInAccount != null -> "@${signedInAccount.login}"
+        else -> null
+    }
     MediumFlexibleTopAppBar(
         modifier = modifier,
         title = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            Text(
+                text = title,
+                fontWeight = FontWeight.SemiBold
+            )
+        },
+        subtitle = subtitleText?.let { sub ->
+            {
                 Text(
-                    text = title,
-                    fontWeight = FontWeight.ExtraBold
+                    text = sub,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                if (destination == GithubDestination.HOME && signedInAccount != null) {
-                    GithubTonalPillBadge(
-                        text = "@${signedInAccount.login}",
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-                }
             }
         },
         actions = {
-            when (destination) {
-                GithubDestination.HOME -> {
-                    FilledTonalIconButton(
-                        onClick = onOpenExplore,
-                        shapes = IconButtonDefaults.shapes(),
-                        colors = tonalColors,
-                        modifier = Modifier.sizeIn(minWidth = GithubExpressiveSizes.minimumTouchTarget, minHeight = GithubExpressiveSizes.minimumTouchTarget)
-                    ) {
-                        Icon(Icons.Default.Search, contentDescription = stringResource(R.string.github_explore))
-                    }
-                    IconButton(onClick = onOpenProfile) {
-                        if (signedInAccount != null) {
-                            GithubAvatar(
-                                login = signedInAccount.login,
-                                avatarUrl = signedInAccount.avatarUrl,
-                                size = 34.dp,
-                                shape = GithubExpressiveShapes.heroBadge
-                            )
-                        } else {
-                            Icon(Icons.Default.Person, contentDescription = stringResource(R.string.github_profile))
-                        }
-                    }
-                }
-                GithubDestination.EXPLORE -> {
-                    FilledTonalIconButton(
-                        onClick = onOpenInbox,
-                        shapes = IconButtonDefaults.shapes(),
-                        colors = tonalColors,
-                        modifier = Modifier.sizeIn(minWidth = GithubExpressiveSizes.minimumTouchTarget, minHeight = GithubExpressiveSizes.minimumTouchTarget)
-                    ) {
-                        Icon(Icons.Default.Notifications, contentDescription = stringResource(R.string.github_inbox))
-                    }
-                }
-                GithubDestination.PROFILE,
-                GithubDestination.INBOX,
-                GithubDestination.STORE -> Unit
-            }
-            FilledTonalIconButton(
+            IconButton(
                 onClick = onOpenSettings,
                 shapes = IconButtonDefaults.shapes(),
-                colors = accentColors,
-                modifier = Modifier.padding(end = 6.dp).sizeIn(minWidth = GithubExpressiveSizes.minimumTouchTarget, minHeight = GithubExpressiveSizes.minimumTouchTarget)
+                modifier = Modifier.padding(end = 4.dp).sizeIn(
+                    minWidth = GithubExpressiveSizes.minimumTouchTarget,
+                    minHeight = GithubExpressiveSizes.minimumTouchTarget
+                )
             ) {
                 Icon(Icons.Default.Settings, contentDescription = stringResource(R.string.github_settings))
             }
         },
         scrollBehavior = scrollBehavior,
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = chromeColor,
-            scrolledContainerColor = chromeColor
+            containerColor = githubCanvasColor(),
+            scrolledContainerColor = githubChromeColor()
         )
     )
 }
@@ -424,30 +379,26 @@ internal fun GithubBottomNavigation(
     destination: GithubDestination,
     onDestinationSelected: (GithubDestination) -> Unit
 ) {
-    Column(modifier = Modifier.fillMaxWidth().background(githubChromeColor())) {
-        HorizontalDivider(thickness = 1.dp, color = githubChromeDividerColor())
-        ShortNavigationBar(containerColor = githubChromeColor()) {
-            githubNavigationItems.forEach { item ->
-                val selected = destination == item.destination
-                ShortNavigationBarItem(
-                    selected = selected,
-                    onClick = { onDestinationSelected(item.destination) },
-                    icon = {
-                        Icon(
-                            if (selected) item.icon else item.outlinedIcon,
-                            contentDescription = null
-                        )
-                    },
-                    label = {
-                        Text(
-                            navigationLabel(item.destination),
-                            maxLines = 2,
-                            softWrap = true,
-                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                        )
-                    }
-                )
-            }
+    ShortNavigationBar(containerColor = githubChromeColor()) {
+        githubNavigationItems.forEach { item ->
+            val selected = destination == item.destination
+            ShortNavigationBarItem(
+                selected = selected,
+                onClick = { onDestinationSelected(item.destination) },
+                icon = {
+                    Icon(
+                        if (selected) item.icon else item.outlinedIcon,
+                        contentDescription = null
+                    )
+                },
+                label = {
+                    Text(
+                        navigationLabel(item.destination),
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                    )
+                }
+            )
         }
     }
 }

@@ -37,7 +37,7 @@ import takagi.ru.monica.github.component.GithubMessageState
 import androidx.compose.material.icons.filled.Info
 import takagi.ru.monica.github.component.GithubSectionHeader
 import takagi.ru.monica.github.component.GithubSegmentedGroup
-import takagi.ru.monica.github.component.GithubSegmentedItem
+import takagi.ru.monica.github.component.GithubSegmentedRow
 import takagi.ru.monica.github.design.GithubExpressiveShapes
 import takagi.ru.monica.github.design.githubCardBorder
 import takagi.ru.monica.github.design.githubCardColor
@@ -73,7 +73,7 @@ fun RepositoryMoreScreen(
     ) { padding ->
         if (details == null && state.isLoadingDetails) {
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator()
+                takagi.ru.monica.github.component.GithubCenteredProgress()
             }
         } else if (details == null) {
             GithubMessageState(
@@ -90,34 +90,12 @@ fun RepositoryMoreScreen(
             ) {
                 item {
                     GithubSegmentedGroup {
-                        GithubSegmentedItem(index = 0, count = 6) {
-                            GithubCompactNavRow(Icons.Default.Forum, GithubSectionTints.discussions,
-                                stringResource(R.string.github_discussions), showDivider = false) {
-                                onOpenDiscussions(details)
-                            }
-                        }
-                        GithubSegmentedItem(index = 1, count = 6) {
-                            GithubCompactNavRow(Icons.Default.PlayArrow, GithubSectionTints.actions,
-                                stringResource(R.string.github_view_actions), showDivider = false) { onOpenActions(details) }
-                        }
-                        GithubSegmentedItem(index = 2, count = 6) {
-                            GithubCompactNavRow(Icons.Default.Code, GithubSectionTints.neutral,
-                                stringResource(R.string.github_commits), showDivider = false) { onOpenCommits(details) }
-                        }
-                        GithubSegmentedItem(index = 3, count = 6) {
-                            GithubCompactNavRow(Icons.Default.AccountTree, GithubSectionTints.neutral,
-                                stringResource(R.string.github_view_branches), showDivider = false) { onOpenBranches(details) }
-                        }
-                        GithubSegmentedItem(index = 4, count = 6) {
-                            GithubCompactNavRow(Icons.Default.LocalOffer, GithubSectionTints.neutral,
-                                stringResource(R.string.github_view_tags), showDivider = false) { onOpenTags(details) }
-                        }
-                        GithubSegmentedItem(index = 5, count = 6) {
-                            GithubCompactNavRow(Icons.Default.Group, GithubSectionTints.neutral,
-                                stringResource(R.string.github_view_collaborators), showDivider = false) {
-                                onOpenCollaborators(details)
-                            }
-                        }
+                        GithubSegmentedRow(0, 6, Icons.Default.Forum, stringResource(R.string.github_discussions), { onOpenDiscussions(details) })
+                        GithubSegmentedRow(1, 6, Icons.Default.PlayArrow, stringResource(R.string.github_view_actions), { onOpenActions(details) })
+                        GithubSegmentedRow(2, 6, Icons.Default.Code, stringResource(R.string.github_commits), { onOpenCommits(details) })
+                        GithubSegmentedRow(3, 6, Icons.Default.AccountTree, stringResource(R.string.github_view_branches), { onOpenBranches(details) })
+                        GithubSegmentedRow(4, 6, Icons.Default.LocalOffer, stringResource(R.string.github_view_tags), { onOpenTags(details) })
+                        GithubSegmentedRow(5, 6, Icons.Default.Group, stringResource(R.string.github_view_collaborators), { onOpenCollaborators(details) })
                     }
                 }
                 item {

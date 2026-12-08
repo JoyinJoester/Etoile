@@ -3,7 +3,6 @@
 package takagi.ru.monica.github.settings
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -23,19 +22,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -59,15 +56,16 @@ import takagi.ru.monica.data.ColorScheme
 import takagi.ru.monica.data.Language
 import takagi.ru.monica.data.ThemeMode
 import takagi.ru.monica.github.component.GithubDetailScaffold
-import takagi.ru.monica.github.component.GithubPreferenceRow
 import takagi.ru.monica.github.component.GithubSectionHeader
 import takagi.ru.monica.github.component.GithubSegmentedGroup
-import takagi.ru.monica.github.component.GithubSegmentedItem
+import takagi.ru.monica.github.component.GithubSegmentedRow
+import takagi.ru.monica.github.component.GithubSelectableSegmentedRow
 import takagi.ru.monica.github.design.GithubAdaptiveLayout
 import takagi.ru.monica.github.design.GithubExpressiveShapes
-import takagi.ru.monica.github.design.githubCardBorder
 import takagi.ru.monica.github.design.githubCardColor
+import takagi.ru.monica.github.design.githubFocalCardColor
 import takagi.ru.monica.github.design.githubHighlightedCardColor
+import takagi.ru.monica.github.design.rememberMorphingPolygonShape
 import takagi.ru.monica.utils.DisplayDensity
 
 @Composable
@@ -87,51 +85,42 @@ fun GithubSettingsScreen(
         modifier = modifier
     ) {
         Spacer(Modifier.height(12.dp))
-        val scheme = MaterialTheme.colorScheme
         GithubSegmentedGroup {
-            GithubSegmentedItem(index = 0, count = 4) {
-                GithubPreferenceRow(
-                    icon = Icons.Default.Palette,
-                    title = stringResource(R.string.github_appearance),
-                    value = listOf(
-                        themeLabel(settings.themeMode),
-                        paletteLabel(settings.colorScheme)
-                    ).joinToString(" · "),
-                    iconContainerColor = scheme.primaryContainer,
-                    iconTint = scheme.onPrimaryContainer,
-                    onClick = onOpenAppearance
-                )
-            }
-            GithubSegmentedItem(index = 1, count = 4) {
-                GithubPreferenceRow(
-                    icon = Icons.Default.Language,
-                    title = stringResource(R.string.github_language),
-                    value = languageLabel(settings.language),
-                    iconContainerColor = scheme.secondaryContainer,
-                    iconTint = scheme.onSecondaryContainer,
-                    onClick = onOpenLanguage
-                )
-            }
-            GithubSegmentedItem(index = 2, count = 4) {
-                GithubPreferenceRow(
-                    icon = Icons.Default.Tune,
-                    title = stringResource(R.string.github_display_scale),
-                    value = stringResource(R.string.github_display_scale_value, settings.displayScale),
-                    iconContainerColor = scheme.tertiaryContainer,
-                    iconTint = scheme.onTertiaryContainer,
-                    onClick = onOpenDisplayScale
-                )
-            }
-            GithubSegmentedItem(index = 3, count = 4) {
-                GithubPreferenceRow(
-                    icon = Icons.Default.Info,
-                    title = stringResource(R.string.github_about),
-                    value = stringResource(R.string.github_about_summary),
-                    iconContainerColor = scheme.surfaceContainerHigh,
-                    iconTint = scheme.onSurfaceVariant,
-                    onClick = onOpenAbout
-                )
-            }
+            GithubSegmentedRow(
+                index = 0,
+                count = 4,
+                icon = Icons.Default.Palette,
+                title = stringResource(R.string.github_appearance),
+                supportingText = listOf(
+                    themeLabel(settings.themeMode),
+                    paletteLabel(settings.colorScheme)
+                ).joinToString(" · "),
+                onClick = onOpenAppearance
+            )
+            GithubSegmentedRow(
+                index = 1,
+                count = 4,
+                icon = Icons.Default.Language,
+                title = stringResource(R.string.github_language),
+                supportingText = languageLabel(settings.language),
+                onClick = onOpenLanguage
+            )
+            GithubSegmentedRow(
+                index = 2,
+                count = 4,
+                icon = Icons.Default.Tune,
+                title = stringResource(R.string.github_display_scale),
+                supportingText = stringResource(R.string.github_display_scale_value, settings.displayScale),
+                onClick = onOpenDisplayScale
+            )
+            GithubSegmentedRow(
+                index = 3,
+                count = 4,
+                icon = Icons.Default.Info,
+                title = stringResource(R.string.github_about),
+                supportingText = stringResource(R.string.github_about_summary),
+                onClick = onOpenAbout
+            )
         }
     }
 }
@@ -153,27 +142,27 @@ fun GithubDisplayScaleScreen(
         Surface(
             modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
             shape = GithubExpressiveShapes.prominent,
-            color = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            border = githubCardBorder(highlighted = true)
+            color = githubFocalCardColor(),
+            contentColor = MaterialTheme.colorScheme.onSurface
         ) {
             Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     text = stringResource(R.string.github_display_scale_value, scale.toInt()),
                     style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.ExtraBold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
                 )
                 Text(
                     text = stringResource(R.string.github_display_scale_description),
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
         Surface(
             modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
             shape = GithubExpressiveShapes.container,
-            color = githubCardColor(),
-            border = githubCardBorder()
+            color = githubCardColor()
         ) {
             Column(Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) {
                 Slider(
@@ -220,34 +209,24 @@ fun GithubAppearanceScreen(
         modifier = modifier
     ) {
         ExpressiveStylePreview()
-        GithubSectionHeader(
-            title = stringResource(R.string.github_theme),
-            icon = Icons.Default.DarkMode,
-            iconContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-            iconTint = MaterialTheme.colorScheme.onSecondaryContainer
-        )
+        GithubSectionHeader(title = stringResource(R.string.github_theme))
         val themes = ThemeMode.entries
         GithubSegmentedGroup(Modifier.selectableGroup()) {
             themes.forEachIndexed { index, theme ->
-                val isSelected = settings.themeMode == theme
-                GithubSegmentedItem(index = index, count = themes.size, highlighted = isSelected) {
-                    ChoiceRow(themeLabel(theme), isSelected) {
-                        onThemeSelected(theme)
-                    }
-                }
+                GithubSelectableSegmentedRow(
+                    index = index,
+                    count = themes.size,
+                    title = themeLabel(theme),
+                    selected = settings.themeMode == theme,
+                    onClick = { onThemeSelected(theme) }
+                )
             }
         }
-        GithubSectionHeader(
-            title = stringResource(R.string.github_palette),
-            icon = Icons.Default.Palette,
-            iconContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
-            iconTint = MaterialTheme.colorScheme.onTertiaryContainer
-        )
+        GithubSectionHeader(title = stringResource(R.string.github_palette))
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = GithubExpressiveShapes.container,
-            color = githubCardColor(),
-            border = githubCardBorder()
+            color = githubCardColor()
         ) {
             PaletteRow(settings.colorScheme, onPaletteSelected)
         }
@@ -270,17 +249,18 @@ fun GithubLanguageScreen(
             text = stringResource(R.string.github_language_description),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 16.dp, bottom = 20.dp)
+            modifier = Modifier.padding(top = 12.dp, bottom = 16.dp)
         )
         val languages = Language.entries
         GithubSegmentedGroup(Modifier.selectableGroup()) {
             languages.forEachIndexed { index, language ->
-                val isSelected = settings.language == language
-                GithubSegmentedItem(index = index, count = languages.size, highlighted = isSelected) {
-                    ChoiceRow(languageLabel(language), isSelected) {
-                        onLanguageSelected(language)
-                    }
-                }
+                GithubSelectableSegmentedRow(
+                    index = index,
+                    count = languages.size,
+                    title = languageLabel(language),
+                    selected = settings.language == language,
+                    onClick = { onLanguageSelected(language) }
+                )
             }
         }
     }
@@ -316,20 +296,19 @@ private fun ExpressiveStylePreview() {
     Surface(
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         shape = GithubExpressiveShapes.prominent,
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        border = githubCardBorder(highlighted = true)
+        color = githubFocalCardColor(),
+        contentColor = MaterialTheme.colorScheme.onSurface
     ) {
-        Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
                 stringResource(R.string.github_design_material),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.ExtraBold
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
             )
             Text(
                 stringResource(R.string.github_appearance_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.86f)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 listOf(
@@ -337,35 +316,10 @@ private fun ExpressiveStylePreview() {
                     MaterialTheme.colorScheme.secondary to GithubExpressiveShapes.cloverBadge,
                     MaterialTheme.colorScheme.tertiary to GithubExpressiveShapes.emptyBadge
                 ).forEach { (tint, shape) ->
-                    Box(
-                        modifier = Modifier.size(48.dp).background(tint.copy(alpha = 0.22f), shape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Box(Modifier.size(36.dp).background(tint, shape))
-                    }
+                    Box(Modifier.size(36.dp).background(tint, shape))
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun ChoiceRow(label: String, selected: Boolean, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            label,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-            modifier = Modifier.weight(1f)
-        )
-        RadioButton(selected = selected, onClick = null)
     }
 }
 
@@ -374,11 +328,11 @@ private fun PaletteRow(selected: ColorScheme, onSelected: (ColorScheme) -> Unit)
     val palettes = listOf(
         ColorScheme.DEFAULT to MaterialTheme.colorScheme.primary,
         ColorScheme.OCEAN_BLUE to Color(0xFF1976D2),
-        ColorScheme.SUNSET_ORANGE to Color(0xFFF06B3D),
-        ColorScheme.FOREST_GREEN to Color(0xFF388E3C),
-        ColorScheme.TECH_PURPLE to Color(0xFF7655C9)
+        ColorScheme.SUNSET_ORANGE to Color(0xFFD95B38),
+        ColorScheme.FOREST_GREEN to Color(0xFF2E7D32),
+        ColorScheme.TECH_PURPLE to Color(0xFF6750A4)
     )
-    BoxWithConstraints(Modifier.fillMaxWidth().padding(8.dp).selectableGroup()) {
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(10.dp).selectableGroup()) {
         val columns = if (maxWidth / LocalDensity.current.fontScale.coerceAtLeast(1f) >= 340.dp) 2 else 1
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             palettes.chunked(columns).forEach { row ->
@@ -388,47 +342,40 @@ private fun PaletteRow(selected: ColorScheme, onSelected: (ColorScheme) -> Unit)
                 ) {
                     row.forEach { (palette, color) ->
                         val isSelected = selected == palette
-                        val cardShape = RoundedCornerShape(18.dp)
-                        val cardBorder = githubCardBorder(highlighted = isSelected)
+                        val cardShape = RoundedCornerShape(16.dp)
+                        val swatchShape = rememberMorphingPolygonShape(
+                            start = MaterialShapes.Circle,
+                            end = MaterialShapes.Cookie9Sided,
+                            morphed = isSelected
+                        )
                         Row(
-                            modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 68.dp)
+                            modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 64.dp)
                                 .clip(cardShape)
                                 .background(if (isSelected) githubHighlightedCardColor() else MaterialTheme.colorScheme.surfaceContainerLow)
-                                .border(cardBorder, cardShape)
                                 .selectable(selected = isSelected, role = Role.RadioButton) { onSelected(palette) }
                                 .padding(12.dp),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Box(
                                 modifier = Modifier
-                                    .size(38.dp)
-                                    .background(
-                                        color.copy(alpha = if (isSelected) 0.25f else 0.14f),
-                                        if (isSelected) GithubExpressiveShapes.heroBadge else CircleShape
-                                    ),
+                                    .size(34.dp)
+                                    .background(color, swatchShape),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(26.dp)
-                                        .background(color, if (isSelected) GithubExpressiveShapes.heroBadge else CircleShape),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    if (isSelected) {
-                                        Icon(
-                                            Icons.Default.Check,
-                                            contentDescription = null,
-                                            tint = Color.White,
-                                            modifier = Modifier.size(15.dp)
-                                        )
-                                    }
+                                if (isSelected) {
+                                    Icon(
+                                        Icons.Default.Check,
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        modifier = Modifier.size(16.dp)
+                                    )
                                 }
                             }
                             Text(
                                 paletteLabel(palette),
                                 style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                                 modifier = Modifier.weight(1f)
                             )
                         }

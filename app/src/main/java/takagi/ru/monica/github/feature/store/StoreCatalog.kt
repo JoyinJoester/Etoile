@@ -453,10 +453,10 @@ internal fun StoreAppTile(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 GithubIconShapeContainer(
                     icon = Icons.Default.Android,
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    size = 38.dp,
-                    iconSize = 20.dp
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    size = 36.dp,
+                    iconSize = 19.dp
                 )
                 Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
@@ -486,15 +486,11 @@ internal fun StoreAppTile(
                 GithubMetaTag(
                     text = repository.stars.toString(),
                     icon = Icons.Default.Star,
-                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     iconTint = MaterialTheme.colorScheme.primary
                 )
                 GithubMetaTag(
                     text = repository.language ?: stringResource(R.string.github_unknown_language),
-                    dotColor = githubLanguageColor(repository.language) ?: MaterialTheme.colorScheme.tertiary,
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f),
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    dotColor = githubLanguageColor(repository.language) ?: MaterialTheme.colorScheme.tertiary
                 )
             }
         }

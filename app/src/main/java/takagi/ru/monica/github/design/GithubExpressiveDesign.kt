@@ -3,9 +3,9 @@
 package takagi.ru.monica.github.design
 
 import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -17,29 +17,37 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.toPath
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Matrix
+import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.graphics.shapes.Morph
+import androidx.graphics.shapes.RoundedPolygon
 
 /**
- * Material 3 Expressive 形状体系：
- * 20dp/28dp 精致容器圆角、分段卡片圆角（外 20dp / 内 6dp）、微标签圆角（9dp）、
- * 图标方圆（14dp）与官方有机形态（Cookie / SoftBurst / Clover）。
+ * Authentic Material 3 Expressive shape tokens backed by MaterialShapes.
  */
 object GithubExpressiveShapes {
     val compact: RoundedCornerShape = RoundedCornerShape(12.dp)
     val iconSquircle: RoundedCornerShape = RoundedCornerShape(14.dp)
-    val metaTag: RoundedCornerShape = RoundedCornerShape(9.dp)
+    val metaTag: RoundedCornerShape = RoundedCornerShape(8.dp)
     val control: RoundedCornerShape = RoundedCornerShape(16.dp)
     val pod: RoundedCornerShape = RoundedCornerShape(22.dp)
     val container: RoundedCornerShape = RoundedCornerShape(20.dp)
@@ -53,14 +61,14 @@ object GithubExpressiveShapes {
         @Composable get() = MaterialShapes.SoftBurst.toShape()
 
     val avatarExpressive: Shape
-        @Composable get() = MaterialShapes.Cookie9Sided.toShape()
+        @Composable get() = CircleShape
 
     val cloverBadge: Shape
         @Composable get() = MaterialShapes.Clover4Leaf.toShape()
 
     fun segmentedItem(index: Int, count: Int): RoundedCornerShape {
         val outer = 20.dp
-        val inner = 6.dp
+        val inner = 4.dp
         return when {
             count <= 1 -> RoundedCornerShape(outer)
             index == 0 -> RoundedCornerShape(topStart = outer, topEnd = outer, bottomStart = inner, bottomEnd = inner)
@@ -71,9 +79,43 @@ object GithubExpressiveShapes {
 }
 
 /**
- * Material 3 Expressive 表面色阶分离：
- * 深色模式下画布使用 surface、卡片使用 surfaceContainer、顶栏/底栏使用 surfaceContainerLow；
- * 浅色模式下画布使用 surfaceContainerLow、卡片使用 surfaceContainerLowest，配合 1dp 精细描边形成清晰层次。
+ * Official Material 3 Expressive polygon morph shape driven by androidx.graphics.shapes.Morph.
+ */
+class GithubMorphingPolygonShape(
+    private val morph: Morph,
+    private val progress: Float
+) : Shape {
+    override fun createOutline(
+        size: Size,
+        layoutDirection: LayoutDirection,
+        density: Density
+    ): Outline {
+        val path = morph.toPath(progress = progress.coerceIn(0f, 1f))
+        val matrix = Matrix().apply { scale(size.width, size.height) }
+        path.transform(matrix)
+        return Outline.Generic(path)
+    }
+}
+
+@Composable
+fun rememberMorphingPolygonShape(
+    start: RoundedPolygon,
+    end: RoundedPolygon,
+    morphed: Boolean
+): Shape {
+    val morph = remember(start, end) { Morph(start, end) }
+    val progress by animateFloatAsState(
+        targetValue = if (morphed) 1f else 0f,
+        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+        label = "m3e-shape-morph"
+    )
+    return remember(morph, progress) { GithubMorphingPolygonShape(morph, progress) }
+}
+
+/**
+ * Pure Material 3 Expressive tonal surface hierarchy (no heavy borders or hard divider lines).
+ * Dark mode: surface canvas -> surfaceContainer cards -> surfaceContainerHigh focal cards.
+ * Light mode: surfaceContainerLow canvas -> surfaceContainerLowest cards -> surfaceContainer focal cards.
  */
 @Composable
 fun githubCanvasColor(): Color {
@@ -84,7 +126,7 @@ fun githubCanvasColor(): Color {
 @Composable
 fun githubChromeColor(): Color {
     val scheme = MaterialTheme.colorScheme
-    return if (scheme.surface.luminance() < 0.5f) scheme.surfaceContainerLow else scheme.surfaceContainer
+    return if (scheme.surface.luminance() < 0.5f) scheme.surfaceContainer else scheme.surfaceContainer
 }
 
 @Composable
@@ -100,52 +142,47 @@ fun githubSubtleCardColor(): Color {
 }
 
 @Composable
+fun githubFocalCardColor(): Color {
+    val scheme = MaterialTheme.colorScheme
+    return if (scheme.surface.luminance() < 0.5f) scheme.surfaceContainerHigh else scheme.surfaceContainerLowest
+}
+
+@Composable
 fun githubHighlightedCardColor(): Color {
     val scheme = MaterialTheme.colorScheme
-    val isDark = scheme.surface.luminance() < 0.5f
-    return if (isDark) scheme.primaryContainer.copy(alpha = 0.36f) else scheme.primaryContainer.copy(alpha = 0.42f)
+    return scheme.secondaryContainer.copy(alpha = if (scheme.surface.luminance() < 0.5f) 0.55f else 0.72f)
 }
 
-/** 精致 1dp 卡片描边：选中/高亮态使用 1.5dp primary 强调描边。 */
+/**
+ * Authentic M3E uses tonal elevation rather than card borders; only explicitly highlighted
+ * interactive tiles carry a subtle accent stroke when requested.
+ */
 @Composable
-fun githubCardBorder(highlighted: Boolean = false): BorderStroke {
+fun githubCardBorder(highlighted: Boolean = false): BorderStroke? {
+    if (!highlighted) return null
     val scheme = MaterialTheme.colorScheme
-    val isDark = scheme.surface.luminance() < 0.5f
-    return if (highlighted) {
-        BorderStroke(1.5.dp, scheme.primary.copy(alpha = if (isDark) 0.62f else 0.55f))
-    } else {
-        BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = if (isDark) 0.32f else 0.48f))
-    }
+    return BorderStroke(1.5.dp, scheme.primary.copy(alpha = 0.55f))
 }
 
 @Composable
-fun githubChromeDividerColor(): Color {
-    val scheme = MaterialTheme.colorScheme
-    val isDark = scheme.surface.luminance() < 0.5f
-    return scheme.outlineVariant.copy(alpha = if (isDark) 0.28f else 0.42f)
-}
+fun githubChromeDividerColor(): Color = Color.Transparent
 
-/** 标志性图标容器：方圆/有机形态 + 柔和色块 + 极细内描边。 */
+/** Clean tonal icon container without heavy borders. */
 @Composable
 fun GithubIconShapeContainer(
     icon: ImageVector,
     modifier: Modifier = Modifier,
-    containerColor: Color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.72f),
+    containerColor: Color = MaterialTheme.colorScheme.secondaryContainer,
     contentColor: Color = MaterialTheme.colorScheme.onSecondaryContainer,
     size: Dp = 40.dp,
     iconSize: Dp = 20.dp,
-    shape: Shape = GithubExpressiveShapes.iconSquircle,
-    borderColor: Color? = null
+    shape: Shape = CircleShape
 ) {
-    val stroke = borderColor ?: MaterialTheme.colorScheme.outlineVariant.copy(
-        alpha = if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) 0.24f else 0.32f
-    )
     Box(
         modifier = modifier
             .size(size)
             .clip(shape)
-            .background(containerColor)
-            .border(1.dp, stroke, shape),
+            .background(containerColor),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -157,7 +194,7 @@ fun GithubIconShapeContainer(
     }
 }
 
-/** 精致微标签（列表项下方带图标/色点的彩色元数据徽章）。 */
+/** Compact borderless tonal metadata pill. */
 @Composable
 fun GithubMetaTag(
     text: String,
@@ -166,18 +203,12 @@ fun GithubMetaTag(
     dotColor: Color? = null,
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
     contentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
-    iconTint: Color = contentColor,
-    bordered: Boolean = true
+    iconTint: Color = contentColor
 ) {
-    val shape = GithubExpressiveShapes.metaTag
-    val stroke = MaterialTheme.colorScheme.outlineVariant.copy(
-        alpha = if (MaterialTheme.colorScheme.surface.luminance() < 0.5f) 0.22f else 0.35f
-    )
     Row(
         modifier = modifier
-            .clip(shape)
+            .clip(GithubExpressiveShapes.metaTag)
             .background(containerColor)
-            .then(if (bordered) Modifier.border(0.75.dp, stroke, shape) else Modifier)
             .padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp)
@@ -200,6 +231,32 @@ fun GithubMetaTag(
         Text(
             text = text,
             style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Medium,
+            color = contentColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+/** Compact tonal pill badge for counts and concise statuses. */
+@Composable
+fun GithubTonalPillBadge(
+    text: String,
+    modifier: Modifier = Modifier,
+    containerColor: Color = MaterialTheme.colorScheme.secondaryContainer,
+    contentColor: Color = MaterialTheme.colorScheme.onSecondaryContainer
+) {
+    Box(
+        modifier = modifier
+            .clip(GithubExpressiveShapes.pill)
+            .background(containerColor)
+            .padding(horizontal = 9.dp, vertical = 3.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold,
             color = contentColor,
             maxLines = 1,
@@ -208,35 +265,7 @@ fun GithubMetaTag(
     }
 }
 
-/** 紧凑胶囊计数/状态徽章（用于顶栏、分区标题与导航项尾部）。 */
-@Composable
-fun GithubTonalPillBadge(
-    text: String,
-    modifier: Modifier = Modifier,
-    containerColor: Color = MaterialTheme.colorScheme.secondaryContainer,
-    contentColor: Color = MaterialTheme.colorScheme.onSecondaryContainer
-) {
-    val stroke = contentColor.copy(alpha = 0.14f)
-    Box(
-        modifier = modifier
-            .clip(GithubExpressiveShapes.pill)
-            .background(containerColor)
-            .border(0.75.dp, stroke, GithubExpressiveShapes.pill)
-            .padding(horizontal = 9.dp, vertical = 3.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.Bold,
-            color = contentColor,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
-
-/** Material 3 Expressive 物理弹簧动效规范。 */
+/** Material 3 Expressive spring motion spec wrappers. */
 object GithubExpressiveMotion {
     const val quick = 160
     const val standard = 240
@@ -270,7 +299,7 @@ fun githubSemanticColors() = GithubSemanticColors(
     release = MaterialTheme.colorScheme.secondary
 )
 
-/** GitHub 常见编程语言的标准识别色点，用于仓库卡片与详情页元数据。 */
+/** Standard language dot colors for repository metadata. */
 fun githubLanguageColor(language: String?): Color? = when (language?.trim()?.lowercase()) {
     "kotlin" -> Color(0xFFA97BFF)
     "java" -> Color(0xFFB07219)

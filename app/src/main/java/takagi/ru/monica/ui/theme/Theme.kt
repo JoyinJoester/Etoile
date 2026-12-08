@@ -980,19 +980,47 @@ fun EtoileTheme(
         }
         
         colorScheme == ColorScheme.OCEAN_BLUE -> {
-            if (darkTheme) OceanBlueDarkColorScheme else OceanBlueLightColorScheme
+            generatedSchemeForMonet(
+                darkTheme = darkTheme,
+                primary = Color(0xFF1976D2),
+                secondary = Color(0xFF536E88),
+                tertiary = Color(0xFF6B5778),
+                neutral = Color(0xFF5D6670),
+                neutralVariant = Color(0xFF56606A)
+            )
         }
-        
+
         colorScheme == ColorScheme.SUNSET_ORANGE -> {
-            if (darkTheme) SunsetOrangeDarkColorScheme else SunsetOrangeLightColorScheme
+            generatedSchemeForMonet(
+                darkTheme = darkTheme,
+                primary = Color(0xFFD95B38),
+                secondary = Color(0xFF7B5B4E),
+                tertiary = Color(0xFF6C6238),
+                neutral = Color(0xFF69615E),
+                neutralVariant = Color(0xFF6E5E59)
+            )
         }
-        
+
         colorScheme == ColorScheme.FOREST_GREEN -> {
-            if (darkTheme) ForestGreenDarkColorScheme else ForestGreenLightColorScheme
+            generatedSchemeForMonet(
+                darkTheme = darkTheme,
+                primary = Color(0xFF2E7D32),
+                secondary = Color(0xFF526350),
+                tertiary = Color(0xFF39656B),
+                neutral = Color(0xFF5E635D),
+                neutralVariant = Color(0xFF556054)
+            )
         }
-        
+
         colorScheme == ColorScheme.TECH_PURPLE -> {
-            if (darkTheme) TechPurpleDarkColorScheme else TechPurpleLightColorScheme
+            generatedSchemeForMonet(
+                darkTheme = darkTheme,
+                primary = Color(0xFF6750A4),
+                secondary = Color(0xFF625B71),
+                tertiary = Color(0xFF7D5260),
+                neutral = Color(0xFF605D66),
+                neutralVariant = Color(0xFF625B71)
+            )
         }
 
         colorScheme == ColorScheme.BLACK_MAMBA -> {

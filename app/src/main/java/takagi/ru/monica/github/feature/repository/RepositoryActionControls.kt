@@ -13,7 +13,10 @@ import androidx.compose.material.icons.automirrored.filled.CallSplit
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.AlertDialog
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.FilledTonalToggleButton
+import androidx.compose.material3.FilledTonalToggleButtonDefaults
+import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LoadingIndicator
@@ -34,8 +37,6 @@ import androidx.compose.ui.unit.dp
 import takagi.ru.monica.R
 import takagi.ru.monica.github.component.GithubMessageState
 import takagi.ru.monica.github.design.GithubExpressiveShapes
-import takagi.ru.monica.github.design.githubCardBorder
-import takagi.ru.monica.github.design.githubHighlightedCardColor
 import takagi.ru.monica.github.design.githubSubtleCardColor
 import takagi.ru.monica.github.domain.GithubRepository
 
@@ -51,7 +52,10 @@ internal fun RepositoryActionControls(
     var showForkConfirmation by androidx.compose.runtime.saveable.rememberSaveable(state.fullName, state.viewerAccountId) { mutableStateOf(false) }
     Column(modifier = modifier) {
         val viewer = state.viewerState
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)
+        ) {
             RepositoryQuickAction(
                 label = stringResource(if (viewer?.isStarred == true) R.string.github_unstar_repository else R.string.github_star_repository),
                 icon = Icons.Default.Star,
@@ -59,6 +63,7 @@ internal fun RepositoryActionControls(
                 selected = viewer?.isStarred == true,
                 busy = state.isUpdatingStar,
                 enabled = !isSignedIn || (viewer != null && !state.isUpdatingStar),
+                shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(),
                 onClick = { if (isSignedIn) onAction(RepositoryDetailAction.ToggleStar) else onSignIn() },
                 modifier = Modifier.weight(1f)
             )
@@ -69,6 +74,7 @@ internal fun RepositoryActionControls(
                 selected = viewer?.isWatching == true,
                 busy = state.isUpdatingWatch,
                 enabled = !isSignedIn || (viewer != null && !state.isUpdatingWatch),
+                shapes = ButtonGroupDefaults.connectedMiddleButtonShapes(),
                 onClick = { if (isSignedIn) onAction(RepositoryDetailAction.ToggleWatch) else onSignIn() },
                 modifier = Modifier.weight(1f)
             )
@@ -79,6 +85,7 @@ internal fun RepositoryActionControls(
                 selected = state.forkedRepository != null,
                 busy = state.isForking,
                 enabled = !state.isForking,
+                shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(),
                 onClick = {
                     val fork = state.forkedRepository
                     when {
@@ -170,25 +177,30 @@ private fun RepositoryQuickAction(
     selected: Boolean,
     busy: Boolean,
     enabled: Boolean,
+    shapes: ToggleButtonShapes,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Surface(
-        onClick = onClick,
+    FilledTonalToggleButton(
+        checked = selected,
+        onCheckedChange = { onClick() },
         enabled = enabled,
-        shape = RoundedCornerShape(18.dp),
-        color = if (selected) githubHighlightedCardColor() else githubSubtleCardColor(),
-        contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
-        border = githubCardBorder(highlighted = selected),
-        modifier = modifier.heightIn(min = 90.dp)
+        shapes = shapes,
+        colors = FilledTonalToggleButtonDefaults.colors(
+            containerColor = githubSubtleCardColor(),
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            checkedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+            checkedContentColor = MaterialTheme.colorScheme.onSecondaryContainer
+        ),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 12.dp),
+        modifier = modifier.heightIn(min = 84.dp)
     ) {
         Column(
-            Modifier.padding(horizontal = 8.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)
         ) {
             if (busy) {
-                LoadingIndicator(Modifier.size(24.dp))
+                LoadingIndicator(Modifier.size(22.dp))
             } else {
                 Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
             }

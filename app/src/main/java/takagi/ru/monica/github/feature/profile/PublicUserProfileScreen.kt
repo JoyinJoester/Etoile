@@ -28,7 +28,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.foundation.background
-import takagi.ru.monica.github.design.githubCardBorder
+import androidx.compose.foundation.shape.CircleShape
+import takagi.ru.monica.github.design.githubFocalCardColor
 import takagi.ru.monica.github.design.githubCardColor
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -243,8 +244,7 @@ private fun PublicUserContributionSection(
     Surface(
         modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
         shape = GithubExpressiveShapes.container,
-        color = githubCardColor(),
-        border = githubCardBorder()
+        color = githubCardColor()
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
             when {
@@ -351,50 +351,38 @@ private fun PublicUserHeader(
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = GithubExpressiveShapes.prominent,
-            color = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            border = githubCardBorder(highlighted = true)
+            color = githubFocalCardColor(),
+            contentColor = MaterialTheme.colorScheme.onSurface
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        modifier = Modifier
-                            .size(82.dp)
-                            .background(
-                                MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
-                                GithubExpressiveShapes.avatarExpressive
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        GithubAvatar(
-                            login = user.login,
-                            avatarUrl = user.avatarUrl,
-                            size = 72.dp,
-                            shape = GithubExpressiveShapes.avatarExpressive,
-                            containerColor = MaterialTheme.colorScheme.primary,
-                            contentColor = MaterialTheme.colorScheme.onPrimary
-                        )
-                    }
-                    Spacer(Modifier.width(14.dp))
+                    GithubAvatar(
+                        login = user.login,
+                        avatarUrl = user.avatarUrl,
+                        size = 68.dp,
+                        shape = CircleShape
+                    )
+                    Spacer(Modifier.width(16.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             user.name ?: user.login,
                             style = MaterialTheme.typography.headlineSmall,
-                            fontWeight = FontWeight.ExtraBold
+                            fontWeight = FontWeight.Bold
                         )
                         Text(
                             stringResource(R.string.github_user_handle, user.login),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.78f)
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 2.dp)
                         )
                     }
                 }
                 user.bio?.takeIf(String::isNotBlank)?.let {
                     Text(
                         it,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.9f),
-                        modifier = Modifier.padding(top = 14.dp),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 14.dp)
                     )
                 }
             }

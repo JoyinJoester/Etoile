@@ -39,6 +39,7 @@ import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.LinearWavyProgressIndicator
 import takagi.ru.monica.github.component.GithubSegmentedGroup
 import takagi.ru.monica.github.component.GithubSegmentedItem
+import takagi.ru.monica.github.component.GithubSegmentedRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.filled.ChevronRight
@@ -210,7 +211,7 @@ private fun RepositorySummary(
         val headerContent: @Composable () -> Unit = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(
-                    shape = GithubExpressiveShapes.heroBadge,
+                    shape = CircleShape,
                     color = if (repository.isPrivate) MaterialTheme.colorScheme.tertiaryContainer
                         else MaterialTheme.colorScheme.primaryContainer
                 ) {
@@ -275,8 +276,7 @@ private fun RepositorySummary(
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = GithubExpressiveShapes.prominent,
-            color = githubCardColor(),
-            border = githubCardBorder()
+            color = githubCardColor()
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 headerContent()
@@ -295,39 +295,35 @@ private fun RepositorySummary(
 
         Spacer(Modifier.height(14.dp))
         GithubSegmentedGroup {
-            GithubSegmentedItem(index = 0, count = 4) {
-                GithubCompactNavRow(
-                    icon = Icons.Default.BugReport,
-                    iconContainer = GithubSectionTints.issues,
-                    label = stringResource(R.string.github_view_issues),
-                    count = formatCount(details.openIssues),
-                    showDivider = false
-                ) { onOpenIssues(details) }
-            }
-            GithubSegmentedItem(index = 1, count = 4) {
-                GithubCompactNavRow(
-                    icon = Icons.AutoMirrored.Filled.CallSplit,
-                    iconContainer = GithubSectionTints.pulls,
-                    label = stringResource(R.string.github_view_pull_requests),
-                    showDivider = false
-                ) { onOpenPullRequests(details) }
-            }
-            GithubSegmentedItem(index = 2, count = 4) {
-                GithubCompactNavRow(
-                    icon = Icons.Default.NewReleases,
-                    iconContainer = GithubSectionTints.neutral,
-                    label = stringResource(R.string.github_view_releases),
-                    showDivider = false
-                ) { onOpenReleases(details) }
-            }
-            GithubSegmentedItem(index = 3, count = 4) {
-                GithubCompactNavRow(
-                    icon = Icons.Default.MoreHoriz,
-                    iconContainer = GithubSectionTints.neutral,
-                    label = stringResource(R.string.github_repository_more),
-                    showDivider = false
-                ) { onOpenMore() }
-            }
+            GithubSegmentedRow(
+                index = 0,
+                count = 4,
+                icon = Icons.Default.BugReport,
+                title = stringResource(R.string.github_view_issues),
+                trailingText = formatCount(details.openIssues),
+                onClick = { onOpenIssues(details) }
+            )
+            GithubSegmentedRow(
+                index = 1,
+                count = 4,
+                icon = Icons.AutoMirrored.Filled.CallSplit,
+                title = stringResource(R.string.github_view_pull_requests),
+                onClick = { onOpenPullRequests(details) }
+            )
+            GithubSegmentedRow(
+                index = 2,
+                count = 4,
+                icon = Icons.Default.NewReleases,
+                title = stringResource(R.string.github_view_releases),
+                onClick = { onOpenReleases(details) }
+            )
+            GithubSegmentedRow(
+                index = 3,
+                count = 4,
+                icon = Icons.Default.MoreHoriz,
+                title = stringResource(R.string.github_repository_more),
+                onClick = onOpenMore
+            )
         }
     }
 }

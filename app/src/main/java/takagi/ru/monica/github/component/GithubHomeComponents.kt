@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -29,7 +30,10 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,18 +45,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import takagi.ru.monica.github.design.GithubExpressiveShapes
-import takagi.ru.monica.github.design.githubCardBorder
 import takagi.ru.monica.github.design.githubCardColor
+import takagi.ru.monica.github.design.githubFocalCardColor
 import takagi.ru.monica.github.design.githubHighlightedCardColor
 
 /**
- * A small, consistent lead-in used below the app bar. The app bar owns the
- * page title; this component only explains the task and keeps the first
- * actionable control close to it.
+ * A small, consistent lead-in used below the app bar.
  */
 @Composable
 fun GithubScreenIntro(
@@ -74,7 +79,7 @@ fun GithubScreenIntro(
     }
 }
 
-/** A compact authentication prompt that exposes one clear next action. */
+/** A calm tonal authentication prompt using Material 3 Expressive shapes and official Button. */
 @Composable
 fun GithubAuthPromptCard(
     title: String,
@@ -87,37 +92,35 @@ fun GithubAuthPromptCard(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = GithubExpressiveShapes.prominent,
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        border = githubCardBorder(highlighted = true)
+        color = githubFocalCardColor(),
+        contentColor = MaterialTheme.colorScheme.onSurface
     ) {
         Column(modifier = Modifier.padding(22.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
                         .size(52.dp)
-                        .background(MaterialTheme.colorScheme.primary, GithubExpressiveShapes.heroBadge),
+                        .background(MaterialTheme.colorScheme.primaryContainer, GithubExpressiveShapes.emptyBadge),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = icon,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(24.dp)
                     )
                 }
-                Spacer(Modifier.width(14.dp))
+                Spacer(Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = description,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.88f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 4.dp)
                     )
                 }
@@ -128,7 +131,7 @@ fun GithubAuthPromptCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 18.dp)
-                    .heightIn(min = 52.dp)
+                    .heightIn(min = 50.dp)
             ) {
                 Text(actionLabel, style = MaterialTheme.typography.labelLarge)
             }
@@ -136,7 +139,7 @@ fun GithubAuthPromptCard(
     }
 }
 
-/** A grouped surface for settings and account actions. */
+/** A clean tonal container for standalone grouped rows. */
 @Composable
 fun GithubPreferenceGroup(
     modifier: Modifier = Modifier,
@@ -145,19 +148,14 @@ fun GithubPreferenceGroup(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = GithubExpressiveShapes.container,
-        color = githubCardColor(),
-        border = githubCardBorder()
+        color = githubCardColor()
     ) {
-        Column(
-            modifier = Modifier.padding(vertical = 4.dp),
-            content = content
-        )
+        Column(modifier = Modifier.fillMaxWidth(), content = content)
     }
 }
 
 /**
- * Material 3 Expressive segmented card stack:
- * 列表项各自拥有独立色块卡片与 2dp 间隙，首尾大圆角 24dp、中间微圆角 6dp。
+ * Official Material 3 Expressive segmented list stack using ListItemDefaults.SegmentedGap.
  */
 @Composable
 fun GithubSegmentedGroup(
@@ -166,9 +164,128 @@ fun GithubSegmentedGroup(
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(3.dp),
+        verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
         content = content
     )
+}
+
+/**
+ * Official Material 3 1.5.0 SegmentedListItem with native press shape-morphing.
+ */
+@Composable
+fun GithubSegmentedRow(
+    index: Int,
+    count: Int,
+    icon: ImageVector,
+    title: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    supportingText: String? = null,
+    trailingText: String? = null,
+    iconTint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    showChevron: Boolean = true,
+    enabled: Boolean = true
+) {
+    SegmentedListItem(
+        onClick = onClick,
+        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
+        colors = ListItemDefaults.segmentedColors(
+            containerColor = githubCardColor(),
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            leadingContentColor = iconTint,
+            supportingContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            trailingContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        ),
+        enabled = enabled,
+        modifier = modifier.fillMaxWidth(),
+        leadingContent = {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = iconTint,
+                modifier = Modifier.size(22.dp)
+            )
+        },
+        supportingContent = supportingText?.takeIf(String::isNotBlank)?.let { subtitle ->
+            {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        },
+        trailingContent = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                if (!trailingText.isNullOrBlank()) {
+                    Text(
+                        text = trailingText,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                if (showChevron) {
+                    Icon(
+                        imageVector = Icons.Default.ChevronRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        }
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Medium
+        )
+    }
+}
+
+/**
+ * Official Material 3 1.5.0 selectable SegmentedListItem: morphs shape and tonal fill on selection.
+ */
+@Composable
+fun GithubSelectableSegmentedRow(
+    index: Int,
+    count: Int,
+    title: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    supportingText: String? = null
+) {
+    SegmentedListItem(
+        selected = selected,
+        onClick = onClick,
+        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
+        colors = ListItemDefaults.segmentedColors(
+            containerColor = githubCardColor(),
+            selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            selectedContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            supportingContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            selectedSupportingContentColor = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
+        ),
+        modifier = modifier.fillMaxWidth().semantics { role = Role.RadioButton },
+        supportingContent = supportingText?.takeIf(String::isNotBlank)?.let { subtitle ->
+            { Text(subtitle, style = MaterialTheme.typography.bodyMedium) }
+        },
+        trailingContent = {
+            RadioButton(selected = selected, onClick = null)
+        }
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
+        )
+    }
 }
 
 @Composable
@@ -183,8 +300,7 @@ fun GithubSegmentedItem(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = GithubExpressiveShapes.segmentedItem(index, count),
-        color = color ?: if (highlighted) githubHighlightedCardColor() else githubCardColor(),
-        border = githubCardBorder(highlighted)
+        color = color ?: if (highlighted) githubHighlightedCardColor() else githubCardColor()
     ) {
         content()
     }
@@ -193,12 +309,12 @@ fun GithubSegmentedItem(
 @Composable
 fun GithubPreferenceGroupDivider(modifier: Modifier = Modifier) {
     HorizontalDivider(
-        modifier = modifier.padding(start = 68.dp, end = 16.dp),
-        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
+        modifier = modifier.padding(start = 56.dp, end = 16.dp),
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
     )
 }
 
-/** A visible, non-scrolling selector for the five Explore search scopes. */
+/** A visible, non-scrolling selector for search scopes. */
 @Composable
 fun GithubSearchScopePicker(
     label: String,
@@ -215,8 +331,7 @@ fun GithubSearchScopePicker(
             onClick = { expanded = true },
             modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 56.dp),
             shape = GithubExpressiveShapes.container,
-            color = githubCardColor(),
-            border = githubCardBorder()
+            color = githubCardColor()
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
@@ -289,13 +404,7 @@ fun GithubWrappedFilterRow(
                     selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
                     selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer
                 ),
-                border = FilterChipDefaults.filterChipBorder(
-                    enabled = true,
-                    selected = selected,
-                    borderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.42f),
-                    selectedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
-                    selectedBorderWidth = 1.25.dp
-                )
+                border = null
             )
         }
     }

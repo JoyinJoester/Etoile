@@ -9,7 +9,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Feedback
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
@@ -29,8 +28,8 @@ import takagi.ru.monica.github.component.*
 import takagi.ru.monica.github.design.GithubExpressiveShapes
 import takagi.ru.monica.github.design.GithubMetaTag
 import takagi.ru.monica.github.design.GithubTonalPillBadge
-import takagi.ru.monica.github.design.githubCardBorder
 import takagi.ru.monica.github.design.githubCardColor
+import takagi.ru.monica.github.design.githubFocalCardColor
 import takagi.ru.monica.ui.components.MarkdownPreviewText
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -54,9 +53,8 @@ fun GithubAboutScreen(onBack: () -> Unit, onOpenDocument: (String) -> Unit, onOp
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = GithubExpressiveShapes.prominent,
-                color = scheme.primaryContainer,
-                contentColor = scheme.onPrimaryContainer,
-                border = githubCardBorder(highlighted = true)
+                color = githubFocalCardColor(),
+                contentColor = scheme.onSurface
             ) {
                 Column(
                     modifier = Modifier.padding(22.dp),
@@ -68,23 +66,16 @@ fun GithubAboutScreen(onBack: () -> Unit, onOpenDocument: (String) -> Unit, onOp
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(70.dp)
-                                .background(scheme.primary.copy(alpha = 0.22f), GithubExpressiveShapes.heroBadge),
+                                .size(58.dp)
+                                .background(scheme.primaryContainer, GithubExpressiveShapes.heroBadge),
                             contentAlignment = Alignment.Center
                         ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(56.dp)
-                                    .background(scheme.primary, GithubExpressiveShapes.heroBadge),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    Icons.Default.Star,
-                                    contentDescription = null,
-                                    tint = scheme.onPrimary,
-                                    modifier = Modifier.size(28.dp)
-                                )
-                            }
+                            Icon(
+                                Icons.Default.Star,
+                                contentDescription = null,
+                                tint = scheme.onPrimaryContainer,
+                                modifier = Modifier.size(28.dp)
+                            )
                         }
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Row(
@@ -94,12 +85,12 @@ fun GithubAboutScreen(onBack: () -> Unit, onOpenDocument: (String) -> Unit, onOp
                                 Text(
                                     stringResource(R.string.app_name),
                                     style = MaterialTheme.typography.headlineSmall,
-                                    fontWeight = FontWeight.ExtraBold
+                                    fontWeight = FontWeight.Bold
                                 )
                                 GithubTonalPillBadge(
                                     text = BuildConfig.VERSION_NAME,
-                                    containerColor = scheme.primary,
-                                    contentColor = scheme.onPrimary
+                                    containerColor = scheme.secondaryContainer,
+                                    contentColor = scheme.onSecondaryContainer
                                 )
                             }
                             SelectionContainer {
@@ -107,22 +98,14 @@ fun GithubAboutScreen(onBack: () -> Unit, onOpenDocument: (String) -> Unit, onOp
                                     Text(
                                         stringResource(R.string.github_about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
                                         style = MaterialTheme.typography.labelLarge,
-                                        color = scheme.onPrimaryContainer.copy(alpha = 0.85f)
+                                        color = scheme.onSurfaceVariant
                                     )
                                     FlowRow(
                                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                                         verticalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
-                                        GithubMetaTag(
-                                            text = BuildConfig.APPLICATION_ID,
-                                            containerColor = scheme.surface.copy(alpha = 0.42f),
-                                            contentColor = scheme.onPrimaryContainer
-                                        )
-                                        GithubMetaTag(
-                                            text = stringResource(R.string.github_about_build, BuildConfig.GIT_SHA),
-                                            containerColor = scheme.surface.copy(alpha = 0.42f),
-                                            contentColor = scheme.onPrimaryContainer
-                                        )
+                                        GithubMetaTag(text = BuildConfig.APPLICATION_ID)
+                                        GithubMetaTag(text = stringResource(R.string.github_about_build, BuildConfig.GIT_SHA))
                                     }
                                 }
                             }
@@ -131,68 +114,55 @@ fun GithubAboutScreen(onBack: () -> Unit, onOpenDocument: (String) -> Unit, onOp
                     Text(
                         stringResource(R.string.github_about_unofficial),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = scheme.onPrimaryContainer.copy(alpha = 0.88f)
+                        color = scheme.onSurfaceVariant
                     )
                 }
             }
             GithubSectionHeader(
                 title = stringResource(R.string.github_about),
-                icon = Icons.Default.Info,
-                iconContainerColor = scheme.secondaryContainer,
-                iconTint = scheme.onSecondaryContainer,
                 compact = true
             )
             GithubSegmentedGroup {
-                GithubSegmentedItem(index = 0, count = 5) {
-                    GithubPreferenceRow(
-                        Icons.Default.PrivacyTip,
-                        stringResource(R.string.github_privacy),
-                        stringResource(R.string.github_legal_offline),
-                        iconContainerColor = scheme.primaryContainer,
-                        iconTint = scheme.onPrimaryContainer,
-                        onClick = { onOpenDocument("privacy") }
-                    )
-                }
-                GithubSegmentedItem(index = 1, count = 5) {
-                    GithubPreferenceRow(
-                        Icons.Default.Description,
-                        stringResource(R.string.github_license),
-                        "GNU GPL v3",
-                        iconContainerColor = scheme.secondaryContainer,
-                        iconTint = scheme.onSecondaryContainer,
-                        onClick = { onOpenDocument("license") }
-                    )
-                }
-                GithubSegmentedItem(index = 2, count = 5) {
-                    GithubPreferenceRow(
-                        Icons.Default.Description,
-                        stringResource(R.string.github_third_party_notices),
-                        stringResource(R.string.github_legal_offline),
-                        iconContainerColor = scheme.tertiaryContainer,
-                        iconTint = scheme.onTertiaryContainer,
-                        onClick = { onOpenDocument("notices") }
-                    )
-                }
-                GithubSegmentedItem(index = 3, count = 5) {
-                    GithubPreferenceRow(
-                        Icons.Default.Code,
-                        stringResource(R.string.github_source_code),
-                        "JoyinJoester/Etoile",
-                        iconContainerColor = scheme.primaryContainer,
-                        iconTint = scheme.onPrimaryContainer,
-                        onClick = { onOpenExternal("https://github.com/JoyinJoester/Etoile") }
-                    )
-                }
-                GithubSegmentedItem(index = 4, count = 5) {
-                    GithubPreferenceRow(
-                        Icons.Default.Feedback,
-                        stringResource(R.string.github_feedback),
-                        stringResource(R.string.github_feedback_privacy),
-                        iconContainerColor = scheme.surfaceContainerHigh,
-                        iconTint = scheme.onSurfaceVariant,
-                        onClick = { onOpenExternal("https://github.com/JoyinJoester/Etoile/issues") }
-                    )
-                }
+                GithubSegmentedRow(
+                    index = 0,
+                    count = 5,
+                    icon = Icons.Default.PrivacyTip,
+                    title = stringResource(R.string.github_privacy),
+                    supportingText = stringResource(R.string.github_legal_offline),
+                    onClick = { onOpenDocument("privacy") }
+                )
+                GithubSegmentedRow(
+                    index = 1,
+                    count = 5,
+                    icon = Icons.Default.Description,
+                    title = stringResource(R.string.github_license),
+                    supportingText = "GNU GPL v3",
+                    onClick = { onOpenDocument("license") }
+                )
+                GithubSegmentedRow(
+                    index = 2,
+                    count = 5,
+                    icon = Icons.Default.Description,
+                    title = stringResource(R.string.github_third_party_notices),
+                    supportingText = stringResource(R.string.github_legal_offline),
+                    onClick = { onOpenDocument("notices") }
+                )
+                GithubSegmentedRow(
+                    index = 3,
+                    count = 5,
+                    icon = Icons.Default.Code,
+                    title = stringResource(R.string.github_source_code),
+                    supportingText = "JoyinJoester/Etoile",
+                    onClick = { onOpenExternal("https://github.com/JoyinJoester/Etoile") }
+                )
+                GithubSegmentedRow(
+                    index = 4,
+                    count = 5,
+                    icon = Icons.Default.Feedback,
+                    title = stringResource(R.string.github_feedback),
+                    supportingText = stringResource(R.string.github_feedback_privacy),
+                    onClick = { onOpenExternal("https://github.com/JoyinJoester/Etoile/issues") }
+                )
             }
         }
     }
@@ -239,8 +209,7 @@ fun GithubLegalScreen(document: String, onBack: () -> Unit) {
                 document == "license" -> Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = GithubExpressiveShapes.container,
-                    color = githubCardColor(),
-                    border = githubCardBorder()
+                    color = githubCardColor()
                 ) {
                     SelectionContainer {
                         Text(
@@ -253,8 +222,7 @@ fun GithubLegalScreen(document: String, onBack: () -> Unit) {
                 else -> Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = GithubExpressiveShapes.container,
-                    color = githubCardColor(),
-                    border = githubCardBorder()
+                    color = githubCardColor()
                 ) {
                     MarkdownPreviewText(
                         result.getOrThrow(),
